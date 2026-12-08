@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Cuaderno del docente</title>
-<meta name="claude:search" content="Cuaderno del docente gratuito para web, parecido a iDoceo, para maestras, maestros y profesorado de cualquier etapa y materia. Panel de inicio con los grupos, notas con media ponderada, rúbricas, asistencia, plano de clase y gráficas. Diseño minimalista, instalable en tablet y con modo oscuro.">
+<title>DOCENTIA · Cuaderno digital del docente</title>
+<meta name="description" content="DOCENTIA es un cuaderno digital gratuito para organizar grupos, evaluar con notas y rúbricas, controlar la asistencia y planificar el aula. Instalable y disponible sin conexión.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
-<meta name="application-name" content="Cuaderno">
+<meta name="theme-color" content="#173F3A">
+<meta name="application-name" content="DOCENTIA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cuaderno">
+<meta name="apple-mobile-web-app-title" content="DOCENTIA">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -105,13 +105,54 @@ svg text{font-family:Figtree,system-ui,sans-serif}
 .gc:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
 nav button.on{background:var(--g);border-color:var(--g);color:#fff}
 .brand svg{box-shadow:none}
+
+/* DOCENTIA · identidad visual y experiencia táctil */
+:root{--bg:#F4F6F4;--sf:#FFFFFF;--sf2:#EEF2EF;--tx:#202B27;--mu:#68766F;--bd:#DCE5DF;--ok:#2F7657;--ko:#B84D4D;--l1:#B84D4D;--l2:#B18A43;--l3:#54766A;--l4:#2F7657;--g:#173F3A;--sh:0 2px 8px rgba(23,63,58,.045);color-scheme:light}
+:root[data-theme="dark"]{--bg:#17211F;--sf:#202C29;--sf2:#293733;--tx:#F0F2ED;--mu:#A8B5AD;--bd:#3A4B44;--ok:#78B99A;--ko:#F08A82;--l1:#F08A82;--l2:#D8B978;--l3:#91B5A5;--l4:#78B99A;--g:#54766A;--sh:none;color-scheme:dark}
+body{background:var(--bg);font-size:16px;line-height:1.5}
+.top{max-width:1440px;padding:18px 28px}
+.brand{font-family:Figtree,system-ui,sans-serif;font-size:22px;font-weight:800;letter-spacing:.045em;color:var(--tx)}
+.brand svg{width:40px;height:40px}
+main{max-width:1440px;padding:0 28px 48px}
+.hero h1{font-size:clamp(32px,4vw,46px);font-weight:800;letter-spacing:-.04em}
+.gh h1{font-size:clamp(28px,3vw,38px);font-weight:800}
+.gh h1::before{display:none}
+.gc,.card,.kpi,.wrap,.new{border-radius:14px}
+.gc{border:1px solid var(--bd);box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s}
+.gc:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--g) 40%,var(--bd));box-shadow:0 8px 22px rgba(23,63,58,.09)}
+.gc .bar{padding:20px 20px 0;font-size:20px}
+.gc .bar::before{width:9px;height:9px}
+.gc .in{padding:14px 20px 18px}
+.card{padding:20px;box-shadow:var(--sh)}
+.kpi{border-radius:14px;padding:20px 14px}
+.kpi b{font-size:38px}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;padding:9px 16px;border-radius:10px;transition:background .15s,border-color .15s}
+button.p{background:var(--g);border-color:var(--g)}
+input,select{min-height:44px;border-radius:9px;padding:9px 12px}
+textarea{border-radius:10px;padding:12px}
+nav{gap:8px;margin:12px 0 18px}
+nav button{min-height:44px;padding:8px 18px}
+.chips button,.chip{min-height:40px}
+.lv{min-width:48px;min-height:44px}
+.wrap{overflow-x:auto;overscroll-behavior-x:contain}
+th,td{padding:10px 12px}
+th{font-size:13px}
+input.n{min-height:42px;width:68px}
+.seat{min-height:66px;border-radius:10px}
+.board{max-width:480px;padding:9px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}.g2{gap:18px}.kpis{gap:16px}}
+@media(min-width:700px) and (max-width:1200px){main{padding-left:24px;padding-right:24px}.top{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}nav{overflow-x:auto;flex-wrap:nowrap}nav button{flex:0 0 auto}}
+@media(max-width:699px){main{padding:0 14px 32px}.top{padding:12px 14px}.brand{font-size:19px}.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.hero h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
 </style>
 </head>
 <body>
-<div class="top"><span class="brand"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0f766e"/><g transform="translate(0 -20)"><path d="M144 252v68c0 34 50 60 112 60s112-26 112-60v-68l-112 52z" fill="#fff" fill-opacity=".78"/><polygon points="256,120 440,206 256,292 72,206" fill="#fff"/><path d="M256 206L400 224v84" fill="none" stroke="#fbbf24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="400" cy="324" r="15" fill="#fbbf24"/><rect x="120" y="428" width="272" height="14" rx="7" fill="#fff" fill-opacity=".4"/></g></svg>Cuaderno</span><button class="t" data-a="theme">Cambiar tema</button></div>
+<div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><button class="t" data-a="theme">Cambiar tema</button></div>
 <main id="app"></main>
 <script>
-const K='cuaderno-profesor.v1',COL=['#0f766e','#b45309','#1d4ed8','#be123c','#4d7c0f','#0e7490','#a16207','#9d174d'];
+const K='cuaderno-profesor.v1',COL=['#173F3A','#54766A','#8A9B8B','#B59A62','#365B53','#6F8276','#A78B58','#49645D'];
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,9);
 const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -119,6 +160,7 @@ const fmt=n=>n==null?'–':(Math.round(n*100)/100).toString().replace('.',',');
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 function init(o){S=o&&o.groups?o:{groups:[]};S.groups.forEach((g,i)=>{g.students=g.students||[];g.cols=g.cols||[];g.grades=g.grades||{};g.att=g.att||{};g.rub=g.rub||[];g.rv=g.rv||{};g.plan=g.plan||{c:6,r:5,s:{}};g.color=g.color||COL[i%COL.length]});Object.assign(S,{v:'home',tab:'notas',ev:'all',date:today(),sel:null,pend:null,rs:null,out:''})}
 init(S);
+try{const savedTheme=localStorage.getItem('docentia-theme');if(savedTheme==='light'||savedTheme==='dark')document.documentElement.dataset.theme=savedTheme;else document.documentElement.dataset.theme='light'}catch(e){document.documentElement.dataset.theme='light'}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 function evDef(){const n=new Date(),y=n.getMonth()>=7?n.getFullYear():n.getFullYear()-1;return[[y+'-09-10',y+'-12-22'],[(y+1)+'-01-08',(y+1)+'-03-27'],[(y+1)+'-04-06',(y+1)+'-06-22']]}
 function curEv(){const t=today(),e=S.evd||evDef();for(let i=0;i<3;i++)if(t>=e[i][0]&&t<=e[i][1])return i+1;let n=1;for(let i=0;i<3;i++)if(e[i][1]<t)n=i+1;return n}
@@ -209,7 +251,7 @@ const csvA=g=>{const ds=Object.keys(g.att).sort();return [['Alumno',...ds],...g.
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;
  const a=t.dataset.a,d=t.dataset,g=G();
- if(a==='theme'){const r=document.documentElement,dk=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=dk?'light':'dark';return}
+ if(a==='theme'){const r=document.documentElement,dk=r.dataset.theme==='dark';r.dataset.theme=dk?'light':'dark';try{localStorage.setItem('docentia-theme',r.dataset.theme)}catch(e){}return}
  if(a==='att'){const c=g.att[S.date]=g.att[S.date]||{};c[d.s]=NX[c[d.s]||''];t.className='lv '+c[d.s];t.textContent=ST[c[d.s]];$('f_'+d.s).textContent=Object.values(g.att).filter(x=>x[d.s]==='F').length;save();return}
  if(a==='rl'){const r=g.rub.find(x=>x.id===d.r),o=g.rv[d.r]=g.rv[d.r]||{},ar=o[d.s]=o[d.s]||[],i=+d.i;ar[i]=((ar[i]||0)+1)%(lvs(r).length+1);t.dataset.l=ar[i];t.style.setProperty('--c',lc(r,ar[i]));t.textContent=ar[i]||'·';$('r_'+d.s).textContent=fmt(rg(g,d.r,d.s));save();return}
  if(a==='xn'||a==='xa'||a==='xb'){S.out=a==='xn'?csvN(g):a==='xa'?csvA(g):JSON.stringify({groups:S.groups,evd:S.evd});$('xt').value=S.out;return}
