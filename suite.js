@@ -223,7 +223,8 @@ body>.top{display:none!important}
 @media(max-width:560px){#app{padding-left:10px;padding-right:10px}#app .class-banner{padding:14px 15px 17px;border-radius:13px}#app .class-banner-main{margin-top:13px}#app .class-avatar{width:42px;height:42px}#app .class-rail .suite-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#app .program-intro{padding:16px}#app .program-count{width:58px;height:58px}#app .program-task{grid-template-columns:27px minmax(0,1fr);gap:8px}#app .program-remove{grid-column:2;justify-self:start}#app .program-sa{padding:13px}}
 @media(prefers-reduced-motion:reduce){#app .class-content{animation:none}}
 
-`;document.head.appendChild(st);
+`;st.textContent += "\n/* Navegación y área de trabajo consistentes en TODAS las secciones de clase */\n#app .class-workspace{display:grid!important;grid-template-columns:208px minmax(0,1fr)!important;gap:20px!important;width:100%;max-width:none;align-items:start}\n#app .class-rail{width:100%;min-width:0;align-self:start}\n#app .class-content{display:block;width:100%;max-width:none;min-width:0;grid-column:2}\n#app .class-content>*{max-width:none}\n#app .class-content .suite-toolbar{width:100%;max-width:none}\n#app .class-content>.wrap,#app .class-content .wrap{width:100%;max-width:none;overflow-x:auto}\n#app .class-content>.suite-panel,#app .class-content>.card,#app .class-content>.kpis,#app .class-content>.suite-grid{width:100%;max-width:none}\n@media(max-width:850px){\n #app .class-workspace{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}\n #app .class-content{grid-column:1}\n #app .class-rail{position:static;width:100%}\n}\n";
+document.head.appendChild(st);
 function field(label,id,value='',type='text',wide=false,placeholder=''){return '<div class="suite-field '+(wide?'wide':'')+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" value="'+safe(value)+'" placeholder="'+safe(placeholder)+'"></div>'}
 function area(label,id,value='',wide=false,placeholder=''){return '<div class="suite-field '+(wide?'wide':'')+'"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" placeholder="'+safe(placeholder)+'">'+safe(value)+'</textarea></div>'}
 function select(label,id,opts,value){return '<div class="suite-field"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(o=>'<option value="'+o[0]+'" '+(String(o[0])===String(value)?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'}
@@ -357,7 +358,57 @@ function dashboard(){
  '<section class="docentia-dash-panel"><div class="docentia-dash-panel-head"><h2>Accesos de trabajo</h2></div><div class="suite-actions">'+btn('Abrir Planner','global-planner')+btn('Mi horario','global-timetable')+btn('Recursos','global-resources')+btn('Informes','global-reports')+'</div></section></div>';
 }
 
-function decorate(){const app=byId('app');if(!app)return;const g=G();if(g){prep(g);if(!app.querySelector('.docentia-global-nav')){const gh=app.querySelector('.gh');if(gh)gh.insertAdjacentHTML('beforebegin',globalNav('classes'))}const n=app.querySelector('nav');if(n&&!n.dataset.suite){n.dataset.suite='1';n.insertAdjacentHTML('afterend',tabs());n.remove()}if(!app.querySelector('.class-workspace')){const rail=document.createElement('aside'),content=document.createElement('main'),workspace=document.createElement('div'),tab=app.querySelector('.suite-tabs'),keep=[...app.children].filter(x=>!x.classList.contains('docentia-global-nav')&&!x.classList.contains('gh'));rail.className='class-rail';rail.innerHTML='<div class="class-rail-title">ESPACIO DE CLASE</div>';content.className='class-content';workspace.className='class-workspace';if(tab)rail.appendChild(tab);keep.forEach(x=>content.appendChild(x));workspace.append(rail,content);app.appendChild(workspace)}}else{const hero=app.querySelector('.hero');if(hero&&!app.querySelector('.docentia-global-nav'))app.innerHTML=globalNav('home')+dashboard()}}
+function decorate(){
+ const app=byId('app');if(!app)return;
+ const g=G();
+ if(!g){
+  const hero=app.querySelector('.hero');
+  if(hero&&!app.querySelector('.docentia-global-nav'))app.innerHTML=globalNav('home')+dashboard();
+  return;
+ }
+ prep(g);
+ if(!app.querySelector('.docentia-global-nav')){
+  const gh=app.querySelector('.gh');
+  if(gh)gh.insertAdjacentHTML('beforebegin',globalNav('classes'));
+  else app.insertAdjacentHTML('afterbegin',globalNav('classes'));
+ }
+ let tabsEl=app.querySelector('.suite-tabs');
+ if(!tabsEl){
+  const legacyNav=[...app.querySelectorAll('nav')].find(n=>!n.classList.contains('docentia-global-nav'));
+  if(legacyNav){legacyNav.insertAdjacentHTML('afterend',tabs());legacyNav.remove();tabsEl=app.querySelector('.suite-tabs')}
+ }
+ if(!tabsEl){
+  const gh=app.querySelector('.gh');
+  if(gh)gh.insertAdjacentHTML('afterend',tabs());
+  else app.insertAdjacentHTML('beforeend',tabs());
+  tabsEl=app.querySelector('.suite-tabs');
+ }
+ let workspace=app.querySelector('.class-workspace');
+ if(!workspace){
+  workspace=document.createElement('div');
+  workspace.className='class-workspace';
+  app.appendChild(workspace);
+ }
+ let rail=workspace.querySelector('.class-rail');
+ if(!rail){
+  rail=document.createElement('aside');
+  rail.className='class-rail';
+  rail.innerHTML='<div class="class-rail-title">ESPACIO DE CLASE</div>';
+  workspace.insertBefore(rail,workspace.firstChild);
+ }
+ let content=workspace.querySelector('.class-content');
+ if(!content){
+  content=document.createElement('main');
+  content.className='class-content';
+  workspace.appendChild(content);
+ }
+ if(tabsEl&&!rail.contains(tabsEl))rail.appendChild(tabsEl);
+ const movable=[...app.children].filter(x=>
+  x!==workspace&&!x.classList.contains('docentia-global-nav')&&!x.classList.contains('gh')
+ );
+ movable.forEach(x=>content.appendChild(x));
+ if(!workspace.contains(rail)||!workspace.contains(content))workspace.append(rail,content);
+}
 function saveG(g){save();if(!CLOUD.ready)accountStatus('Guardado en este dispositivo.')}
 function csv(name,rows){const data=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function loadDemoGroup(){
