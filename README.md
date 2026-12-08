@@ -18,17 +18,26 @@ DOCENTIA es un cuaderno digital gratuito para docentes de cualquier etapa y mate
 - Exportación de notas y asistencia a CSV.
 - Copia de seguridad y restauración en JSON.
 - Aplicación instalable (PWA) y funcionamiento sin conexión.
+- Cuentas docentes y sincronización entre dispositivos (en desarrollo).
 
 ## Datos y privacidad
 
-Los datos se guardan localmente en el navegador del dispositivo mediante `localStorage`. No existe sincronización automática entre dispositivos ni almacenamiento centralizado. Para trasladar los datos a otro dispositivo o navegador, utiliza **Grupo → Ajustes → Exportar y copia de seguridad** y restaura allí el archivo JSON.
+Sin iniciar sesión, los datos se guardan localmente en el navegador del dispositivo mediante `localStorage`. La clave local `cuaderno-profesor.v1` se conserva para mantener la compatibilidad con los datos ya existentes.
 
-## Publicar en Cloudflare Pages
+La funcionalidad de cuentas y sincronización se está desarrollando sobre el Worker `docentia` y la base D1 `docentia`. Todavía no debe considerarse disponible para uso real hasta completar las pruebas de seguridad, aislamiento de cuentas, sincronización y recuperación.
 
-1. Conecta este repositorio en **Cloudflare → Workers y Pages → Crear → Pages → Conectar con Git**.
-2. Selecciona el repositorio y configura el framework como **Ninguno**.
-3. Deja vacío el comando de compilación y establece el directorio de salida en la raíz (`/`).
-4. Guarda e implementa. Los siguientes cambios en la rama conectada se publicarán automáticamente.
+Para trasladar datos manualmente entre dispositivos, utiliza **Grupo → Ajustes → Exportar y copia de seguridad** y restaura el archivo JSON en el otro dispositivo.
+
+## Publicación
+
+El proyecto se sirve desde Cloudflare Workers mediante el Worker `docentia`. La configuración de infraestructura está declarada en `wrangler.jsonc`:
+
+- `src/worker.js`: punto de entrada que atiende la API y sirve los activos estáticos.
+- `functions/api/`: endpoints de autenticación y datos.
+- `migrations/`: esquema de base de datos D1.
+- `.assetsignore`: limita los archivos publicados a los recursos públicos de la aplicación.
+
+Los despliegues deben realizarse desde la integración Git configurada en Cloudflare Workers. La rama de desarrollo `feature/cuentas-y-sincronizacion` no debe sustituir a la rama de producción `main` hasta que se apruebe la puesta en marcha.
 
 ## Instalar en tablet o móvil
 
