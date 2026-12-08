@@ -4,6 +4,8 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.a
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const u=new URL(e.request.url);
+ // No guardar respuestas privadas de autenticación ni datos de docentes en Cache Storage.
+ if(u.origin===location.origin&&u.pathname.startsWith('/api/'))return;
  if(u.origin===location.origin){
   // Primero red (para recibir actualizaciones) y, si no hay conexión, la copia guardada
   e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./'))));
