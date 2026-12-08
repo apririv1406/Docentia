@@ -35,7 +35,7 @@ async function getPublicKey(kid) {
     if (!Array.isArray(body.keys)) throw new Error("FIREBASE_PUBLIC_KEYS_INVALID");
     jwksCache = body.keys;
     const cacheControl = response.headers.get("cache-control") || "";
-    const maxAgeMatch = cacheControl.match(/max-age=(\\d+)/i);
+    const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
     const maxAge = maxAgeMatch ? Number(maxAgeMatch[1]) : 3600;
     jwksCacheUntil = now + Math.max(60, Math.min(maxAge, 21600)) * 1000;
   }
