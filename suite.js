@@ -71,12 +71,33 @@ function globalSettings(){
  if(section==='account')body='<section class="suite-panel"><h3>Cuenta y sincronización</h3><p class="suite-sub">La cuenta es opcional. Puedes seguir utilizando DOCENTIA en este dispositivo sin iniciar sesión.</p><p>'+(CLOUD.user?'Sesión iniciada: '+safe(CLOUD.user.email):'Estás trabajando sin una cuenta iniciada.')+'</p>'+btn(CLOUD.user?'Gestionar cuenta':'Iniciar sesión','open-account')+'</section>';
  byId('app').innerHTML=globalNav('settings')+head('Configuración','Personaliza tu espacio de trabajo y administra tus datos')+'<div class="docentia-settings"><aside class="docentia-settings-menu">'+sections.map(x=>'<button type="button" data-settings-section="'+x[0]+'" class="'+(section===x[0]?'active':'')+'">'+x[1]+'</button>').join('')+'</aside><div class="docentia-settings-content">'+body+'</div></div>';
 }
+function globalPlanner(){
+ const groups=S.groups||[],all=groups.flatMap(g=>(g.lessons||[]).map(l=>({...l,groupId:g.id,groupName:g.name}))).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const groupOptions=[['','Selecciona una clase'],...groups.map(g=>[g.id,g.name])];
+ const rows=all.map(l=>'<div class="suite-item"><div class="suite-item-main"><b>'+safe(l.title)+'</b><div class="suite-item-meta">'+safe(l.date)+' · '+safe(l.groupName)+' · '+safe(l.status||'Planificada')+'</div><p class="suite-sub">'+safe(l.objective||'')+'</p></div><div class="suite-actions"><button type="button" data-suite-action="open-global-lesson" data-group-id="'+safe(l.groupId)+'" data-id="'+safe(l.id)+'">Abrir clase</button><button type="button" data-suite-action="delete-global-lesson" data-group-id="'+safe(l.groupId)+'" data-id="'+safe(l.id)+'">Eliminar</button></div></div>').join('');
+ byId('app').innerHTML=globalNav('plan')+head('Planner','Planifica y consulta las sesiones de todas tus clases')+'<div class="suite-grid"><section class="suite-panel"><h3>Nueva sesión</h3><div class="suite-form">'+select('Clase','gp-group',groupOptions,'')+field('Fecha','gp-date',new Date().toISOString().slice(0,10),'date')+field('Título','gp-title','','text',true,'Ej. Fracciones y decimales')+select('Estado','gp-status',[['Planificada','Planificada'],['Preparada','Preparada'],['Realizada','Realizada']],'Planificada')+field('Duración (minutos)','gp-duration','55','number')+area('Objetivo de aprendizaje','gp-objective','',true)+area('Actividades y secuencia','gp-activities','',true)+area('Materiales necesarios','gp-materials','',true)+'</div>'+btn('Guardar sesión','add-global-lesson','',true)+'</section><section class="suite-panel"><h3>Todas las sesiones · '+all.length+'</h3><div class="suite-list">'+(rows||'<div class="suite-empty">Todavía no hay sesiones planificadas en ninguna clase.</div>')+'</div></section></div>';
+}
+function globalResources(){
+ const groups=S.groups||[],all=groups.flatMap(g=>(g.resources||[]).map(r=>({...r,groupId:g.id,groupName:g.name})));
+ const groupOptions=[['','Selecciona una clase'],...groups.map(g=>[g.id,g.name])];
+ const rows=all.map(r=>'<div class="suite-item"><div class="suite-item-main"><b>'+safe(r.title)+'</b><div class="suite-item-meta">'+safe(r.groupName)+' · '+safe(r.type||'Recurso')+'</div><p class="suite-sub">'+safe(r.notes||'')+'</p><a class="suite-link" href="'+safe(r.url)+'" target="_blank" rel="noopener noreferrer">'+safe(r.url)+'</a></div><button type="button" data-suite-action="delete-global-resource" data-group-id="'+safe(r.groupId)+'" data-id="'+safe(r.id)+'">Eliminar</button></div>').join('');
+ byId('app').innerHTML=globalNav('recursos')+head('Recursos','Biblioteca compartida de materiales y enlaces de todas tus clases')+'<div class="suite-grid"><section class="suite-panel"><h3>Añadir recurso a una clase</h3><div class="suite-form">'+select('Clase','gr-group',groupOptions,'')+field('Nombre','gr-title','','text',true,'Presentación del tema 3')+field('Enlace','gr-url','','url',true,'https://…')+select('Tipo','gr-type',[['Enlace','Enlace'],['Vídeo','Vídeo'],['Documento','Documento'],['Actividad','Actividad'],['Otro','Otro']],'Enlace')+area('Descripción','gr-notes','',true)+'</div>'+btn('Guardar recurso','add-global-resource','',true)+'</section><section class="suite-panel"><h3>Biblioteca completa · '+all.length+'</h3><div class="suite-list">'+(rows||'<div class="suite-empty">Todavía no hay recursos guardados.</div>')+'</div></section></div>';
+}
+function globalReports(){
+ const groups=S.groups||[],students=groups.flatMap(g=>(g.students||[]).map(st=>({student:st,group:g,mark:avg(g,st,'all')}))),graded=students.filter(x=>x.mark!=null),marks=graded.map(x=>x.mark),overall=mean(marks),passed=graded.length?graded.filter(x=>x.mark>=5).length/graded.length*100:null;
+ const absent=groups.reduce((n,g)=>n+Object.values(g.att||{}).reduce((a,d)=>a+Object.values(d||{}).filter(v=>v==='F').length,0),0);
+ const rows=groups.map(g=>'<tr><td>'+safe(g.name)+'</td><td>'+g.students.length+'</td><td>'+fmt(gp(g,'all'))+'</td><td>'+g.cols.length+'</td><td>'+g.lessons.length+'</td></tr>').join('');
+ const low=graded.filter(x=>x.mark<5).sort((a,b)=>a.mark-b.mark);
+ byId('app').innerHTML=globalNav('informes')+head('Informes','Visión conjunta del progreso académico de todas tus clases',btn('Exportar CSV','export-global-report','',true))+'<div class="docentia-dashboard-kpis"><div class="docentia-dash-kpi"><span>Clases</span><strong>'+groups.length+'</strong></div><div class="docentia-dash-kpi"><span>Alumnado</span><strong>'+students.length+'</strong></div><div class="docentia-dash-kpi"><span>Media general</span><strong>'+(overall==null?'—':fmt(overall))+'</strong></div><div class="docentia-dash-kpi"><span>Aprobados</span><strong>'+(passed==null?'—':Math.round(passed)+'%')+'</strong></div></div><section class="suite-panel" style="margin-top:14px"><h3>Resumen por clase</h3><div class="wrap"><table class="suite-table"><thead><tr><th>Clase</th><th>Alumnado</th><th>Media</th><th>Columnas</th><th>Sesiones</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5">Aún no hay clases.</td></tr>')+'</tbody></table></div></section><section class="suite-panel" style="margin-top:14px"><h3>Seguimiento del alumnado · '+low.length+'</h3><div class="wrap"><table class="suite-table"><thead><tr><th>Alumno/a</th><th>Clase</th><th>Media</th><th>Seguimiento</th></tr></thead><tbody>'+(low.map(x=>'<tr><td>'+safe(x.student.name)+'</td><td>'+safe(x.group.name)+'</td><td>'+fmt(x.mark)+'</td><td>'+safe((x.group.profiles[x.student.id]||{}).support?'Anotado':'Sin anotaciones')+'</td></tr>').join('')||'<tr><td colspan="4">No hay alumnado con media inferior a 5.</td></tr>')+'</tbody></table></div></section>';
+}
 function navigateGlobal(key){
  if(key==='settings'){view='settings';globalSettings();return}
  if(key==='horario'){view='horario-global';globalTimetable();return}
- if(key==='home'||key==='classes'){view=null;S.v=null;window.render();return}
- const g=G()||S.groups[0];if(!g){accountStatus('Crea primero una clase para acceder a esta sección.');return}
- S.v=g.id;view=key;studentId=null;journalDate='';renderView(g);
+ if(key==='plan'){view='global-planner';globalPlanner();return}
+ if(key==='recursos'){view='global-resources';globalResources();return}
+ if(key==='informes'){view='global-reports';globalReports();return}
+ if(key==='home'){view=null;S.v=null;window.render();return}
+ if(key==='classes'){view='classes';S.v=null;window.render();return}
 }
 function head(title,sub,extra=''){return '<div class="suite-toolbar"><div><h2 class="suite-title">'+title+'</h2><p class="suite-sub">'+sub+'</p></div>'+extra+'</div>'}
 function shell(g,body){const active=({plan:'plan',horario:'horario',recursos:'recursos',informes:'informes'})[view]||'classes';return globalNav(active)+'<div class="gh"><div><button data-a="home">← Clases</button><h1>'+safe(g.name)+'</h1></div></div>'+tabs()+body}
@@ -178,6 +199,12 @@ function loadDemoGroup(){
 function action(a,el){
  let g=G(),id=el.dataset.id;if(g)prep(g);
  if(a==='load-demo'){loadDemoGroup();return}
+ if(a==='add-global-lesson'){const group=(S.groups||[]).find(x=>x.id===valIn('gp-group'));const title=valIn('gp-title');if(!group){accountStatus('Selecciona la clase a la que pertenece la sesión.');return}if(!title){accountStatus('Escribe un título para la sesión.');return}prep(group);group.lessons.push({id:uid(),date:valIn('gp-date'),title,status:valIn('gp-status'),duration:+valIn('gp-duration')||55,objective:valIn('gp-objective'),activities:valIn('gp-activities'),materials:valIn('gp-materials')});saveG(group);globalPlanner();return}
+ if(a==='open-global-lesson'){const target=(S.groups||[]).find(x=>x.id===el.dataset.groupId);if(!target)return;S.v=target.id;view='plan';renderView(target);return}
+ if(a==='delete-global-lesson'){const target=(S.groups||[]).find(x=>x.id===el.dataset.groupId);if(!target||!confirm('¿Eliminar esta sesión?'))return;target.lessons=(target.lessons||[]).filter(x=>x.id!==id);saveG(target);globalPlanner();return}
+ if(a==='add-global-resource'){const target=(S.groups||[]).find(x=>x.id===valIn('gr-group')),title=valIn('gr-title'),url=valIn('gr-url');if(!target){accountStatus('Selecciona la clase a la que pertenece el recurso.');return}if(!title||!url){accountStatus('Indica el nombre y el enlace.');return}try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0}catch(e){accountStatus('Introduce una URL http o https válida.');return}prep(target);target.resources.push({id:uid(),title,url,type:valIn('gr-type'),notes:valIn('gr-notes')});saveG(target);globalResources();return}
+ if(a==='delete-global-resource'){const target=(S.groups||[]).find(x=>x.id===el.dataset.groupId);if(!target)return;target.resources=(target.resources||[]).filter(x=>x.id!==id);saveG(target);globalResources();return}
+ if(a==='export-global-report'){csv('DOCENTIA-informe-global.csv',[['Clase','Alumno/a','Media'],...(S.groups||[]).flatMap(group=>group.students.map(st=>[group.name,st.name,avg(group,st,'all')]))]);return}
  if(a==='save-preferences'){S.preferences=S.preferences||{};S.preferences.teacherName=valIn('pref-teacher');S.preferences.schoolName=valIn('pref-school');S.preferences.academicYear=byId('pref-year')?valIn('pref-year'):(S.preferences.academicYear||'2026/2027');S.preferences.startDate=byId('pref-start')?valIn('pref-start'):(S.preferences.startDate||'2026-09-01');S.preferences.endDate=byId('pref-end')?valIn('pref-end'):(S.preferences.endDate||'2027-08-31');saveG(g);globalSettings();accountStatus('Configuración guardada.');return}
  if(a==='backup-all'){const box=byId('global-backup');if(box)box.value=JSON.stringify(cloudData(),null,2);return}
  if(a==='select-backup'){byId('global-backup')?.select();return}
@@ -200,12 +227,26 @@ function action(a,el){
  if(a==='add-resource'){const title=valIn('r-title'),url=valIn('r-url');if(!title||!url){accountStatus('Indica el nombre y el enlace.');return}try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0}catch(e){accountStatus('Introduce una URL http o https válida.');return}g.resources.push({id:uid(),title,url,type:valIn('r-type'),notes:valIn('r-notes')});saveG(g);renderView(g);return}
  if(a==='delete-resource'){g.resources=g.resources.filter(x=>x.id!==id);saveG(g);renderView(g);return}
  if(a==='export-report'){csv('DOCENTIA-informe-'+g.name.replace(/[^a-z0-9]+/gi,'-')+'.csv',[['Alumno/a','Media','Faltas','Retrasos','Aspectos a reforzar'],...g.students.map(s=>[s.name,avg(g,s,'all'),Object.values(g.att).filter(d=>d[s.id]==='F').length,Object.values(g.att).filter(d=>d[s.id]==='R').length,(g.profiles[s.id]||{}).support||''])]);return}
- if(a==='global-resources'||a==='global-reports'){const first=G()||S.groups[0];if(!first){accountStatus('Crea primero una clase para acceder a esta sección.');return}S.v=first.id;view=a==='global-resources'?'recursos':'informes';renderView(first);return}
- if(a==='global-planner'||a==='global-timetable'){const first=G()||S.groups[0];if(!first){accountStatus('Crea un grupo antes de empezar.');return}S.v=first.id;view=a==='global-planner'?'plan':'horario';renderView(first);return}
+ if(a==='global-resources'){navigateGlobal('recursos');return}
+ if(a==='global-reports'){navigateGlobal('informes');return}
+ if(a==='global-planner'){navigateGlobal('plan');return}
+ if(a==='global-timetable'){navigateGlobal('horario');return}
 }
 document.addEventListener('click',e=>{const global=e.target.closest('[data-global-nav]');if(global){e.preventDefault();e.stopImmediatePropagation();const details=global.closest('details');if(details)details.open=false;navigateGlobal(global.dataset.globalNav);return}const section=e.target.closest('[data-settings-section]');if(section){S.preferences=S.preferences||{};S.preferences.settingsSection=section.dataset.settingsSection;globalSettings();return}const t=e.target.closest('[data-suite-tab]');if(t){e.preventDefault();e.stopImmediatePropagation();const g=G();studentId=null;journalDate='';if(['res','notas','rub','asist','plano','aj'].includes(t.dataset.suiteTab)){S.tab=t.dataset.suiteTab;window.render();return}view=t.dataset.suiteTab;renderView(g);return}const a=e.target.closest('[data-suite-action]');if(a){e.preventDefault();e.stopImmediatePropagation();action(a.dataset.suiteAction,a)}},true);
 document.addEventListener('change',e=>{if(e.target.id==='j-date'){journalDate=e.target.value;const g=G();renderView(g)}});
-const observer=new MutationObserver(()=>{if(!view)decorate()});observer.observe(byId('app'),{childList:true});
-const originalRender=render;window.render=function(){view=null;studentId=null;journalDate='';originalRender();decorate()};
-setTimeout(decorate,0);
+const originalRender=render;
+function renderApp(){
+ const app=byId('app');if(!app)return;
+ if(view==='settings'){globalSettings();return}
+ if(view==='horario-global'){globalTimetable();return}
+ if(view==='global-planner'){globalPlanner();return}
+ if(view==='global-resources'){globalResources();return}
+ if(view==='global-reports'){globalReports();return}
+ if(view==='classes'){app.innerHTML=globalNav('classes')+home();return}
+ if(!G()){app.innerHTML=globalNav('home')+dashboard();return}
+ originalRender();decorate();
+}
+window.render=function(){view=null;studentId=null;journalDate='';renderApp()};
+document.addEventListener('DOMContentLoaded',()=>renderApp(),{once:true});
+renderApp();
 })();
