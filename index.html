@@ -164,11 +164,36 @@ input.n{min-height:42px;width:68px}
 .tour-skip{border:0;background:transparent;color:var(--mu);padding-left:0}
 @media(max-width:480px){.tour-backdrop{padding:10px}.tour-dialog{border-radius:16px}.tour-actions{align-items:stretch}.tour-actions>div{width:100%}.tour-actions>div button{flex:1}.tour-skip{width:100%;text-align:left}}
 
+
+/* DOCENTIA · cuenta y sincronización */
+.account-backdrop{position:fixed;inset:0;z-index:9998;background:rgba(13,28,24,.58);display:none;align-items:center;justify-content:center;padding:16px}
+.account-backdrop.open{display:flex}
+.account-dialog{width:min(440px,100%);background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.25)}
+.account-dialog h2{margin:0 0 8px;font-size:23px}
+.account-dialog p{color:var(--mu);font-size:14px}
+.account-dialog input{width:100%;margin:5px 0 10px}
+.account-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.account-status{font-size:13px;color:var(--mu);min-height:20px;margin-top:12px}
 </style>
 </head>
 <body>
-<div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><div style="display:flex;gap:6px;align-items:center"><button class="t" data-a="tutorial">Guía de uso</button><button class="t" data-a="theme">Cambiar tema</button></div></div>
+<div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><div style="display:flex;gap:6px;align-items:center"><button class="t" data-account="open">Cuenta</button><button class="t" data-a="tutorial">Guía de uso</button><button class="t" data-a="theme">Cambiar tema</button></div></div>
 <main id="app"></main>
+<div class="account-backdrop" id="account-backdrop">
+ <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+  <h2 id="account-title">Tu cuenta DOCENTIA</h2>
+  <p id="account-description">Crea una cuenta o inicia sesión para guardar tus datos y acceder a ellos desde otros dispositivos.</p>
+  <label for="account-email">Correo electrónico</label><input id="account-email" type="email" autocomplete="username" placeholder="tu@correo.com">
+  <label for="account-password">Contraseña</label><input id="account-password" type="password" autocomplete="current-password" placeholder="Al menos 10 caracteres">
+  <div class="account-actions">
+   <button class="p" data-account="login">Iniciar sesión</button>
+   <button data-account="register">Crear cuenta</button>
+   <button data-account="close">Cerrar</button>
+   <button class="d" data-account="logout" style="display:none">Cerrar sesión</button>
+  </div>
+  <div class="account-status" id="account-status" aria-live="polite"></div>
+ </section>
+</div>
 <script>
 const K='cuaderno-profesor.v1',COL=['#173F3A','#54766A','#8A9B8B','#B59A62','#365B53','#6F8276','#A78B58','#49645D'];
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,9);
@@ -179,7 +204,67 @@ let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 function init(o){S=o&&o.groups?o:{groups:[]};S.groups.forEach((g,i)=>{g.students=g.students||[];g.cols=g.cols||[];g.grades=g.grades||{};g.att=g.att||{};g.rub=g.rub||[];g.rv=g.rv||{};g.plan=g.plan||{c:6,r:5,s:{}};g.color=g.color||COL[i%COL.length]});Object.assign(S,{v:'home',tab:'notas',ev:'all',date:today(),sel:null,pend:null,rs:null,out:''})}
 init(S);
 try{const savedTheme=localStorage.getItem('docentia-theme');if(savedTheme==='light'||savedTheme==='dark')document.documentElement.dataset.theme=savedTheme;else document.documentElement.dataset.theme='light'}catch(e){document.documentElement.dataset.theme='light'}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}scheduleCloudSave()};
+function accountStatus(message){const el=$('account-status');if(el)el.textContent=message||''}
+function openAccount(){const el=$('account-backdrop');if(el)el.classList.add('open');accountStatus(CLOUD.user?'Sesión iniciada: '+CLOUD.user.email:'');$('account-description').textContent=CLOUD.user?'Tus datos se sincronizan con tu cuenta cuando hay conexión.':'Crea una cuenta o inicia sesión para guardar tus datos y acceder a ellos desde otros dispositivos.';$('account-email').value=CLOUD.user?.email||'';$('account-password').value='';document.querySelector('[data-account="logout"]').style.display=CLOUD.user?'':'none'}
+function closeAccount(){$('account-backdrop').classList.remove('open')}
+function scheduleCloudSave(){if(!CLOUD.ready||!CLOUD.user)return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(syncLocalToCloud,900)}
+async function api(path,options={}){const response=await fetch(path,{credentials:'same-origin',...options,headers:{'content-type':'application/json',...(options.headers||{})}});let body={};try{body=await response.json()}catch(e){}if(!response.ok){const error=new Error(body.error||'REQUEST_FAILED');error.status=response.status;error.body=body;throw error}return body}
+function cloudData(){const data={...S};['v','tab','ev','date','sel','pend','rs','out'].forEach(key=>delete data[key]);return data}
+function hasCloudData(data){return !!data&&typeof data==='object'&&(Array.isArray(data.groups)&&data.groups.length>0||Object.keys(data).some(key=>key!=='groups'))}
+async function syncLocalToCloud(){
+ if(!CLOUD.ready||!navigator.onLine)return;
+ if(CLOUD.busy){scheduleCloudSave();return}
+ CLOUD.busy=true;
+ try{
+  const result=await api('/api/data',{method:'PUT',body:JSON.stringify({revision:CLOUD.revision,data:cloudData()})});
+  CLOUD.revision=result.revision;accountStatus('Sincronizado · '+new Date(result.updatedAt).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}));
+ }catch(error){
+  if(error.status===409){CLOUD.ready=false;accountStatus('Hay cambios desde otro dispositivo. Para evitar perder datos, la sincronización se ha detenido.')}
+  else if(error.status===401){CLOUD.ready=false;CLOUD.user=null;accountStatus('La sesión ha caducado. Inicia sesión de nuevo para continuar sincronizando.')}
+  else accountStatus(navigator.onLine?'No se ha podido sincronizar. Se mantienen los datos en este dispositivo.':'Sin conexión. Los cambios se guardarán aquí y se sincronizarán al volver a conectarte.');
+ }finally{CLOUD.busy=false}
+}
+async function connectCloud(user,showDialog=true){
+ const remote=await api('/api/data');
+ const localData=cloudData(),localHasData=hasCloudData(localData),remoteHasData=hasCloudData(remote.data);
+ if(localHasData&&!remoteHasData){
+  const put=await api('/api/data',{method:'PUT',body:JSON.stringify({revision:remote.revision,data:localData})});
+  CLOUD.revision=put.revision;
+ }else if(!localHasData&&remoteHasData){
+  init(remote.data);save();CLOUD.revision=remote.revision;render();
+ }else if(localHasData&&remoteHasData){
+  try{localStorage.setItem('docentia-local-backup-before-sync',JSON.stringify({...localData,createdAt:new Date().toISOString()}))}catch(e){}
+  if(confirm('Esta cuenta ya tiene datos y este dispositivo también. Se ha guardado una copia local de seguridad. Pulsa Aceptar para cargar los datos de la cuenta en este dispositivo. Si eliges Cancelar, se mantendrán los datos locales y no se activará la sincronización.')){
+   init(remote.data);save();CLOUD.revision=remote.revision;render();
+  }else{try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}CLOUD.user=null;CLOUD.ready=false;accountStatus('Se mantienen los datos locales. No se ha activado la sincronización.');return}
+ }else CLOUD.revision=remote.revision;
+ CLOUD.user=user;CLOUD.ready=true;if(showDialog)openAccount();accountStatus('Cuenta conectada. Sincronización activada.');
+}
+async function restoreCloudSession(){
+ try{const session=await api('/api/auth');if(session.authenticated)await connectCloud(session.user,false)}
+ catch(error){if(error.status!==401)console.warn('DOCENTIA: no se pudo recuperar la sesión',error)}
+}
+async function accountAction(action){
+ if(action==='open'){openAccount();return}
+ if(action==='close'){closeAccount();return}
+ if(action==='logout'){
+  try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}
+  CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};openAccount();accountStatus('Sesión cerrada. Tus datos locales no se han borrado.');return
+ }
+ const email=$('account-email').value.trim(),password=$('account-password').value;
+ if(!email||!password){accountStatus('Introduce tu correo y contraseña.');return}
+ accountStatus(action==='register'?'Creando cuenta…':'Iniciando sesión…');
+ try{
+  const result=await api('/api/auth',{method:'POST',body:JSON.stringify({action,email,password})});
+  await connectCloud(result.user);
+ }catch(error){
+  const messages={INVALID_EMAIL:'El correo electrónico no parece válido.',PASSWORD_LENGTH:'La contraseña debe tener entre 10 y 128 caracteres.',EMAIL_ALREADY_REGISTERED:'Ya existe una cuenta con ese correo. Inicia sesión.',INVALID_CREDENTIALS:'El correo o la contraseña no son correctos.',DATABASE_NOT_CONFIGURED:'La base de datos aún no está conectada en Cloudflare.'};
+  accountStatus(messages[error.message]||'No se ha podido completar la operación. '+error.message);
+ }
+}
+window.addEventListener('online',()=>{if(CLOUD.ready)scheduleCloudSave();else restoreCloudSession()});
 function evDef(){const n=new Date(),y=n.getMonth()>=7?n.getFullYear():n.getFullYear()-1;return[[y+'-09-10',y+'-12-22'],[(y+1)+'-01-08',(y+1)+'-03-27'],[(y+1)+'-04-06',(y+1)+'-06-22']]}
 function curEv(){const t=today(),e=S.evd||evDef();for(let i=0;i<3;i++)if(t>=e[i][0]&&t<=e[i][1])return i+1;let n=1;for(let i=0;i<3;i++)if(e[i][1]<t)n=i+1;return n}
 const G=()=>S.groups.find(x=>x.id===S.v);
@@ -289,7 +374,8 @@ function showTutorial(){tourIndex=0;paintTutorial()}
 function closeTutorial(){const el=document.getElementById('docentia-tour');if(el)el.remove();try{localStorage.setItem(TOUR_KEY,'done')}catch(e){}}
 
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-a], [data-tour]');if(!t)return;
+ const t=e.target.closest('[data-a], [data-tour], [data-account]');if(!t)return;
+ if(t.dataset.account){accountAction(t.dataset.account);return}
  const tour=t.dataset.tour;
  if(tour==='next'){tourIndex=Math.min(TOUR_STEPS.length-1,tourIndex+1);paintTutorial();return}
  if(tour==='back'){tourIndex=Math.max(0,tourIndex-1);paintTutorial();return}
@@ -299,7 +385,7 @@ document.addEventListener('click',e=>{
  if(a==='theme'){const r=document.documentElement,dk=r.dataset.theme==='dark';r.dataset.theme=dk?'light':'dark';try{localStorage.setItem('docentia-theme',r.dataset.theme)}catch(e){}return}
  if(a==='att'){const c=g.att[S.date]=g.att[S.date]||{};c[d.s]=NX[c[d.s]||''];t.className='lv '+c[d.s];t.textContent=ST[c[d.s]];$('f_'+d.s).textContent=Object.values(g.att).filter(x=>x[d.s]==='F').length;save();return}
  if(a==='rl'){const r=g.rub.find(x=>x.id===d.r),o=g.rv[d.r]=g.rv[d.r]||{},ar=o[d.s]=o[d.s]||[],i=+d.i;ar[i]=((ar[i]||0)+1)%(lvs(r).length+1);t.dataset.l=ar[i];t.style.setProperty('--c',lc(r,ar[i]));t.textContent=ar[i]||'·';$('r_'+d.s).textContent=fmt(rg(g,d.r,d.s));save();return}
- if(a==='xn'||a==='xa'||a==='xb'){S.out=a==='xn'?csvN(g):a==='xa'?csvA(g):JSON.stringify({groups:S.groups,evd:S.evd});$('xt').value=S.out;return}
+ if(a==='xn'||a==='xa'||a==='xb'){S.out=a==='xn'?csvN(g):a==='xa'?csvA(g):JSON.stringify(cloudData());$('xt').value=S.out;return}
  if(a==='xc'){$('xt').select();try{document.execCommand('copy');$('xm').textContent='Copiado'}catch(x){}return}
  if(a==='xi'){try{const o=JSON.parse($('xt').value);if(!Array.isArray(o.groups))throw 0;init(o);save();render()}catch(x){$('xm').textContent='Copia no válida'}return}
  if(a==='home'){S.v='home';S.pend=null;S.sel=null}

@@ -1,0 +1,7 @@
+*
+!index.html
+!manifest.webmanifest
+!sw.js
+!_headers
+!icons/
+!icons/**

@@ -1,0 +1,19 @@
+{
+  "name": "docentia",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DOCENTIA_DB",
+      "database_name": "docentia",
+      "database_id": "73387e3f-9d37-4f0a-badc-7ff899975a4d",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
