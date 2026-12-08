@@ -277,9 +277,9 @@ main,#app,.gh,.gh>div,.card,.new{min-width:0}
 
 
 /* DOCENTIA · pantalla de acceso */
-.account-backdrop{position:fixed;inset:0;z-index:10020;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:22px;padding:28px 18px;overflow-y:auto}
+.account-backdrop{position:fixed;inset:0;z-index:10020;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:24px 18px;overflow-y:auto}
 .account-backdrop.open{display:flex}
-.login-brand{width:min(100%,440px);display:flex;align-items:center;gap:13px;position:relative}
+.login-brand{width:min(100%,900px);display:flex;align-items:center;gap:13px;position:relative}
 .login-brand-mark{width:54px;height:54px;flex:none}
 .login-brand-mark svg{width:100%;height:100%;display:block}
 .login-brand-name{font-size:23px;font-weight:800;letter-spacing:.07em;color:var(--tx)}
@@ -287,32 +287,65 @@ main,#app,.gh,.gh>div,.card,.new{min-width:0}
 .login-brand-tag{font-size:12px;color:var(--g);margin-top:5px;font-weight:600}
 .login-theme{margin-left:auto;width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--sf);border:1px solid var(--bd);color:var(--tx)}
 .login-theme svg{width:19px;height:19px}
-.account-dialog{width:min(100%,440px);background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:28px;box-shadow:0 12px 40px rgba(23,63,58,.08)}
-.account-dialog h1{font-size:27px;line-height:1.2;margin:0 0 8px;letter-spacing:-.03em}
-.account-dialog p{color:var(--mu);font-size:14px;line-height:1.55}
-.account-dialog label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
-.account-dialog input{width:100%;margin:0;min-height:46px}
+.account-dialog{width:min(100%,900px);background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:34px;box-shadow:0 12px 40px rgba(23,63,58,.08);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:42px;row-gap:22px;align-items:center}
+.account-status{grid-column:1/-1;display:none;font-size:13px;line-height:1.5;margin:0;padding:12px 15px;border-radius:9px;overflow-wrap:anywhere}
+.account-status.is-error{display:block;color:#9F2525;background:#FCECEC;border:1px solid #F3CACA}
+.account-status.is-success{display:block;color:#205C3B;background:#EAF5ED;border:1px solid #CBE5D1}
+.account-status.is-info{display:block;color:var(--mu);background:var(--bg);border:1px solid var(--bd)}
+.account-intro{padding:10px 0}
+.account-kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--g);margin-bottom:14px}
+.account-dialog h1{font-size:32px;line-height:1.15;margin:0 0 12px;letter-spacing:-.04em;color:var(--tx)}
+.account-dialog p{color:var(--mu);font-size:14px;line-height:1.65;margin:0}
+.account-dialog label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+.account-dialog input{width:100%;margin:0;min-height:48px}
 .account-dialog form{margin:0}
-.login-hint{font-size:12px!important;margin:10px 0 0}
-.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
-.account-actions button{min-height:46px}
+.account-form-panel{min-width:0}
+.login-hint{font-size:13px!important;line-height:1.7!important;margin:22px 0 0!important;padding:14px 16px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;color:var(--mu)}
+.password-field{position:relative}
+.password-field input{padding-right:54px}
+.password-toggle{position:absolute;right:5px;top:5px;width:40px;height:38px;min-height:38px;padding:8px;display:grid;place-items:center;border:0;background:transparent;color:var(--mu);border-radius:7px}
+.password-toggle:hover{background:var(--bg);color:var(--tx)}
+.password-toggle svg{width:20px;height:20px}
+.password-toggle .eye-closed{display:none}
+.password-toggle[aria-pressed="true"] .eye-open{display:none}
+.password-toggle[aria-pressed="true"] .eye-closed{display:block}
+.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.account-actions button{min-height:46px;font-size:13px;font-weight:650}
 .account-actions .p{grid-column:1/-1}
-.account-actions .login-guest{grid-column:1/-1;border:0;background:transparent;color:var(--mu);font-size:13px}
-.account-status{font-size:13px;color:var(--mu);min-height:20px;margin-top:14px;overflow-wrap:anywhere}
+.account-actions .google-button{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#303632;border:1px solid #D9DFDA;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.google-button:hover{background:#F8FAF8;border-color:#AEBBB2}
+.google-button svg{width:19px;height:19px;flex:none}
+.account-separator{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--mu);font-size:9px;font-weight:800;letter-spacing:.12em;margin:3px 0}
+.account-separator:before,.account-separator:after{content:"";height:1px;background:var(--bd);flex:1}
+.account-actions .secondary-action{background:var(--bg);border:1px solid var(--bd);color:var(--tx)}
+.account-actions .text-action{border:0;background:transparent;color:var(--g);padding:8px}
+.account-actions .text-action:hover{text-decoration:underline;background:transparent}
+.account-actions .danger-action{background:#FCECEC;color:#9F2525;border:1px solid #F3CACA}
+.verification-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.verification-actions button{width:100%}
+.account-actions [style*="display:none"]{display:none!important}
 .login-foot{font-size:12px;color:var(--mu);text-align:center;margin:0}
 body.account-open{overflow:hidden}
-@media(max-width:520px){
- .account-backdrop{justify-content:center;padding:20px 16px;gap:18px}
+@media(max-width:700px){
+ .account-backdrop{justify-content:flex-start;padding:20px 14px;gap:16px}
  .login-brand{gap:10px}
  .login-brand-mark{width:46px;height:46px}
  .login-brand-name{font-size:20px}
  .login-brand-sub{font-size:8px}
- .account-dialog{padding:22px 19px;border-radius:16px}
- .account-dialog h1{font-size:25px}
- .account-actions{grid-template-columns:1fr}
- .account-actions .p,.account-actions .login-guest{grid-column:auto}
+ .account-dialog{width:min(100%,520px);grid-template-columns:1fr;gap:12px;padding:24px 21px;border-radius:16px}
+ .account-status{grid-column:auto}
+ .account-intro{padding:0 0 5px}
+ .account-kicker{margin-bottom:9px}
+ .account-dialog h1{font-size:26px}
+ .login-hint{margin-top:12px!important}
+ .account-actions{margin-top:16px}
 }
-
+@media(max-width:420px){
+ .account-actions{grid-template-columns:1fr}
+ .account-actions .p,.account-actions .google-button,.account-separator,.verification-actions{grid-column:auto}
+ .verification-actions{grid-template-columns:1fr}
+ .account-dialog{padding:21px 17px}
+}
 </style>
 </head>
 <body>
@@ -325,26 +358,45 @@ body.account-open{overflow:hidden}
   <button class="login-theme" data-a="theme" type="button" aria-label="Cambiar tema" title="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
  </div>
  <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
-  <h1 id="account-title">Bienvenido/a</h1>
-  <p id="account-description">Accede a tu espacio de trabajo y continúa organizando tus clases.</p>
-  <form id="account-form">
-   <label for="account-email">Correo electrónico</label><input id="account-email" type="email" autocomplete="username" placeholder="nombre@correo.com" required>
-   <label for="account-password">Contraseña</label><input id="account-password" type="password" autocomplete="current-password" placeholder="Al menos 10 caracteres" required>
-   <p class="login-hint">Tu cuenta mantiene tus grupos y evaluaciones sincronizados entre dispositivos.</p>
-   <div class="account-actions">
-    <button class="p" type="button" data-account="login">Iniciar sesión</button>
-    <button type="button" data-account="register">Crear una cuenta</button>
-    <button type="button" data-account="google">Continuar con Google</button>
-    <button class="login-guest" type="button" data-account="guest">Continuar sin cuenta en este dispositivo</button>
-    <button class="login-guest" type="button" data-account="forgot">He olvidado mi contraseña</button>
-    <button class="login-guest" type="button" data-account="verified" style="display:none">Ya he verificado mi correo</button>
-    <button class="login-guest" type="button" data-account="resend" style="display:none">Reenviar correo de verificación</button>
-    <button type="button" data-account="linkGoogle" style="display:none">Vincular Google a mi cuenta</button>
-    <button type="button" data-account="close" style="display:none">Cerrar</button>
-    <button class="d" type="button" data-account="logout" style="display:none">Cerrar sesión</button>
-   </div>
-  </form>
-  <div class="account-status" id="account-status" aria-live="polite"></div>
+  <div class="account-status" id="account-status" role="status" aria-live="polite"></div>
+  <div class="account-intro">
+   <div class="account-kicker">TU ESPACIO DE TRABAJO</div>
+   <h1 id="account-title">Bienvenido/a</h1>
+   <p id="account-description">Accede a tu espacio de trabajo y continúa organizando tus clases.</p>
+   <div class="login-hint">Tus grupos, evaluaciones y anotaciones estarán disponibles cuando inicies sesión desde cualquiera de tus dispositivos.</div>
+  </div>
+  <div class="account-form-panel">
+   <form id="account-form">
+    <label for="account-email">Correo electrónico</label>
+    <input id="account-email" type="email" autocomplete="username" placeholder="nombre@correo.com" required>
+    <label for="account-password">Contraseña</label>
+    <div class="password-field">
+     <input id="account-password" type="password" autocomplete="current-password" placeholder="Al menos 10 caracteres" required>
+     <button class="password-toggle" type="button" data-account="togglePassword" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
+      <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.9M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/></svg>
+     </button>
+    </div>
+    <div class="account-actions">
+     <button class="p" type="button" data-account="login">Iniciar sesión</button>
+     <button type="button" data-account="register">Crear una cuenta</button>
+     <button class="google-button" type="button" data-account="google">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.1 17.7 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.1 5.3-4.5 6.9l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1Z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.6 2.6 10.8l7.9-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-6.4l-7.3-5.7c-2 1.3-4.6 2.1-8.7 2.1-6.3 0-11.6-3.6-13.5-9l-7.9 6.1C6.5 42.6 14.6 48 24 48Z"/></svg>
+      Continuar con Google
+     </button>
+     <div class="account-separator"><span>O TAMBIÉN PUEDES</span></div>
+     <button class="secondary-action" type="button" data-account="guest">Continuar sin cuenta en este dispositivo</button>
+     <button class="text-action" type="button" data-account="forgot">He olvidado mi contraseña</button>
+     <div class="verification-actions">
+      <button class="secondary-action" type="button" data-account="verified" style="display:none">Ya he verificado mi correo</button>
+      <button class="text-action" type="button" data-account="resend" style="display:none">Reenviar correo de verificación</button>
+     </div>
+     <button class="secondary-action" type="button" data-account="linkGoogle" style="display:none">Vincular Google a mi cuenta</button>
+     <button class="secondary-action" type="button" data-account="close" style="display:none">Cerrar</button>
+     <button class="danger-action" type="button" data-account="logout" style="display:none">Cerrar sesión</button>
+    </div>
+   </form>
+  </div>
  </section>
  <p class="login-foot">Un espacio de trabajo sencillo, privado y pensado para docentes.</p>
 </div>
@@ -384,7 +436,16 @@ async function initFirebaseAuth(){
 }
 let CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}scheduleCloudSave()};
-function accountStatus(message){const el=$('account-status');if(el)el.textContent=message||''}
+function accountStatus(message){
+ const el=$('account-status');if(!el)return;
+ const value=message||'';el.textContent=value;
+ el.className='account-status';
+ if(!value){el.style.display='none';return}
+ el.style.display='';
+ if(/sincronizado|cuenta creada|te hemos enviado|google se ha vinculado|sesión cerrada|correctamente|datos guardados/i.test(value))el.classList.add('is-success');
+ else if(/conectando|iniciando sesión|creando tu cuenta|comprobando|espera unos segundos/i.test(value))el.classList.add('is-info');
+ else el.classList.add('is-error');
+}
 function openAccount(){
  const logged=!!CLOUD.user,el=$('account-backdrop');
  const googleLinked=!!FIREBASE?.auth.currentUser?.providerData?.some(provider=>provider.providerId==='google.com');
@@ -549,6 +610,13 @@ async function accountAction(action){
  }catch(error){console.warn('DOCENTIA Firebase Auth:',error);accountStatus(firebaseErrorMessage(error))}
 }
 document.getElementById('account-form').addEventListener('submit',event=>{event.preventDefault();accountAction('login')});
+document.querySelector('[data-account="togglePassword"]').addEventListener('click',function(){
+ const input=$('account-password'),visible=input.type==='password';
+ input.type=visible?'text':'password';
+ this.setAttribute('aria-pressed',String(visible));
+ this.setAttribute('aria-label',visible?'Ocultar contraseña':'Mostrar contraseña');
+ this.title=visible?'Ocultar contraseña':'Mostrar contraseña';
+});
 window.addEventListener('online',()=>{if(CLOUD.ready)scheduleCloudSave();else restoreCloudSession()});
 function evDef(){const n=new Date(),y=n.getMonth()>=7?n.getFullYear():n.getFullYear()-1;return[[y+'-09-10',y+'-12-22'],[(y+1)+'-01-08',(y+1)+'-03-27'],[(y+1)+'-04-06',(y+1)+'-06-22']]}
 function curEv(){const t=today(),e=S.evd||evDef();for(let i=0;i<3;i++)if(t>=e[i][0]&&t<=e[i][1])return i+1;let n=1;for(let i=0;i<3;i++)if(e[i][1]<t)n=i+1;return n}
