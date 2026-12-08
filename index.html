@@ -219,7 +219,7 @@ async function connectCloud(user){
   try{localStorage.setItem('docentia-local-backup-before-sync',JSON.stringify({groups:S.groups,evd:S.evd,createdAt:new Date().toISOString()}))}catch(e){}
   if(confirm('Esta cuenta ya tiene datos y este dispositivo también. Se ha guardado una copia local de seguridad. Pulsa Aceptar para cargar los datos de la cuenta en este dispositivo. Si eliges Cancelar, se mantendrán los datos locales y no se activará la sincronización.')){
    init(remote.data);save();CLOUD.revision=remote.revision;render();
-  }else{CLOUD.user=null;CLOUD.ready=false;accountStatus('Se mantienen los datos locales. No se ha activado la sincronización.');return}
+  }else{try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}CLOUD.user=null;CLOUD.ready=false;accountStatus('Se mantienen los datos locales. No se ha activado la sincronización.');return}
  }else CLOUD.revision=remote.revision;
  CLOUD.user=user;CLOUD.ready=true;openAccount();accountStatus('Cuenta conectada. Sincronización activada.');
 }
