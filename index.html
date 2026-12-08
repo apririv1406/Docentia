@@ -492,7 +492,7 @@ function firebaseErrorMessage(error){
 async function accountAction(action){
  if(action==='open'){openAccount();return}
  if(action==='close'){closeAccount();return}
- if(action==='guest'){closeAccount();return}
+ if(action==='guest'){if(FIREBASE?.auth.currentUser&&!CLOUD.user)await FIREBASE.signOut(FIREBASE.auth);closeAccount();return}
  if(!FIREBASE){accountStatus('El servicio de acceso todavía se está iniciando. Espera unos segundos.');return}
  if(action==='logout'){
   try{await FIREBASE.signOut(FIREBASE.auth)}catch(e){}
@@ -645,7 +645,7 @@ const TOUR_STEPS=[
  {title:'3. Registra las calificaciones',body:'En «Notas» encontrarás una tabla con el alumnado y las actividades que hayas creado. Escribe la calificación de cada alumno: la media se calcula automáticamente teniendo en cuenta los pesos de las columnas.',tip:'Puedes consultar todo el curso o filtrar por la 1.ª, 2.ª o 3.ª evaluación. Si una prueba es sobre 20, configura su nota máxima como 20 en Ajustes.'},
  {title:'4. Evalúa con rúbricas',body:'En «Rúbricas» crea una rúbrica, añade un criterio por línea y define los niveles con su puntuación. Después toca las casillas de cada alumno para asignar el nivel alcanzado en cada criterio.',tip:'La nota de la rúbrica se calcula automáticamente y se incorpora a la tabla de Notas como una columna.'},
  {title:'5. Pasa lista y organiza el aula',body:'En «Asistencia» selecciona la fecha y toca el estado de cada alumno para alternar entre presente, falta, retraso y falta justificada. También puedes marcar a todo el grupo como presente.',tip:'En «Plano de clase» configura filas y columnas, selecciona un alumno y toca un pupitre para colocarlo. Puedes moverlo o quitarlo cuando lo necesites.'},
- {title:'6. Consulta resultados y guarda tus datos',body:'El apartado «Resumen» muestra la media del grupo, el porcentaje de aprobados, la asistencia, la distribución de notas y la evolución por evaluaciones. En Ajustes puedes exportar notas y asistencia a CSV.',tip:'Importante: los datos se guardan en este navegador y dispositivo; no se sincronizan automáticamente. Descarga periódicamente una «Copia de seguridad» JSON y guárdala en un lugar seguro. Podrás restaurarla desde Ajustes.'},
+ {title:'6. Consulta resultados y guarda tus datos',body:'El apartado «Resumen» muestra la media del grupo, el porcentaje de aprobados, la asistencia, la distribución de notas y la evolución por evaluaciones. En Ajustes puedes exportar notas y asistencia a CSV.',tip:'Si inicias sesión, tus grupos y evaluaciones se sincronizan entre dispositivos. Si continúas sin cuenta, los datos permanecen en este navegador. En ambos casos puedes crear una «Copia de seguridad» JSON desde Ajustes para conservar una copia propia.'},
  {title:'¡Ya puedes empezar!',body:'Eso es todo. Crea tu primer grupo y adapta DOCENTIA a tu forma de trabajar. Puedes volver a consultar esta guía en cualquier momento desde «Guía de uso».',tip:'DOCENTIA también puede instalarse como aplicación y dispone de funciones sin conexión una vez cargada.'}
 ];
 function paintTutorial(){
