@@ -379,6 +379,23 @@ function dashboard(){
  '<section class="docentia-dash-panel"><div class="docentia-dash-panel-head"><h2>Accesos de trabajo</h2></div><div class="suite-actions">'+btn('Abrir Planner','global-planner')+btn('Mi horario','global-timetable')+btn('Recursos','global-resources')+btn('Informes','global-reports')+'</div></section></div>';
 }
 
+
+function globalClasses(){
+ const groups=S.groups||[];
+ const cards=groups.map(g=>{
+  const color=/^#[0-9a-fA-F]{6}$/.test(g.color||'')?g.color:'#397A70';
+  const marks=(g.students||[]).map(st=>avg(g,st,'all')).filter(v=>v!=null);
+  const bins=[0,0,0,0,0];
+  marks.forEach(v=>bins[Math.min(4,Math.max(0,Math.floor(v/2)))]++);
+  const max=Math.max(1,...bins),meanMark=gp(g,'all');
+  return '<button class="docentia-group-card" data-a="open" data-id="'+safe(g.id)+'" style="--group-color:'+color+';border-color:'+color+';background:color-mix(in srgb,'+color+' 12%,var(--sf))"><strong>'+safe(g.name)+'</strong><small>'+g.students.length+' alumnos · '+g.cols.length+' actividades evaluables</small><b>'+(meanMark==null?'—':fmt(meanMark)+'/10')+'</b><div class="docentia-group-visual" aria-label="Distribución de notas">'+bins.map((n,i)=>'<span title="'+['0 a 2','2 a 4','4 a 6','6 a 8','8 a 10'][i]+'" style="height:'+Math.max(5,n/max*34)+'px;opacity:'+(n?0.95:0.18)+'"></span>').join('')+'</div><small class="docentia-group-foot">'+marks.length+' alumnos con calificaciones</small></button>';
+ }).join('');
+ const total=groups.reduce((n,g)=>n+(g.students||[]).length,0);
+ byId('app').innerHTML=globalNav('classes')+head('Mis clases','Consulta tus grupos y accede al espacio de trabajo de cada uno')+
+ '<section class="docentia-dash-panel"><div class="docentia-dash-panel-head"><div><h2>Todos mis grupos</h2><p class="suite-sub">'+groups.length+' grupos · '+total+' alumnos</p></div></div>'+
+ (groups.length?'<div class="docentia-groups-grid">'+cards+'</div>':'<div class="docentia-dash-empty">Todavía no has creado ningún grupo.</div>')+'</section>';
+}
+
 function decorate(){
  const app=byId('app');if(!app)return;
  const g=G();
@@ -575,7 +592,7 @@ function renderApp(){
  if(view==='global-planner'){globalPlanner();return}
  if(view==='global-resources'){globalResources();return}
  if(view==='global-reports'){globalReports();return}
- if(view==='classes'){app.innerHTML=globalNav('classes')+dashboard();return}
+ if(view==='classes'){globalClasses();return}
  if(!G()){app.innerHTML=globalNav('home')+dashboard();return}
  originalRender();decorate();
 }
