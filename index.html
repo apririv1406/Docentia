@@ -289,7 +289,7 @@ function showTutorial(){tourIndex=0;paintTutorial()}
 function closeTutorial(){const el=document.getElementById('docentia-tour');if(el)el.remove();try{localStorage.setItem(TOUR_KEY,'done')}catch(e){}}
 
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-a]');if(!t)return;
+ const t=e.target.closest('[data-a], [data-tour]');if(!t)return;
  const tour=t.dataset.tour;
  if(tour==='next'){tourIndex=Math.min(TOUR_STEPS.length-1,tourIndex+1);paintTutorial();return}
  if(tour==='back'){tourIndex=Math.max(0,tourIndex-1);paintTutorial();return}
