@@ -387,6 +387,7 @@ const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}schedule
 function accountStatus(message){const el=$('account-status');if(el)el.textContent=message||''}
 function openAccount(){
  const logged=!!CLOUD.user,el=$('account-backdrop');
+ const googleLinked=!!FIREBASE?.auth.currentUser?.providerData?.some(provider=>provider.providerId==='google.com');
  if(el)el.classList.add('open');document.body.classList.add('account-open');
  $('account-title').textContent=logged?'Tu cuenta DOCENTIA':'Bienvenido/a';
  $('account-description').textContent=logged?'Sesión iniciada como '+CLOUD.user.email+'. Tus datos se sincronizan cuando hay conexión.':'Accede a tu espacio de trabajo y continúa organizando tus clases.';
@@ -398,7 +399,7 @@ function openAccount(){
  document.querySelector('[data-account="forgot"]').style.display=logged?'none':'';
  document.querySelector('[data-account="verified"]').style.display='none';
  document.querySelector('[data-account="resend"]').style.display='none';
- document.querySelector('[data-account="linkGoogle"]').style.display=logged?'':'none';
+ document.querySelector('[data-account="linkGoogle"]').style.display=logged&&!googleLinked?'':'none';
  document.querySelector('[data-account="close"]').style.display=logged?'':'none';
  document.querySelector('[data-account="logout"]').style.display=logged?'':'none';
 }
@@ -735,7 +736,10 @@ try{if(localStorage.getItem(TOUR_KEY)!=='done')showTutorial()}catch(e){showTutor
   const logged=typeof CLOUD!=='undefined'&&!!CLOUD.user;
   if(accountButton)accountButton.textContent=logged?'Mi cuenta':'Iniciar sesión';
   document.querySelectorAll('[data-account="login"],[data-account="register"],[data-account="google"],[data-account="guest"],[data-account="forgot"]').forEach(item=>item.style.display=logged?'none':'');
-  document.querySelectorAll('[data-account="close"],[data-account="logout"],[data-account="linkGoogle"]').forEach(item=>item.style.display=logged?'':'none');
+  document.querySelectorAll('[data-account="close"],[data-account="logout"]').forEach(item=>item.style.display=logged?'':'none');
+  const linkGoogle=document.querySelector('[data-account="linkGoogle"]');
+  const googleLinked=!!FIREBASE?.auth.currentUser?.providerData?.some(provider=>provider.providerId==='google.com');
+  if(linkGoogle)linkGoogle.style.display=logged&&!googleLinked?'':'none';
  }
  paintThemeButton();
  const status=document.getElementById('account-status');
