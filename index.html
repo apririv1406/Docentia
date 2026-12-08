@@ -345,6 +345,8 @@ body.account-open{overflow:hidden}
  .verification-actions{grid-template-columns:1fr}
  .account-dialog{padding:21px 17px}
 }
+
+#app .att-just{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:650}#app .att-just input{width:16px;height:16px;min-height:16px}#app .att-note{display:block;width:min(100%,360px);min-width:170px;margin-top:5px;font-size:12px;padding:7px 9px}#app .suite-attendance-summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;color:var(--mu);font-size:12px}#app .suite-attendance-summary span{background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:5px 9px}
 </style>
 </head>
 <body>
@@ -686,11 +688,15 @@ function vRub(g){
  h+=`<div class="card"><h2>Nueva rúbrica</h2><div class="row"><input id="rn" placeholder="Nombre (Ej.: Exposición oral)"></div><textarea id="rc" placeholder="Un criterio por línea:&#10;Contenido&#10;Expresión&#10;Trabajo en equipo"></textarea><p class="mu" style="margin-top:8px">Niveles (nombre | nota de 0 a 10):</p><textarea id="rl">Insuficiente | 2,5\nSuficiente | 5\nNotable | 7,5\nExcelente | 10</textarea><div class="row" style="margin-top:8px"><button class="p" data-a="radd">Crear rúbrica</button></div></div>`;
  return h;
 }
-const ST={'':'·',A:'✓',F:'F',R:'R',J:'J'},NX={'':'A',A:'F',F:'R',R:'J',J:''};
+const ST={'':'·',A:'✓',F:'F',R:'R',J:'F'},NX={'':'A',A:'F',F:'R',R:''};
 function vAsist(g){
  if(!g.students.length)return '<div class="card empty">Añade alumnado en Ajustes.</div>';
- const d=g.att[S.date]||{},tot=s=>Object.values(g.att).filter(x=>x[s.id]==='F').length;
- return `<div class="chips"><button data-a="dd" data-n="-1">←</button><input type="date" id="dt" value="${S.date}"><button data-a="dd" data-n="1">→</button><button data-a="allp" class="p">Todos presentes</button></div><div class="wrap"><table><thead><tr><th>Alumno/a</th><th>Hoy</th><th>Faltas</th></tr></thead><tbody>${g.students.map(s=>`<tr><td>${esc(s.name)}</td><td><button class="lv ${d[s.id]||''}" data-a="att" data-s="${s.id}">${ST[d[s.id]||'']}</button></td><td id="f_${s.id}">${tot(s)}</td></tr>`).join('')}</tbody></table></div><p class="mu">Toca para cambiar: ✓ presente · F falta · R retraso · J justificada.</p>`;
+ g.attInfo=g.attInfo||{};
+ const d=g.att[S.date]||{},meta=g.attInfo[S.date]||{};
+ const status=s=>d[s.id]==='J'?'F':(d[s.id]||'');
+ const count=(s,onlyUnjustified)=>Object.entries(g.att).filter(([date,day])=>{const code=day[s.id],info=(g.attInfo[date]||{})[s.id]||{};return (code==='F'||code==='J')&&(onlyUnjustified?!info.justified&&code!=='J':true)}).length;
+ const rows=g.students.map(s=>{const code=status(s),info=meta[s.id]||{},justified=!!info.justified||d[s.id]==='J';return `<tr><td><strong>${esc(s.name)}</strong></td><td><button class="lv ${code}" data-a="att" data-s="${s.id}" aria-label="Cambiar asistencia de ${esc(s.name)}">${ST[code]||'·'}</button></td><td><label class="att-just"><input type="checkbox" data-att-just="${s.id}" ${justified?'checked':''} ${code!=='F'?'disabled':''}> Justificada</label><input class="att-note" type="text" data-att-note="${s.id}" value="${esc(info.note||'')}" placeholder="Observación (opcional)" aria-label="Observación de ${esc(s.name)}"></td><td id="f_${s.id}">${count(s,false)}</td><td id="fu_${s.id}">${count(s,true)}</td></tr>`}).join('');
+ return `<div class="chips"><button data-a="dd" data-n="-1">←</button><input type="date" id="dt" value="${S.date}"><button data-a="dd" data-n="1">→</button><button data-a="allp" class="p">Todos presentes</button></div><div class="suite-attendance-summary"><span>F = falta</span><span>R = retraso</span><span>✓ = presente</span></div><div class="wrap"><table><thead><tr><th>Alumno/a</th><th>Estado</th><th>Justificación y observaciones</th><th>Faltas</th><th>No justificadas</th></tr></thead><tbody>${rows}</tbody></table></div><p class="mu">Marca primero F para habilitar la justificación. Las observaciones quedan guardadas en el historial del alumno.</p>`;
 }
 function vPlano(g){
  const p=g.plan,placed=new Set(Object.entries(p.s).filter(([k])=>{const[r,c]=k.split('-');return r<p.r&&c<p.c}).map(e=>e[1]));
@@ -739,7 +745,7 @@ document.addEventListener('click',e=>{
  const a=t.dataset.a,d=t.dataset,g=G();
  if(a==='tutorial'){showTutorial();return}
  if(a==='theme'){const r=document.documentElement,dk=r.dataset.theme==='dark';r.dataset.theme=dk?'light':'dark';try{localStorage.setItem('docentia-theme',r.dataset.theme)}catch(e){}return}
- if(a==='att'){const c=g.att[S.date]=g.att[S.date]||{};c[d.s]=NX[c[d.s]||''];t.className='lv '+c[d.s];t.textContent=ST[c[d.s]];$('f_'+d.s).textContent=Object.values(g.att).filter(x=>x[d.s]==='F').length;save();return}
+ if(a==='att'){const c=g.att[S.date]=g.att[S.date]||{};const current=c[d.s]==='J'?'F':(c[d.s]||'');c[d.s]=NX[current]||'';g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};const info=g.attInfo[S.date][d.s]=g.attInfo[S.date][d.s]||{};if(c[d.s]!=='F')info.justified=false;t.className='lv '+c[d.s];t.textContent=ST[c[d.s]]||'·';save();render();return}
  if(a==='rl'){const r=g.rub.find(x=>x.id===d.r),o=g.rv[d.r]=g.rv[d.r]||{},ar=o[d.s]=o[d.s]||[],i=+d.i;ar[i]=((ar[i]||0)+1)%(lvs(r).length+1);t.dataset.l=ar[i];t.style.setProperty('--c',lc(r,ar[i]));t.textContent=ar[i]||'·';$('r_'+d.s).textContent=fmt(rg(g,d.r,d.s));save();return}
  if(a==='xn'||a==='xa'||a==='xb'){S.out=a==='xn'?csvN(g):a==='xa'?csvA(g):JSON.stringify(cloudData());$('xt').value=S.out;return}
  if(a==='xc'){$('xt').select();try{document.execCommand('copy');$('xm').textContent='Copiado'}catch(x){}return}
@@ -756,7 +762,7 @@ document.addEventListener('click',e=>{
  else if(a==='gdel'){if(S.pend==='g'){S.groups=S.groups.filter(x=>x.id!==g.id);S.v='home';S.pend=null}else S.pend='g'}
  else if(a==='color')g.color=d.c;
  else if(a==='dd'){const x=new Date(S.date);x.setDate(x.getDate()+ +d.n);S.date=x.toISOString().slice(0,10)}
- else if(a==='allp'){const c=g.att[S.date]=g.att[S.date]||{};g.students.forEach(s=>c[s.id]='A')}
+ else if(a==='allp'){const c=g.att[S.date]=g.att[S.date]||{};g.students.forEach(s=>{c[s.id]='A';if(g.attInfo?.[S.date]?.[s.id])g.attInfo[S.date][s.id].justified=false})}
  else if(a==='rsel')S.rs=d.id;
  else if(a==='radd'){const n=$('rn').value.trim(),cr=$('rc').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!n||!cr.length)return;const id=uid();const lv=plv($('rl').value);g.rub.push({id,name:n,crit:cr,lv:lv.length>1&&lv.length<7?lv:DLV.map(x=>({...x}))});g.cols.push({id:uid(),name:n,w:20,ev:curEv(),rub:id,max:10});S.rs=id}
  else if(a==='rdel'){if(S.pend==='r'){g.rub=g.rub.filter(r=>r.id!==S.rs);g.cols=g.cols.filter(c=>c.rub!==S.rs);S.rs=null;S.pend=null}else S.pend='r'}
@@ -773,8 +779,8 @@ document.addEventListener('change',e=>{
  if(d.s&&d.c){const raw=t.value.trim().replace(',','.'),k=d.s+'_'+d.c;
   if(raw==='')delete g.grades[k];else{const n=parseFloat(raw);if(isNaN(n)||n<0||n>(g.cols.find(x=>x.id===d.c).max||10)){t.value=fmt(g.grades[k]).replace('–','');return}g.grades[k]=n;t.value=fmt(n)}
   const m=avg(g,g.students.find(x=>x.id===d.s),S.ev),c=$('m_'+d.s);c.innerHTML=av(m);c.className='avg '+(m==null?'':m<5?'F':'A')}
- else if(d.evs!==undefined||d.eve!==undefined){S.evd=S.evd||evDef();if(d.evs!==undefined)S.evd[+d.evs][0]=t.value;else S.evd[+d.eve][1]=t.value;save();render();return}
- else if(d.gn)g.name=t.value.trim()||g.name;
+ else if(d.attJust){g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};g.attInfo[S.date][d.attJust]=g.attInfo[S.date][d.attJust]||{};g.attInfo[S.date][d.attJust].justified=t.checked;save();render();return}\n else if(d.attNote){g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};g.attInfo[S.date][d.attNote]=g.attInfo[S.date][d.attNote]||{};g.attInfo[S.date][d.attNote].note=t.value.trim();save();return}\n else if(d.evs!==undefined||d.eve!==undefined){S.evd=S.evd||evDef();if(d.evs!==undefined)S.evd[+d.evs][0]=t.value;else S.evd[+d.eve][1]=t.value;save();render();return}
+ else if(d.attJust){g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};g.attInfo[S.date][d.attJust]=g.attInfo[S.date][d.attJust]||{};g.attInfo[S.date][d.attJust].justified=t.checked;save();render();return}\n else if(d.attNote){g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};g.attInfo[S.date][d.attNote]=g.attInfo[S.date][d.attNote]||{};g.attInfo[S.date][d.attNote].note=t.value.trim();save();return}\n else if(d.gn)g.name=t.value.trim()||g.name;
  else if(d.sn)g.students.find(s=>s.id===d.sn).name=t.value.trim()||'Sin nombre';
  else if(d.cn)g.cols.find(c=>c.id===d.cn).name=t.value.trim()||'Columna';
  else if(d.cw)g.cols.find(c=>c.id===d.cw).w=Math.max(0,+t.value)||0;
