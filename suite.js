@@ -138,11 +138,46 @@ function dashboard(){
  (!demoExists?'<section class="docentia-demo-strip"><div><strong>¿Quieres explorar DOCENTIA con datos de ejemplo?</strong><p>Añade una clase ficticia completa sin modificar tus grupos ni tus datos actuales.</p></div><button class="p" data-suite-action="load-demo">Cargar clase de demostración</button></section>':'')+
  '<section class="docentia-dash-panel"><div class="docentia-dash-panel-head"><h2>Accesos de trabajo</h2></div><div class="suite-actions">'+btn('Abrir Planner','global-planner')+btn('Mi horario','global-timetable')+btn('Recursos','global-resources')+btn('Informes','global-reports')+'</div></section></div>';
 }
-\nfunction decorate(){const app=byId('app');if(!app)return;const g=G();if(g){prep(g);if(!app.querySelector('.docentia-global-nav')){const gh=app.querySelector('.gh');if(gh)gh.insertAdjacentHTML('beforebegin',globalNav('classes'))}const n=app.querySelector('nav');if(n&&!n.dataset.suite){n.dataset.suite='1';n.insertAdjacentHTML('afterend',tabs());n.remove()}}else{const hero=app.querySelector('.hero');if(hero&&!app.querySelector('.docentia-global-nav'))app.innerHTML=globalNav('home')+dashboard()}}
+
+function decorate(){const app=byId('app');if(!app)return;const g=G();if(g){prep(g);if(!app.querySelector('.docentia-global-nav')){const gh=app.querySelector('.gh');if(gh)gh.insertAdjacentHTML('beforebegin',globalNav('classes'))}const n=app.querySelector('nav');if(n&&!n.dataset.suite){n.dataset.suite='1';n.insertAdjacentHTML('afterend',tabs());n.remove()}}else{const hero=app.querySelector('.hero');if(hero&&!app.querySelector('.docentia-global-nav'))app.innerHTML=globalNav('home')+dashboard()}}
 function saveG(g){save();if(!CLOUD.ready)accountStatus('Guardado en este dispositivo.')}
 function csv(name,rows){const data=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function loadDemoGroup(){
+ const key='docentia-demo-2eso-matematicas-v1';
+ if(S.groups.some(x=>x.demoKey===key)){accountStatus('La clase de demostración ya está añadida.');return}
+ const names=['Lucía Romero','Hugo Martín','Sofía Sánchez','Mateo García','Valeria López','Daniel Torres','Carmen Ruiz','Pablo Navarro','Alba Molina','Marcos Ortega','Irene Castro','Adrián Vega'];
+ const students=names.map(name=>({id:uid(),name}));
+ const defs=[['Prueba: números enteros',35,1],['Actividades y cuaderno',25,1],['Proyecto: matemáticas en contexto',40,1],['Prueba: fracciones',35,2],['Resolución de problemas',25,2],['Proyecto: geometría',40,2],['Prueba: proporcionalidad',40,3],['Trabajo diario',25,3]];
+ const cols=defs.map(x=>({id:uid(),name:x[0],w:x[1],max:10,ev:x[2]}));
+ const rubricId=uid(),rubCol={id:uid(),name:'Rúbrica: razonamiento matemático',w:35,max:10,ev:3,rub:rubricId};
+ const rubric={id:rubricId,name:'Razonamiento matemático',crit:['Comprensión y planteamiento | 2','Estrategia y procedimiento | 2','Comunicación matemática | 1'],lv:[{n:'Inicial',v:2.5},{n:'En desarrollo',v:5},{n:'Adecuado',v:7.5},{n:'Avanzado',v:10}]};
+ const matrix=[[8.2,8.5,9,7.8,8,8.5,8,8.5],[6.5,7,7.5,6.8,7,7,6.5,7],[4.2,5.5,5,4.8,5,5.5,5,5.5],[9.2,9,9.5,9,9.2,9.5,9.3,9],[5.5,6,6.5,5.8,6,6.5,6,6.5],[7.2,7.5,7,7.8,7.2,7.5,7.8,7.5],[3.8,4.5,4,4.2,4.5,4,4.5,4],[8.5,8,8.8,8.2,8.5,8.8,8.5,8.8],[6.8,7.2,7,6.5,7,7.2,7,7.2],[5,5.5,5.2,5.5,5.8,5.5,5.8,5.5],[9.5,9.2,9.8,9.3,9.5,9.8,9.5,9.8],[4.8,5,5.5,5,5.2,5.5,5.2,5.5]];
+ const grades={};students.forEach((s,i)=>cols.forEach((c,j)=>grades[s.id+'_'+c.id]=matrix[i][j]));
+ const rv={[rubricId]:{}};students.forEach((s,i)=>{const level=Math.max(1,Math.min(4,Math.round(matrix[i][7]/2.5)));rv[rubricId][s.id]=[level,level,level]});
+ const att={};['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-07','2026-12-08'].forEach((date,di)=>{att[date]={};students.forEach((s,si)=>{const v=(si+di)%17;att[date][s.id]=v===0?'F':v===1?'R':v===2?'J':'A'})});
+ const group={id:uid(),name:'2.º ESO B · Matemáticas',demoKey:key,isDemo:true,color:'#54766A',students,cols:[...cols,rubCol],grades,att,rub:[rubric],rv,plan:{c:6,r:2,s:{}},profiles:{},lessons:[
+  {id:uid(),date:'2026-12-09',title:'Proporcionalidad directa e inversa',status:'Preparada',duration:55,objective:'Distinguir relaciones de proporcionalidad directa e inversa y resolver problemas cotidianos.',activities:'Activación de ideas previas; explicación guiada; resolución cooperativa de problemas; puesta en común.',materials:'Pizarra, cuaderno y fichas de problemas'},
+  {id:uid(),date:'2026-12-11',title:'Porcentajes en situaciones reales',status:'Planificada',duration:55,objective:'Calcular porcentajes, descuentos e incrementos.',activities:'Problema inicial; trabajo por parejas con folletos; corrección razonada.',materials:'Folletos comerciales y calculadora'},
+  {id:uid(),date:'2026-12-14',title:'Taller de escalas y planos',status:'Planificada',duration:55,objective:'Aplicar escalas numéricas y gráficas.',activities:'Lectura de planos; mediciones; creación de un plano sencillo.',materials:'Reglas, papel cuadriculado y planos'}
+ ],journal:{
+  '2026-12-02':{topic:'Repaso de fracciones',body:'Se repasaron equivalencias, comparación y operaciones con fracciones. La mayoría resolvió correctamente los ejercicios guiados.',incidents:'Conviene reforzar la simplificación y la búsqueda de denominador común.',homework:'Actividades 4, 5 y 6 de la ficha de repaso.'},
+  '2026-12-04':{topic:'Resolución de problemas',body:'Trabajo cooperativo en pequeños grupos. Se insistió en explicar el procedimiento y comprobar si el resultado tiene sentido.',incidents:'Dos alumnos necesitaron apoyo individual para identificar los datos relevantes.',homework:'Terminar el problema 8 y preparar una pregunta para la próxima sesión.'}
+ },resources:[
+  {id:uid(),title:'GeoGebra · Calculadora gráfica',url:'https://www.geogebra.org/calculator',type:'Actividad',notes:'Representación y exploración de relaciones matemáticas'},
+  {id:uid(),title:'Proyecto EDIA · Recursos educativos',url:'https://procomun.intef.es/',type:'Documento',notes:'Materiales educativos abiertos para adaptar a clase'}
+ ],timetable:[
+  {id:uid(),day:1,start:'09:00',end:'10:00',room:'Aula 2B',subject:'Matemáticas'},
+  {id:uid(),day:2,start:'10:00',end:'11:00',room:'Aula 2B',subject:'Matemáticas'},
+  {id:uid(),day:3,start:'09:00',end:'10:00',room:'Aula 2B',subject:'Matemáticas'},
+  {id:uid(),day:4,start:'12:00',end:'13:00',room:'Aula 2B',subject:'Matemáticas'},
+  {id:uid(),day:5,start:'11:00',end:'12:00',room:'Aula 2B',subject:'Matemáticas'}
+ ]};
+ students.forEach((s,i)=>{group.profiles[s.id]={strengths:i%3===0?'Buen razonamiento y participación en actividades cooperativas.':'Participa en las tareas y progresa con la práctica.',support:matrix[i][7]<5?'Reforzar cálculo básico y resolución paso a paso.':'',notes:'Ficha ficticia de demostración. No corresponde a una persona real.'};group.plan.s[Math.floor(i/6)+'_'+(i%6)]=s.id});
+ S.groups.push(group);save();window.render();accountStatus('Clase de demostración añadida. Tus grupos anteriores no se han modificado.');
+}
 function action(a,el){
  let g=G(),id=el.dataset.id;if(g)prep(g);
+ if(a==='load-demo'){loadDemoGroup();return}
  if(a==='save-preferences'){S.preferences=S.preferences||{};S.preferences.teacherName=valIn('pref-teacher');S.preferences.schoolName=valIn('pref-school');S.preferences.academicYear=byId('pref-year')?valIn('pref-year'):(S.preferences.academicYear||'2026/2027');S.preferences.startDate=byId('pref-start')?valIn('pref-start'):(S.preferences.startDate||'2026-09-01');S.preferences.endDate=byId('pref-end')?valIn('pref-end'):(S.preferences.endDate||'2027-08-31');saveG(g);globalSettings();accountStatus('Configuración guardada.');return}
  if(a==='backup-all'){const box=byId('global-backup');if(box)box.value=JSON.stringify(cloudData(),null,2);return}
  if(a==='select-backup'){byId('global-backup')?.select();return}
