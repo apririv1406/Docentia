@@ -782,8 +782,7 @@ document.addEventListener('change',e=>{
  else if(d.attJust){g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};g.attInfo[S.date][d.attJust]=g.attInfo[S.date][d.attJust]||{};g.attInfo[S.date][d.attJust].justified=t.checked;save();render();return}
  else if(d.attNote){g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};g.attInfo[S.date][d.attNote]=g.attInfo[S.date][d.attNote]||{};g.attInfo[S.date][d.attNote].note=t.value.trim();save();return}
  else if(d.evs!==undefined||d.eve!==undefined){S.evd=S.evd||evDef();if(d.evs!==undefined)S.evd[+d.evs][0]=t.value;else S.evd[+d.eve][1]=t.value;save();render();return}
- else if(d.attJust){g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};g.attInfo[S.date][d.attJust]=g.attInfo[S.date][d.attJust]||{};g.attInfo[S.date][d.attJust].justified=t.checked;save();render();return}
- else if(d.attNote){g.attInfo=g.attInfo||{};g.attInfo[S.date]=g.attInfo[S.date]||{};g.attInfo[S.date][d.attNote]=g.attInfo[S.date][d.attNote]||{};g.attInfo[S.date][d.attNote].note=t.value.trim();save();return}\n else if(d.gn)g.name=t.value.trim()||g.name;
+ else if(d.gn)g.name=t.value.trim()||g.name;
  else if(d.sn)g.students.find(s=>s.id===d.sn).name=t.value.trim()||'Sin nombre';
  else if(d.cn)g.cols.find(c=>c.id===d.cn).name=t.value.trim()||'Columna';
  else if(d.cw)g.cols.find(c=>c.id===d.cw).w=Math.max(0,+t.value)||0;
