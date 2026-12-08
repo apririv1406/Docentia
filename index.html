@@ -174,10 +174,111 @@ input.n{min-height:42px;width:68px}
 .account-dialog input{width:100%;margin:5px 0 10px}
 .account-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .account-status{font-size:13px;color:var(--mu);min-height:20px;margin-top:12px}
+
+/* DOCENTIA · responsive reforzado */
+html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+body{min-height:100vh}
+.top{width:100%;min-width:0;gap:12px;flex-wrap:wrap}
+.top>div{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+main,#app,.gh,.gh>div,.card,.new{min-width:0}
+.grid,.g2,.kpis{width:100%;min-width:0}
+.row{min-width:0}
+.row>*{min-width:0;max-width:100%}
+.row input:not(.s){flex:1 1 145px;width:auto}
+.row select{flex:1 1 90px;max-width:100%}
+.wrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.wrap table{width:max-content;min-width:100%}
+.wrap th,.wrap td{white-space:nowrap}
+.account-dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
+.account-dialog input{width:100%;max-width:100%}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+.header-account{min-height:40px;padding:7px 15px;border-radius:999px;background:var(--g);border-color:var(--g);color:#fff;font-size:14px;font-weight:700}
+.header-help{min-height:38px;padding:6px 8px;border:0;background:transparent;color:var(--mu);font-size:13px;font-weight:500}
+.header-help:hover{color:var(--tx);text-decoration:underline}
+.header-theme{width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--sf);border:1px solid var(--bd);color:var(--tx)}
+.header-theme svg{width:19px;height:19px;display:block}
+.seat{min-width:68px}
+.seats{min-width:max-content}
+.card:has(.seats){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hist{min-width:0}
+.hb{grid-template-columns:minmax(0,1.1fr) minmax(70px,3fr) 36px;gap:7px}
+@media(min-width:1201px){
+ .top{padding-left:32px;padding-right:32px}
+ main{padding-left:32px;padding-right:32px}
+}
+@media(max-width:900px){
+ .top{padding:14px 20px}
+ main{padding-left:20px;padding-right:20px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav{max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ nav button{flex:0 0 auto}
+}
+@media(max-width:600px){
+ body{font-size:15px}
+ .top{padding:10px 14px;gap:8px;align-items:center}
+ .brand{font-size:18px;gap:7px}
+ .brand svg{width:34px;height:34px}
+ .header-actions{gap:4px}
+ .header-account{min-height:38px;padding:6px 11px;font-size:12px}
+ .header-help{min-height:36px;padding:5px 6px;font-size:12px}
+ .header-theme{width:38px;height:38px;min-height:38px}
+ main{padding:0 12px 28px}
+ .grid,.g2{grid-template-columns:minmax(0,1fr);gap:12px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .kpi{padding:14px 8px;min-width:0}
+ .kpi b{font-size:30px}
+ .card{padding:14px;margin-bottom:11px}
+ .gc .bar{padding:16px 16px 0}
+ .gc .in{padding:12px 16px 15px}
+ .hero h1{font-size:clamp(27px,8vw,34px)}
+ .gh{margin-bottom:10px}
+ .gh>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .gh h1{font-size:clamp(23px,6vw,30px);overflow-wrap:anywhere}
+ nav{gap:5px;margin:10px 0 14px}
+ nav button{min-height:42px;padding:7px 13px;font-size:13px}
+ .chips{gap:6px}
+ .chips button,.chip{font-size:13px;padding:6px 11px}
+ .row{gap:7px}
+ .row button{flex:0 0 auto}
+ .row input:not(.s),.row select{flex:1 1 125px}
+ .row input.s{flex:1 1 72px;width:72px;max-width:100%}
+ .wrap{border-radius:12px}
+ th,td{padding:9px 10px;font-size:13px}
+ td:first-child,th:first-child{min-width:120px}
+ input.n{width:62px;min-width:62px}
+ .hb{grid-template-columns:minmax(0,1fr) minmax(55px,1.5fr) 34px;font-size:12px;gap:6px}
+ .hist{gap:3px}
+ .hist small{font-size:9px}
+ .account-backdrop{padding:12px;align-items:center}
+ .account-dialog{width:100%;padding:18px}
+ .account-actions{gap:7px}
+ .account-actions button{flex:1 1 125px}
+ .tour-backdrop{padding:10px}
+ .tour-dialog{width:100%;max-height:calc(100dvh - 20px);padding:18px}
+ .seats{gap:6px}
+ .seat{min-width:68px;min-height:58px;font-size:11px}
+ .board{font-size:12px}
+}
+@media(max-width:360px){
+ .top{padding-left:10px;padding-right:10px}
+ .brand{font-size:16px}
+ .brand svg{width:30px;height:30px}
+ .header-account{padding:5px 8px;font-size:11px}
+ .header-help{font-size:11px;padding:4px}
+ .header-theme{width:35px;height:35px;min-height:35px}
+ main{padding-left:9px;padding-right:9px}
+ .kpis{gap:7px}
+ .kpi b{font-size:26px}
+ .card{padding:12px}
+}
+@media(hover:none){.gc:hover{transform:none;box-shadow:var(--sh)}}
+
 </style>
 </head>
 <body>
-<div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><div style="display:flex;gap:6px;align-items:center"><button class="t" data-account="open">Cuenta</button><button class="t" data-a="tutorial">Guía de uso</button><button class="t" data-a="theme">Cambiar tema</button></div></div>
+<div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><div class="header-actions"><button class="header-account" data-account="open">Iniciar sesión</button><button class="header-help" data-a="tutorial" title="Abrir guía de uso">Ayuda</button><button class="header-theme" data-a="theme" type="button" aria-label="Cambiar al tema oscuro" title="Cambiar al tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div></div>
 <main id="app"></main>
 <div class="account-backdrop" id="account-backdrop">
  <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
@@ -194,6 +295,7 @@ input.n{min-height:42px;width:68px}
   <div class="account-status" id="account-status" aria-live="polite"></div>
  </section>
 </div>
+<script>try{if(localStorage.getItem("docentia-onboarding-v1")===null)localStorage.setItem("docentia-onboarding-v1","done")}catch(e){}</script>
 <script>
 const K='cuaderno-profesor.v1',COL=['#173F3A','#54766A','#8A9B8B','#B59A62','#365B53','#6F8276','#A78B58','#49645D'];
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,9);
@@ -432,6 +534,41 @@ document.addEventListener('change',e=>{
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
 try{if(localStorage.getItem(TOUR_KEY)!=='done')showTutorial()}catch(e){showTutorial()}
+</script>
+<script>
+(function(){
+ const actions=document.querySelector('.header-actions');
+ if(!actions)return;
+ const themeButton=actions.querySelector('.header-theme');
+ const accountButton=actions.querySelector('.header-account');
+ function paintThemeButton(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  themeButton.innerHTML=dark
+   ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+   : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>';
+  const label=dark?'Cambiar al tema claro':'Cambiar al tema oscuro';
+  themeButton.setAttribute('aria-label',label);themeButton.title=label;
+ }
+ function paintAccountButton(){
+  const logged=typeof CLOUD!=='undefined'&&!!CLOUD.user;
+  accountButton.textContent=logged?'Mi cuenta':'Iniciar sesión';
+  document.querySelectorAll('[data-account="login"],[data-account="register"]').forEach(item=>item.style.display=logged?'none':'');
+  const logout=document.querySelector('[data-account="logout"]');
+  if(logout)logout.style.display=logged?'':'none';
+ }
+ paintThemeButton();
+ const status=document.getElementById('account-status');
+ if(status&&'MutationObserver' in window)new MutationObserver(paintAccountButton).observe(status,{childList:true,characterData:true,subtree:true});
+ document.addEventListener('click',function(event){
+  if(event.target.closest('[data-a="theme"]'))paintThemeButton();
+  if(event.target.closest('[data-account="login"],[data-account="register"],[data-account="logout"]'))setTimeout(paintAccountButton,0);
+ });
+ (async function(){
+  try{if(typeof restoreCloudSession==='function')await restoreCloudSession()}catch(error){console.warn('DOCENTIA: sesión no disponible',error)}
+  paintAccountButton();
+  if(!(typeof CLOUD!=='undefined'&&CLOUD.user)&&typeof openAccount==='function')openAccount();
+ })();
+})();
 </script>
 </body>
 </html>
