@@ -211,12 +211,14 @@ function openAccount(){const el=$('account-backdrop');if(el)el.classList.add('op
 function closeAccount(){$('account-backdrop').classList.remove('open')}
 function scheduleCloudSave(){if(!CLOUD.ready||!CLOUD.user)return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(syncLocalToCloud,900)}
 async function api(path,options={}){const response=await fetch(path,{credentials:'same-origin',...options,headers:{'content-type':'application/json',...(options.headers||{})}});let body={};try{body=await response.json()}catch(e){}if(!response.ok){const error=new Error(body.error||'REQUEST_FAILED');error.status=response.status;error.body=body;throw error}return body}
+function cloudData(){return{groups:S.groups,...(Array.isArray(S.evd)?{evd:S.evd}:{})}}
+function hasCloudData(data){return Array.isArray(data?.groups)&&data.groups.length>0||Array.isArray(data?.evd)}
 async function syncLocalToCloud(){
  if(!CLOUD.ready||!navigator.onLine)return;
  if(CLOUD.busy){scheduleCloudSave();return}
  CLOUD.busy=true;
  try{
-  const result=await api('/api/data',{method:'PUT',body:JSON.stringify({revision:CLOUD.revision,data:{groups:S.groups,evd:S.evd}})});
+  const result=await api('/api/data',{method:'PUT',body:JSON.stringify({revision:CLOUD.revision,data:cloudData()})});
   CLOUD.revision=result.revision;accountStatus('Sincronizado · '+new Date(result.updatedAt).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}));
  }catch(error){
   if(error.status===409){CLOUD.ready=false;accountStatus('Hay cambios desde otro dispositivo. Para evitar perder datos, la sincronización se ha detenido.')}
@@ -226,14 +228,14 @@ async function syncLocalToCloud(){
 }
 async function connectCloud(user,showDialog=true){
  const remote=await api('/api/data');
- const localHasData=S.groups.length>0,remoteHasData=Array.isArray(remote.data?.groups)&&remote.data.groups.length>0;
+ const localData=cloudData(),localHasData=hasCloudData(localData),remoteHasData=hasCloudData(remote.data);
  if(localHasData&&!remoteHasData){
-  const put=await api('/api/data',{method:'PUT',body:JSON.stringify({revision:remote.revision,data:{groups:S.groups,evd:S.evd}})});
+  const put=await api('/api/data',{method:'PUT',body:JSON.stringify({revision:remote.revision,data:localData})});
   CLOUD.revision=put.revision;
  }else if(!localHasData&&remoteHasData){
   init(remote.data);save();CLOUD.revision=remote.revision;render();
  }else if(localHasData&&remoteHasData){
-  try{localStorage.setItem('docentia-local-backup-before-sync',JSON.stringify({groups:S.groups,evd:S.evd,createdAt:new Date().toISOString()}))}catch(e){}
+  try{localStorage.setItem('docentia-local-backup-before-sync',JSON.stringify({...localData,createdAt:new Date().toISOString()}))}catch(e){}
   if(confirm('Esta cuenta ya tiene datos y este dispositivo también. Se ha guardado una copia local de seguridad. Pulsa Aceptar para cargar los datos de la cuenta en este dispositivo. Si eliges Cancelar, se mantendrán los datos locales y no se activará la sincronización.')){
    init(remote.data);save();CLOUD.revision=remote.revision;render();
   }else{try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}CLOUD.user=null;CLOUD.ready=false;accountStatus('Se mantienen los datos locales. No se ha activado la sincronización.');return}
