@@ -446,6 +446,10 @@ function accountStatus(message){
  else el.classList.add('is-error');
 }
 function openAccount(){
+ accountStatus('');
+ $('account-password').type='password';
+ const passwordToggle=document.querySelector('[data-account="togglePassword"]');
+ if(passwordToggle){passwordToggle.setAttribute('aria-pressed','false');passwordToggle.setAttribute('aria-label','Mostrar contraseña');passwordToggle.title='Mostrar contraseña'}
  const logged=!!CLOUD.user,el=$('account-backdrop');
  const googleLinked=!!FIREBASE?.auth.currentUser?.providerData?.some(provider=>provider.providerId==='google.com');
  if(el)el.classList.add('open');document.body.classList.add('account-open');
