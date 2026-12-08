@@ -220,6 +220,7 @@ async function syncLocalToCloud(){
   CLOUD.revision=result.revision;accountStatus('Sincronizado · '+new Date(result.updatedAt).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}));
  }catch(error){
   if(error.status===409){CLOUD.ready=false;accountStatus('Hay cambios desde otro dispositivo. Para evitar perder datos, la sincronización se ha detenido.')}
+  else if(error.status===401){CLOUD.ready=false;CLOUD.user=null;accountStatus('La sesión ha caducado. Inicia sesión de nuevo para continuar sincronizando.')}
   else accountStatus(navigator.onLine?'No se ha podido sincronizar. Se mantienen los datos en este dispositivo.':'Sin conexión. Los cambios se guardarán aquí y se sincronizarán al volver a conectarte.');
  }finally{CLOUD.busy=false}
 }
