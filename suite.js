@@ -96,8 +96,8 @@ function navigateGlobal(key){
  if(key==='plan'){view='global-planner';globalPlanner();return}
  if(key==='recursos'){view='global-resources';globalResources();return}
  if(key==='informes'){view='global-reports';globalReports();return}
- if(key==='home'){view=null;S.v=null;window.render();return}
- if(key==='classes'){view='classes';S.v=null;window.render();return}
+ if(key==='home'){view=null;S.v=null;renderApp();return}
+ if(key==='classes'){view='classes';S.v=null;renderApp();return}
 }
 function head(title,sub,extra=''){return '<div class="suite-toolbar"><div><h2 class="suite-title">'+title+'</h2><p class="suite-sub">'+sub+'</p></div>'+extra+'</div>'}
 function shell(g,body){const active=({plan:'plan',horario:'horario',recursos:'recursos',informes:'informes'})[view]||'classes';return globalNav(active)+'<div class="gh"><div><button data-a="home">← Clases</button><h1>'+safe(g.name)+'</h1></div></div>'+tabs()+body}
