@@ -334,7 +334,12 @@ body.account-open{overflow:hidden}
    <div class="account-actions">
     <button class="p" type="button" data-account="login">Iniciar sesión</button>
     <button type="button" data-account="register">Crear una cuenta</button>
+    <button type="button" data-account="google">Continuar con Google</button>
     <button class="login-guest" type="button" data-account="guest">Continuar sin cuenta en este dispositivo</button>
+    <button class="login-guest" type="button" data-account="forgot">He olvidado mi contraseña</button>
+    <button class="login-guest" type="button" data-account="verified" style="display:none">Ya he verificado mi correo</button>
+    <button class="login-guest" type="button" data-account="resend" style="display:none">Reenviar correo de verificación</button>
+    <button type="button" data-account="linkGoogle" style="display:none">Vincular Google a mi cuenta</button>
     <button type="button" data-account="close" style="display:none">Cerrar</button>
     <button class="d" type="button" data-account="logout" style="display:none">Cerrar sesión</button>
    </div>
@@ -354,6 +359,29 @@ let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 function init(o){S=o&&o.groups?o:{groups:[]};S.groups.forEach((g,i)=>{g.students=g.students||[];g.cols=g.cols||[];g.grades=g.grades||{};g.att=g.att||{};g.rub=g.rub||[];g.rv=g.rv||{};g.plan=g.plan||{c:6,r:5,s:{}};g.color=g.color||COL[i%COL.length]});Object.assign(S,{v:'home',tab:'notas',ev:'all',date:today(),sel:null,pend:null,rs:null,out:''})}
 init(S);
 try{const savedTheme=localStorage.getItem('docentia-theme');if(savedTheme==='light'||savedTheme==='dark')document.documentElement.dataset.theme=savedTheme;else document.documentElement.dataset.theme='light'}catch(e){document.documentElement.dataset.theme='light'}
+let FIREBASE=null;
+const FIREBASE_CONFIG={
+ apiKey:"AIzaSyB_XNPIyjTfsh2_Y-FhAwrRffmc6pPhfYM",
+ authDomain:"docentia-3c6f5.firebaseapp.com",
+ projectId:"docentia-3c6f5",
+ storageBucket:"docentia-3c6f5.firebasestorage.app",
+ messagingSenderId:"283317505478",
+ appId:"1:283317505478:web:834259d31eaf0c47d6f6c7"
+};
+async function initFirebaseAuth(){
+ const [appSdk,authSdk]=await Promise.all([
+  import('https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js')
+ ]);
+ const app=appSdk.initializeApp(FIREBASE_CONFIG),auth=authSdk.getAuth(app);
+ await authSdk.setPersistence(auth,authSdk.browserLocalPersistence);
+ FIREBASE={...authSdk,auth,app};
+ await new Promise((resolve,reject)=>{
+  let unsubscribe=()=>{};
+  unsubscribe=authSdk.onAuthStateChanged(auth,()=>{unsubscribe();resolve()},reject);
+ });
+ return FIREBASE;
+}
 let CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}scheduleCloudSave()};
 function accountStatus(message){const el=$('account-status');if(el)el.textContent=message||''}
@@ -365,7 +393,12 @@ function openAccount(){
  $('account-email').value=CLOUD.user?.email||'';$('account-password').value='';
  document.querySelector('[data-account="login"]').style.display=logged?'none':'';
  document.querySelector('[data-account="register"]').style.display=logged?'none':'';
+ document.querySelector('[data-account="google"]').style.display=logged?'none':'';
  document.querySelector('[data-account="guest"]').style.display=logged?'none':'';
+ document.querySelector('[data-account="forgot"]').style.display=logged?'none':'';
+ document.querySelector('[data-account="verified"]').style.display='none';
+ document.querySelector('[data-account="resend"]').style.display='none';
+ document.querySelector('[data-account="linkGoogle"]').style.display=logged?'':'none';
  document.querySelector('[data-account="close"]').style.display=logged?'':'none';
  document.querySelector('[data-account="logout"]').style.display=logged?'':'none';
 }
@@ -373,8 +406,12 @@ function closeAccount(){$('account-backdrop').classList.remove('open');document.
 function scheduleCloudSave(){if(!CLOUD.ready||!CLOUD.user)return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(syncLocalToCloud,900)}
 async function api(path,options={}){
  let response,body={};
- try{response=await fetch(path,{credentials:'same-origin',...options,headers:{'content-type':'application/json',...(options.headers||{})}})}
- catch(cause){const error=new Error('NETWORK_ERROR');error.endpoint=path;error.cause=cause;throw error}
+ try{
+  const headers={'content-type':'application/json',...(options.headers||{})};
+  const firebaseUser=FIREBASE?.auth.currentUser;
+  if(firebaseUser)headers.Authorization='Bearer '+await firebaseUser.getIdToken();
+  response=await fetch(path,{credentials:'same-origin',...options,headers});
+ }catch(cause){const error=new Error('NETWORK_ERROR');error.endpoint=path;error.cause=cause;throw error}
  try{body=await response.json()}catch(e){}
  if(!response.ok){const error=new Error(body.error||'REQUEST_FAILED');error.status=response.status;error.body=body;error.endpoint=path;error.requestId=body.requestId||null;throw error}
  return body
@@ -406,40 +443,109 @@ async function connectCloud(user,showDialog=true){
   try{localStorage.setItem('docentia-local-backup-before-sync',JSON.stringify({...localData,createdAt:new Date().toISOString()}))}catch(e){}
   if(confirm('Esta cuenta ya tiene datos y este dispositivo también. Se ha guardado una copia local de seguridad. Pulsa Aceptar para cargar los datos de la cuenta en este dispositivo. Si eliges Cancelar, se mantendrán los datos locales y no se activará la sincronización.')){
    init(remote.data);save();CLOUD.revision=remote.revision;render();
-  }else{try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}CLOUD.user=null;CLOUD.ready=false;accountStatus('Se mantienen los datos locales. No se ha activado la sincronización.');return}
+  }else{
+   await FIREBASE.signOut(FIREBASE.auth);CLOUD.user=null;CLOUD.ready=false;
+   accountStatus('Se mantienen los datos locales. No se ha activado la sincronización.');return;
+  }
  }else CLOUD.revision=remote.revision;
  CLOUD.user=user;CLOUD.ready=true;if(showDialog)closeAccount();accountStatus('Cuenta conectada. Sincronización activada.');
 }
 async function restoreCloudSession(){
- try{const session=await api('/api/auth');if(session.authenticated)await connectCloud(session.user,false)}
- catch(error){if(error.status!==401){console.warn('DOCENTIA: no se pudo recuperar la sesión',error);accountStatus(error.message==='INTERNAL_ERROR'?'No se ha podido recuperar la sesión porque el servidor ha devuelto un error interno.'+(error.requestId?' Referencia: '+error.requestId:''):'No se ha podido comprobar la sesión. Inténtalo de nuevo.');}}
+ try{
+  const user=FIREBASE?.auth.currentUser;if(!user)return;
+  await FIREBASE.reload(user);
+  if(!user.emailVerified){
+   accountStatus('Tu correo aún no está verificado. Revisa tu bandeja de entrada y confirma la dirección para activar la sincronización.');
+   document.querySelector('[data-account="verified"]').style.display='';
+   document.querySelector('[data-account="resend"]').style.display='';return;
+  }
+  await user.getIdToken(true);
+  const session=await api('/api/auth');
+  if(session.authenticated)await connectCloud(session.user,false);
+ }catch(error){
+  if(error.status!==401){console.warn('DOCENTIA: no se pudo recuperar la sesión',error);accountStatus('No se ha podido comprobar la sesión. Inténtalo de nuevo.');}
+ }
+}
+async function finishVerifiedSignIn(){
+ const user=FIREBASE?.auth.currentUser;
+ if(!user){accountStatus('Inicia sesión primero para comprobar tu correo.');return}
+ await FIREBASE.reload(user);
+ if(!user.emailVerified){accountStatus('Todavía no aparece como verificado. Abre el enlace que te hemos enviado y vuelve a intentarlo.');return}
+ await user.getIdToken(true);
+ await connectCloud({id:user.uid,email:user.email});
+}
+function firebaseErrorMessage(error){
+ const messages={
+  'auth/email-already-in-use':'Ya existe una cuenta con ese correo. Inicia sesión.',
+  'auth/invalid-email':'El correo electrónico no parece válido.',
+  'auth/weak-password':'La contraseña debe tener al menos 10 caracteres.',
+  'auth/invalid-credential':'El correo o la contraseña no son correctos.',
+  'auth/user-disabled':'Esta cuenta está desactivada.',
+  'auth/too-many-requests':'Se han realizado demasiados intentos. Espera un poco y vuelve a probar.',
+  'auth/popup-closed-by-user':'Se ha cerrado la ventana de Google antes de terminar.',
+  'auth/popup-blocked':'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes e inténtalo de nuevo.',
+  'auth/network-request-failed':'No hay conexión con el servicio de acceso. Comprueba tu conexión.',
+  'auth/account-exists-with-different-credential':'Ya hay una cuenta con ese correo. Inicia sesión con el método que utilizaste al registrarte y después podrás vincular Google desde Mi cuenta.'
+ };
+ return messages[error.code]||'No se ha podido completar la operación. '+(error.code||'');
 }
 async function accountAction(action){
  if(action==='open'){openAccount();return}
  if(action==='close'){closeAccount();return}
  if(action==='guest'){closeAccount();return}
+ if(!FIREBASE){accountStatus('El servicio de acceso todavía se está iniciando. Espera unos segundos.');return}
  if(action==='logout'){
-  try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}
+  try{await FIREBASE.signOut(FIREBASE.auth)}catch(e){}
   CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};openAccount();accountStatus('Sesión cerrada. Tus datos locales no se han borrado.');return
  }
- const email=$('account-email').value.trim(),password=$('account-password').value;
- if(!email||!password){accountStatus('Introduce tu correo y contraseña.');return}
- accountStatus(action==='register'?'Creando cuenta…':'Iniciando sesión…');
  try{
-  const result=await api('/api/auth',{method:'POST',body:JSON.stringify({action,email,password})});
-  await connectCloud(result.user);
- }catch(error){
-  const messages={INVALID_EMAIL:'El correo electrónico no parece válido.',PASSWORD_LENGTH:'La contraseña debe tener entre 10 y 128 caracteres.',EMAIL_ALREADY_REGISTERED:'Ya existe una cuenta con ese correo. Inicia sesión.',INVALID_CREDENTIALS:'El correo o la contraseña no son correctos.',DATABASE_NOT_CONFIGURED:'La base de datos aún no está conectada en Cloudflare.',NETWORK_ERROR:'No hay conexión con DOCENTIA. Comprueba tu conexión e inténtalo de nuevo.'};
-  let message=messages[error.message]||'No se ha podido completar la operación.';
-  if(error.message==='INTERNAL_ERROR'){
-   message=error.endpoint==='/api/data'
-    ?'El acceso se ha procesado, pero el servidor ha fallado al cargar los datos de tu cuenta.'
-    :'El servidor ha fallado al validar tu cuenta.';
-   if(error.requestId)message+=' Referencia: '+error.requestId;
-   message+=' El error queda registrado para poder localizarlo en Cloudflare.';
-  }else if(!messages[error.message])message+=' ('+error.message+')';
-  accountStatus(message);
- }
+  if(action==='forgot'){
+   const email=$('account-email').value.trim();
+   if(!email){accountStatus('Escribe tu correo para enviarte el enlace de recuperación.');return}
+   await FIREBASE.sendPasswordResetEmail(FIREBASE.auth,email);
+   accountStatus('Si existe una cuenta con ese correo, recibirás un mensaje para restablecer la contraseña.');return;
+  }
+  if(action==='resend'){
+   const user=FIREBASE.auth.currentUser;
+   if(!user){accountStatus('Inicia sesión primero para reenviar la verificación.');return}
+   await FIREBASE.sendEmailVerification(user);accountStatus('Te hemos enviado otro correo de verificación.');return;
+  }
+  if(action==='verified'){accountStatus('Comprobando la verificación…');await finishVerifiedSignIn();return}
+  if(action==='linkGoogle'){
+   const provider=new FIREBASE.GoogleAuthProvider();
+   await FIREBASE.linkWithPopup(FIREBASE.auth.currentUser,provider);
+   await finishVerifiedSignIn();accountStatus('Google se ha vinculado a tu cuenta. Ya puedes usar ambos métodos de acceso.');return;
+  }
+  if(action==='google'){
+   accountStatus('Conectando con Google…');
+   const provider=new FIREBASE.GoogleAuthProvider();
+   await FIREBASE.signInWithPopup(FIREBASE.auth,provider);
+   await finishVerifiedSignIn();return;
+  }
+  const email=$('account-email').value.trim(),password=$('account-password').value;
+  if(!email||!password){accountStatus('Introduce tu correo y contraseña.');return}
+  if(action==='register'){
+   if(password.length<10){accountStatus('La contraseña debe tener al menos 10 caracteres.');return}
+   accountStatus('Creando tu cuenta…');
+   const credential=await FIREBASE.createUserWithEmailAndPassword(FIREBASE.auth,email,password);
+   await FIREBASE.sendEmailVerification(credential.user);
+   document.querySelector('[data-account="verified"]').style.display='';
+   document.querySelector('[data-account="resend"]').style.display='';
+   accountStatus('Cuenta creada. Te hemos enviado un correo para verificar tu dirección. Confírmalo y después pulsa «Ya he verificado mi correo».');return;
+  }
+  if(action==='login'){
+   accountStatus('Iniciando sesión…');
+   const credential=await FIREBASE.signInWithEmailAndPassword(FIREBASE.auth,email,password);
+   await FIREBASE.reload(credential.user);
+   if(!credential.user.emailVerified){
+    document.querySelector('[data-account="verified"]').style.display='';
+    document.querySelector('[data-account="resend"]').style.display='';
+    accountStatus('Tu correo aún no está verificado. Revisa tu bandeja de entrada y confirma la dirección antes de continuar.');return;
+   }
+   await credential.user.getIdToken(true);
+   await connectCloud({id:credential.user.uid,email:credential.user.email});return;
+  }
+ }catch(error){console.warn('DOCENTIA Firebase Auth:',error);accountStatus(firebaseErrorMessage(error))}
 }
 document.getElementById('account-form').addEventListener('submit',event=>{event.preventDefault();accountAction('login')});
 window.addEventListener('online',()=>{if(CLOUD.ready)scheduleCloudSave();else restoreCloudSession()});
@@ -628,19 +734,19 @@ try{if(localStorage.getItem(TOUR_KEY)!=='done')showTutorial()}catch(e){showTutor
  function paintAccountButton(){
   const logged=typeof CLOUD!=='undefined'&&!!CLOUD.user;
   if(accountButton)accountButton.textContent=logged?'Mi cuenta':'Iniciar sesión';
-  document.querySelectorAll('[data-account="login"],[data-account="register"],[data-account="guest"]').forEach(item=>item.style.display=logged?'none':'');
-  document.querySelectorAll('[data-account="close"],[data-account="logout"]').forEach(item=>item.style.display=logged?'':'none');
+  document.querySelectorAll('[data-account="login"],[data-account="register"],[data-account="google"],[data-account="guest"],[data-account="forgot"]').forEach(item=>item.style.display=logged?'none':'');
+  document.querySelectorAll('[data-account="close"],[data-account="logout"],[data-account="linkGoogle"]').forEach(item=>item.style.display=logged?'':'none');
  }
  paintThemeButton();
  const status=document.getElementById('account-status');
  if(status&&'MutationObserver' in window)new MutationObserver(paintAccountButton).observe(status,{childList:true,characterData:true,subtree:true});
  document.addEventListener('click',function(event){
   if(event.target.closest('[data-a="theme"]'))paintThemeButton();
-  if(event.target.closest('[data-account="login"],[data-account="register"],[data-account="logout"]'))setTimeout(paintAccountButton,0);
+  if(event.target.closest('[data-account]'))setTimeout(paintAccountButton,0);
  });
  (async function(){
   if(typeof openAccount==='function')openAccount();
-  try{if(typeof restoreCloudSession==='function')await restoreCloudSession()}catch(error){console.warn('DOCENTIA: sesión no disponible',error)}
+  try{await initFirebaseAuth();await restoreCloudSession()}catch(error){console.warn('DOCENTIA: Firebase no disponible',error);accountStatus('No se ha podido iniciar el servicio de acceso. Puedes seguir trabajando en este dispositivo y volver a intentarlo cuando haya conexión.')}
   paintAccountButton();
   if(typeof CLOUD!=='undefined'&&CLOUD.user)closeAccount();
  })();
