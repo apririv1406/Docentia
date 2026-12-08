@@ -275,25 +275,73 @@ main,#app,.gh,.gh>div,.card,.new{min-width:0}
 }
 @media(hover:none){.gc:hover{transform:none;box-shadow:var(--sh)}}
 
+
+/* DOCENTIA · pantalla de acceso */
+.account-backdrop{position:fixed;inset:0;z-index:10020;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:22px;padding:28px 18px;overflow-y:auto}
+.account-backdrop.open{display:flex}
+.login-brand{width:min(100%,440px);display:flex;align-items:center;gap:13px;position:relative}
+.login-brand-mark{width:54px;height:54px;flex:none}
+.login-brand-mark svg{width:100%;height:100%;display:block}
+.login-brand-name{font-size:23px;font-weight:800;letter-spacing:.07em;color:var(--tx)}
+.login-brand-sub{font-size:9px;letter-spacing:.12em;color:var(--mu);font-weight:700;margin-top:1px}
+.login-brand-tag{font-size:12px;color:var(--g);margin-top:5px;font-weight:600}
+.login-theme{margin-left:auto;width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--sf);border:1px solid var(--bd);color:var(--tx)}
+.login-theme svg{width:19px;height:19px}
+.account-dialog{width:min(100%,440px);background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:28px;box-shadow:0 12px 40px rgba(23,63,58,.08)}
+.account-dialog h1{font-size:27px;line-height:1.2;margin:0 0 8px;letter-spacing:-.03em}
+.account-dialog p{color:var(--mu);font-size:14px;line-height:1.55}
+.account-dialog label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
+.account-dialog input{width:100%;margin:0;min-height:46px}
+.account-dialog form{margin:0}
+.login-hint{font-size:12px!important;margin:10px 0 0}
+.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.account-actions button{min-height:46px}
+.account-actions .p{grid-column:1/-1}
+.account-actions .login-guest{grid-column:1/-1;border:0;background:transparent;color:var(--mu);font-size:13px}
+.account-status{font-size:13px;color:var(--mu);min-height:20px;margin-top:14px;overflow-wrap:anywhere}
+.login-foot{font-size:12px;color:var(--mu);text-align:center;margin:0}
+body.account-open{overflow:hidden}
+@media(max-width:520px){
+ .account-backdrop{justify-content:center;padding:20px 16px;gap:18px}
+ .login-brand{gap:10px}
+ .login-brand-mark{width:46px;height:46px}
+ .login-brand-name{font-size:20px}
+ .login-brand-sub{font-size:8px}
+ .account-dialog{padding:22px 19px;border-radius:16px}
+ .account-dialog h1{font-size:25px}
+ .account-actions{grid-template-columns:1fr}
+ .account-actions .p,.account-actions .login-guest{grid-column:auto}
+}
+
 </style>
 </head>
 <body>
 <div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><div class="header-actions"><button class="header-account" data-account="open">Iniciar sesión</button><button class="header-help" data-a="tutorial" title="Abrir guía de uso">Ayuda</button><button class="header-theme" data-a="theme" type="button" aria-label="Cambiar al tema oscuro" title="Cambiar al tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div></div>
 <main id="app"></main>
 <div class="account-backdrop" id="account-backdrop">
+ <div class="login-brand">
+  <div class="login-brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div><div class="login-brand-name">DOCENTIA</div><div class="login-brand-sub">CUADERNO DIGITAL DEL DOCENTE</div><div class="login-brand-tag">Organiza. Evalúa. Enseña.</div></div>
+  <button class="login-theme" data-a="theme" type="button" aria-label="Cambiar tema" title="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
+ </div>
  <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
-  <h2 id="account-title">Tu cuenta DOCENTIA</h2>
-  <p id="account-description">Crea una cuenta o inicia sesión para guardar tus datos y acceder a ellos desde otros dispositivos.</p>
-  <label for="account-email">Correo electrónico</label><input id="account-email" type="email" autocomplete="username" placeholder="tu@correo.com">
-  <label for="account-password">Contraseña</label><input id="account-password" type="password" autocomplete="current-password" placeholder="Al menos 10 caracteres">
-  <div class="account-actions">
-   <button class="p" data-account="login">Iniciar sesión</button>
-   <button data-account="register">Crear cuenta</button>
-   <button data-account="close">Cerrar</button>
-   <button class="d" data-account="logout" style="display:none">Cerrar sesión</button>
-  </div>
+  <h1 id="account-title">Bienvenido/a</h1>
+  <p id="account-description">Accede a tu espacio de trabajo y continúa organizando tus clases.</p>
+  <form id="account-form">
+   <label for="account-email">Correo electrónico</label><input id="account-email" type="email" autocomplete="username" placeholder="nombre@correo.com" required>
+   <label for="account-password">Contraseña</label><input id="account-password" type="password" autocomplete="current-password" placeholder="Al menos 10 caracteres" required>
+   <p class="login-hint">Tu cuenta mantiene tus grupos y evaluaciones sincronizados entre dispositivos.</p>
+   <div class="account-actions">
+    <button class="p" type="button" data-account="login">Iniciar sesión</button>
+    <button type="button" data-account="register">Crear una cuenta</button>
+    <button class="login-guest" type="button" data-account="guest">Continuar sin cuenta en este dispositivo</button>
+    <button type="button" data-account="close" style="display:none">Cerrar</button>
+    <button class="d" type="button" data-account="logout" style="display:none">Cerrar sesión</button>
+   </div>
+  </form>
   <div class="account-status" id="account-status" aria-live="polite"></div>
  </section>
+ <p class="login-foot">Un espacio de trabajo sencillo, privado y pensado para docentes.</p>
 </div>
 <script>try{if(localStorage.getItem("docentia-onboarding-v1")===null)localStorage.setItem("docentia-onboarding-v1","done")}catch(e){}</script>
 <script>
@@ -309,10 +357,28 @@ try{const savedTheme=localStorage.getItem('docentia-theme');if(savedTheme==='lig
 let CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}scheduleCloudSave()};
 function accountStatus(message){const el=$('account-status');if(el)el.textContent=message||''}
-function openAccount(){const el=$('account-backdrop');if(el)el.classList.add('open');accountStatus(CLOUD.user?'Sesión iniciada: '+CLOUD.user.email:'');$('account-description').textContent=CLOUD.user?'Tus datos se sincronizan con tu cuenta cuando hay conexión.':'Crea una cuenta o inicia sesión para guardar tus datos y acceder a ellos desde otros dispositivos.';$('account-email').value=CLOUD.user?.email||'';$('account-password').value='';document.querySelector('[data-account="logout"]').style.display=CLOUD.user?'':'none'}
-function closeAccount(){$('account-backdrop').classList.remove('open')}
+function openAccount(){
+ const logged=!!CLOUD.user,el=$('account-backdrop');
+ if(el)el.classList.add('open');document.body.classList.add('account-open');
+ $('account-title').textContent=logged?'Tu cuenta DOCENTIA':'Bienvenido/a';
+ $('account-description').textContent=logged?'Sesión iniciada como '+CLOUD.user.email+'. Tus datos se sincronizan cuando hay conexión.':'Accede a tu espacio de trabajo y continúa organizando tus clases.';
+ $('account-email').value=CLOUD.user?.email||'';$('account-password').value='';
+ document.querySelector('[data-account="login"]').style.display=logged?'none':'';
+ document.querySelector('[data-account="register"]').style.display=logged?'none':'';
+ document.querySelector('[data-account="guest"]').style.display=logged?'none':'';
+ document.querySelector('[data-account="close"]').style.display=logged?'':'none';
+ document.querySelector('[data-account="logout"]').style.display=logged?'':'none';
+}
+function closeAccount(){$('account-backdrop').classList.remove('open');document.body.classList.remove('account-open')}
 function scheduleCloudSave(){if(!CLOUD.ready||!CLOUD.user)return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(syncLocalToCloud,900)}
-async function api(path,options={}){const response=await fetch(path,{credentials:'same-origin',...options,headers:{'content-type':'application/json',...(options.headers||{})}});let body={};try{body=await response.json()}catch(e){}if(!response.ok){const error=new Error(body.error||'REQUEST_FAILED');error.status=response.status;error.body=body;throw error}return body}
+async function api(path,options={}){
+ let response,body={};
+ try{response=await fetch(path,{credentials:'same-origin',...options,headers:{'content-type':'application/json',...(options.headers||{})}})}
+ catch(cause){const error=new Error('NETWORK_ERROR');error.endpoint=path;error.cause=cause;throw error}
+ try{body=await response.json()}catch(e){}
+ if(!response.ok){const error=new Error(body.error||'REQUEST_FAILED');error.status=response.status;error.body=body;error.endpoint=path;error.requestId=body.requestId||null;throw error}
+ return body
+}
 function cloudData(){const data={...S};['v','tab','ev','date','sel','pend','rs','out'].forEach(key=>delete data[key]);return data}
 function hasCloudData(data){return !!data&&typeof data==='object'&&(Array.isArray(data.groups)&&data.groups.length>0||Object.keys(data).some(key=>key!=='groups'))}
 async function syncLocalToCloud(){
@@ -342,7 +408,7 @@ async function connectCloud(user,showDialog=true){
    init(remote.data);save();CLOUD.revision=remote.revision;render();
   }else{try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}CLOUD.user=null;CLOUD.ready=false;accountStatus('Se mantienen los datos locales. No se ha activado la sincronización.');return}
  }else CLOUD.revision=remote.revision;
- CLOUD.user=user;CLOUD.ready=true;if(showDialog)openAccount();accountStatus('Cuenta conectada. Sincronización activada.');
+ CLOUD.user=user;CLOUD.ready=true;if(showDialog)closeAccount();accountStatus('Cuenta conectada. Sincronización activada.');
 }
 async function restoreCloudSession(){
  try{const session=await api('/api/auth');if(session.authenticated)await connectCloud(session.user,false)}
@@ -351,6 +417,7 @@ async function restoreCloudSession(){
 async function accountAction(action){
  if(action==='open'){openAccount();return}
  if(action==='close'){closeAccount();return}
+ if(action==='guest'){closeAccount();return}
  if(action==='logout'){
   try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}
   CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};openAccount();accountStatus('Sesión cerrada. Tus datos locales no se han borrado.');return
@@ -362,10 +429,19 @@ async function accountAction(action){
   const result=await api('/api/auth',{method:'POST',body:JSON.stringify({action,email,password})});
   await connectCloud(result.user);
  }catch(error){
-  const messages={INVALID_EMAIL:'El correo electrónico no parece válido.',PASSWORD_LENGTH:'La contraseña debe tener entre 10 y 128 caracteres.',EMAIL_ALREADY_REGISTERED:'Ya existe una cuenta con ese correo. Inicia sesión.',INVALID_CREDENTIALS:'El correo o la contraseña no son correctos.',DATABASE_NOT_CONFIGURED:'La base de datos aún no está conectada en Cloudflare.'};
-  accountStatus(messages[error.message]||'No se ha podido completar la operación. '+error.message);
+  const messages={INVALID_EMAIL:'El correo electrónico no parece válido.',PASSWORD_LENGTH:'La contraseña debe tener entre 10 y 128 caracteres.',EMAIL_ALREADY_REGISTERED:'Ya existe una cuenta con ese correo. Inicia sesión.',INVALID_CREDENTIALS:'El correo o la contraseña no son correctos.',DATABASE_NOT_CONFIGURED:'La base de datos aún no está conectada en Cloudflare.',NETWORK_ERROR:'No hay conexión con DOCENTIA. Comprueba tu conexión e inténtalo de nuevo.'};
+  let message=messages[error.message]||'No se ha podido completar la operación.';
+  if(error.message==='INTERNAL_ERROR'){
+   message=error.endpoint==='/api/data'
+    ?'El acceso se ha procesado, pero el servidor ha fallado al cargar los datos de tu cuenta.'
+    :'El servidor ha fallado al validar tu cuenta.';
+   if(error.requestId)message+=' Referencia: '+error.requestId;
+   message+=' El error queda registrado para poder localizarlo en Cloudflare.';
+  }else if(!messages[error.message])message+=' ('+error.message+')';
+  accountStatus(message);
  }
 }
+document.getElementById('account-form').addEventListener('submit',event=>{event.preventDefault();accountAction('login')});
 window.addEventListener('online',()=>{if(CLOUD.ready)scheduleCloudSave();else restoreCloudSession()});
 function evDef(){const n=new Date(),y=n.getMonth()>=7?n.getFullYear():n.getFullYear()-1;return[[y+'-09-10',y+'-12-22'],[(y+1)+'-01-08',(y+1)+'-03-27'],[(y+1)+'-04-06',(y+1)+'-06-22']]}
 function curEv(){const t=today(),e=S.evd||evDef();for(let i=0;i<3;i++)if(t>=e[i][0]&&t<=e[i][1])return i+1;let n=1;for(let i=0;i<3;i++)if(e[i][1]<t)n=i+1;return n}
@@ -538,23 +614,22 @@ try{if(localStorage.getItem(TOUR_KEY)!=='done')showTutorial()}catch(e){showTutor
 <script>
 (function(){
  const actions=document.querySelector('.header-actions');
- if(!actions)return;
- const themeButton=actions.querySelector('.header-theme');
- const accountButton=actions.querySelector('.header-account');
+ const themeButtons=[...document.querySelectorAll('.header-theme,.login-theme')];
+ const themeButton=actions&&actions.querySelector('.header-theme');
+ const accountButton=actions&&actions.querySelector('.header-account');
  function paintThemeButton(){
   const dark=document.documentElement.dataset.theme==='dark';
-  themeButton.innerHTML=dark
+  themeButtons.forEach(button=>{button.innerHTML=dark
    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>';
   const label=dark?'Cambiar al tema claro':'Cambiar al tema oscuro';
-  themeButton.setAttribute('aria-label',label);themeButton.title=label;
+  button.setAttribute('aria-label',label);button.title=label;});
  }
  function paintAccountButton(){
   const logged=typeof CLOUD!=='undefined'&&!!CLOUD.user;
-  accountButton.textContent=logged?'Mi cuenta':'Iniciar sesión';
-  document.querySelectorAll('[data-account="login"],[data-account="register"]').forEach(item=>item.style.display=logged?'none':'');
-  const logout=document.querySelector('[data-account="logout"]');
-  if(logout)logout.style.display=logged?'':'none';
+  if(accountButton)accountButton.textContent=logged?'Mi cuenta':'Iniciar sesión';
+  if(document.getElementById('account-backdrop').classList.contains('open'))openAccount();
+
  }
  paintThemeButton();
  const status=document.getElementById('account-status');
