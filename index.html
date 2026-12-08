@@ -245,7 +245,7 @@ async function accountAction(action){
   accountStatus(messages[error.message]||'No se ha podido completar la operación. '+error.message);
  }
 }
-window.addEventListener('online',()=>{if(CLOUD.ready)scheduleCloudSave()});
+window.addEventListener('online',()=>{if(CLOUD.ready)scheduleCloudSave();else restoreCloudSession()});
 function evDef(){const n=new Date(),y=n.getMonth()>=7?n.getFullYear():n.getFullYear()-1;return[[y+'-09-10',y+'-12-22'],[(y+1)+'-01-08',(y+1)+'-03-27'],[(y+1)+'-04-06',(y+1)+'-06-22']]}
 function curEv(){const t=today(),e=S.evd||evDef();for(let i=0;i<3;i++)if(t>=e[i][0]&&t<=e[i][1])return i+1;let n=1;for(let i=0;i<3;i++)if(e[i][1]<t)n=i+1;return n}
 const G=()=>S.groups.find(x=>x.id===S.v);
