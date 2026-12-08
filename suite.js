@@ -133,6 +133,12 @@ body>.top{display:none!important}
 @media(prefers-reduced-motion:reduce){#app .class-section-content{animation:none}}
 
 
+
+#app .gh{background:linear-gradient(112deg,#183F39 0%,#28574D 100%);color:#fff;border-radius:17px;padding:17px 23px 20px;margin:0 0 17px;box-shadow:none}
+#app .gh>div{max-width:none}
+#app .gh h1{font-size:clamp(24px,3vw,31px);letter-spacing:-.04em}
+#app .gh button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:8px}
+
 /* DOCENTIA · sistema visual unificado de trabajo */
 #app{max-width:1540px;padding:0 clamp(12px,2.2vw,30px) 40px}
 #app .docentia-global-nav{position:sticky;top:6px;z-index:100;margin:8px 0 24px;padding:10px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);box-shadow:0 3px 16px rgba(20,40,34,.055)}
@@ -351,7 +357,7 @@ function dashboard(){
  '<section class="docentia-dash-panel"><div class="docentia-dash-panel-head"><h2>Accesos de trabajo</h2></div><div class="suite-actions">'+btn('Abrir Planner','global-planner')+btn('Mi horario','global-timetable')+btn('Recursos','global-resources')+btn('Informes','global-reports')+'</div></section></div>';
 }
 
-function decorate(){const app=byId('app');if(!app)return;const g=G();if(g){prep(g);if(!app.querySelector('.docentia-global-nav')){const gh=app.querySelector('.gh');if(gh)gh.insertAdjacentHTML('beforebegin',globalNav('classes'))}const n=app.querySelector('nav');if(n&&!n.dataset.suite){n.dataset.suite='1';n.insertAdjacentHTML('afterend',tabs());n.remove()}}else{const hero=app.querySelector('.hero');if(hero&&!app.querySelector('.docentia-global-nav'))app.innerHTML=globalNav('home')+dashboard()}}
+function decorate(){const app=byId('app');if(!app)return;const g=G();if(g){prep(g);if(!app.querySelector('.docentia-global-nav')){const gh=app.querySelector('.gh');if(gh)gh.insertAdjacentHTML('beforebegin',globalNav('classes'))}const n=app.querySelector('nav');if(n&&!n.dataset.suite){n.dataset.suite='1';n.insertAdjacentHTML('afterend',tabs());n.remove()}if(!app.querySelector('.class-workspace')){const rail=document.createElement('aside'),content=document.createElement('main'),workspace=document.createElement('div'),tab=app.querySelector('.suite-tabs'),keep=[...app.children].filter(x=>!x.classList.contains('docentia-global-nav')&&!x.classList.contains('gh'));rail.className='class-rail';rail.innerHTML='<div class="class-rail-title">ESPACIO DE CLASE</div>';content.className='class-content';workspace.className='class-workspace';if(tab)rail.appendChild(tab);keep.forEach(x=>content.appendChild(x));workspace.append(rail,content);app.appendChild(workspace)}}else{const hero=app.querySelector('.hero');if(hero&&!app.querySelector('.docentia-global-nav'))app.innerHTML=globalNav('home')+dashboard()}}
 function saveG(g){save();if(!CLOUD.ready)accountStatus('Guardado en este dispositivo.')}
 function csv(name,rows){const data=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function loadDemoGroup(){
