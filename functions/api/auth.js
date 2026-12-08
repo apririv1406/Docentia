@@ -1,11 +1,10 @@
-import { json, corsSafe, passwordHash, randomToken, createSession, sessionCookie, readJson } from "../_lib/auth.js";
+import { json, corsSafe, passwordHash, randomToken, createSession, sessionCookie, readJson, currentUser, cookieValue, sha256 } from "../_lib/auth.js";
 
 export async function onRequest({ request, env }) {
   if (!env.DOCENTIA_DB) return json({ error: "DATABASE_NOT_CONFIGURED" }, 503);
   if (!corsSafe(request)) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403);
 
   if (request.method === "GET") {
-    const { currentUser } = await import("../_lib/auth.js");
     const user = await currentUser(request, env);
     return user ? json({ authenticated: true, user: { id: user.id, email: user.email } }) : json({ authenticated: false }, 401);
   }
@@ -62,7 +61,6 @@ export async function onRequest({ request, env }) {
   }
 
   if (action === "logout") {
-    const { currentUser, cookieValue, sha256 } = await import("../_lib/auth.js");
     const user = await currentUser(request, env);
     const token = cookieValue(request);
     if (user && token) {
