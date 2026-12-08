@@ -36,10 +36,16 @@ const headerScript = `
     themeButton.title=label;
   }
   function paintAccountButton(){
+    const logged=typeof CLOUD!=='undefined'&&!!CLOUD.user;
     const button=actions.querySelector('.header-account');
-    if(button)button.textContent=typeof CLOUD!=='undefined'&&CLOUD.user?'Mi cuenta':'Iniciar sesión';
+    if(button)button.textContent=logged?'Mi cuenta':'Iniciar sesión';
+    document.querySelectorAll('[data-account="login"],[data-account="register"]').forEach(item=>item.style.display=logged?'none':'');
+    const logout=document.querySelector('[data-account="logout"]');
+    if(logout)logout.style.display=logged?'':'none';
   }
   paintThemeButton();
+  const accountStatus=document.getElementById('account-status');
+  if(accountStatus&&'MutationObserver' in window)new MutationObserver(paintAccountButton).observe(accountStatus,{childList:true,characterData:true,subtree:true});
   document.addEventListener('click',function(event){
     if(event.target.closest('[data-a="theme"]')){paintThemeButton()}
   });
