@@ -412,7 +412,7 @@ async function connectCloud(user,showDialog=true){
 }
 async function restoreCloudSession(){
  try{const session=await api('/api/auth');if(session.authenticated)await connectCloud(session.user,false)}
- catch(error){if(error.status!==401)console.warn('DOCENTIA: no se pudo recuperar la sesión',error)}
+ catch(error){if(error.status!==401){console.warn('DOCENTIA: no se pudo recuperar la sesión',error);accountStatus(error.message==='INTERNAL_ERROR'?'No se ha podido recuperar la sesión porque el servidor ha devuelto un error interno.'+(error.requestId?' Referencia: '+error.requestId:''):'No se ha podido comprobar la sesión. Inténtalo de nuevo.');}}
 }
 async function accountAction(action){
  if(action==='open'){openAccount();return}
@@ -628,8 +628,8 @@ try{if(localStorage.getItem(TOUR_KEY)!=='done')showTutorial()}catch(e){showTutor
  function paintAccountButton(){
   const logged=typeof CLOUD!=='undefined'&&!!CLOUD.user;
   if(accountButton)accountButton.textContent=logged?'Mi cuenta':'Iniciar sesión';
-  if(document.getElementById('account-backdrop').classList.contains('open'))openAccount();
-
+  document.querySelectorAll('[data-account="login"],[data-account="register"],[data-account="guest"]').forEach(item=>item.style.display=logged?'none':'');
+  document.querySelectorAll('[data-account="close"],[data-account="logout"]').forEach(item=>item.style.display=logged?'':'none');
  }
  paintThemeButton();
  const status=document.getElementById('account-status');
@@ -639,9 +639,10 @@ try{if(localStorage.getItem(TOUR_KEY)!=='done')showTutorial()}catch(e){showTutor
   if(event.target.closest('[data-account="login"],[data-account="register"],[data-account="logout"]'))setTimeout(paintAccountButton,0);
  });
  (async function(){
+  if(typeof openAccount==='function')openAccount();
   try{if(typeof restoreCloudSession==='function')await restoreCloudSession()}catch(error){console.warn('DOCENTIA: sesión no disponible',error)}
   paintAccountButton();
-  if(!(typeof CLOUD!=='undefined'&&CLOUD.user)&&typeof openAccount==='function')openAccount();
+  if(typeof CLOUD!=='undefined'&&CLOUD.user)closeAccount();
  })();
 })();
 </script>
