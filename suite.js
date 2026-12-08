@@ -132,13 +132,98 @@ body>.top{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){#app .class-section-content{animation:none}}
 
+
+/* DOCENTIA · sistema visual unificado de trabajo */
+#app{max-width:1540px;padding:0 clamp(12px,2.2vw,30px) 40px}
+#app .docentia-global-nav{position:sticky;top:6px;z-index:100;margin:8px 0 24px;padding:10px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);box-shadow:0 3px 16px rgba(20,40,34,.055)}
+#app .docentia-brand-mark{border-radius:9px;background:#173F3A;color:#F4F0E7}
+#app .docentia-brand-name{letter-spacing:.07em}
+#app .docentia-nav-links{justify-content:flex-start;gap:4px}
+#app .docentia-global-nav button,#app .docentia-more summary{border-radius:8px;font-size:13px;color:var(--mu);padding:9px 13px}
+#app .docentia-global-nav button.active,#app .docentia-more summary.active{background:#E7EFEB;color:#173F3A;box-shadow:inset 0 -2px #54766A}
+#app .class-banner{background:linear-gradient(112deg,#183F39 0%,#28574D 100%);color:#fff;border-radius:17px;padding:17px 23px 20px;margin-bottom:17px;position:relative;overflow:hidden}
+#app .class-banner:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-75px;top:-160px;box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02);pointer-events:none}
+#app .class-banner-meta{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+#app .class-banner-meta>span{font-size:9px;letter-spacing:.18em;color:#D8B978;font-weight:800}
+#app .class-back{border:1px solid rgba(255,255,255,.25)!important;background:rgba(255,255,255,.08)!important;color:#fff!important;border-radius:8px!important;padding:6px 11px!important;min-height:32px!important;font-size:12px!important}
+#app .class-banner-main{display:flex;align-items:center;gap:14px;margin-top:17px;position:relative;z-index:1}
+#app .class-avatar{width:49px;height:49px;border-radius:13px;background:#D8B978;color:#173F3A;display:grid;place-items:center;font-size:23px;font-weight:850}
+#app .class-banner h1{font-size:clamp(24px,3vw,31px);letter-spacing:-.04em;margin:0}
+#app .class-banner p{font-size:12px;color:#d9e5df;margin:4px 0 0}
+#app .class-workspace{display:grid;grid-template-columns:208px minmax(0,1fr);gap:20px;align-items:start}
+#app .class-rail{position:sticky;top:86px;background:var(--sf);border:1px solid var(--bd);border-radius:13px;padding:13px 10px;box-shadow:0 2px 10px rgba(20,40,34,.025)}
+#app .class-rail-title{font-size:9px;letter-spacing:.15em;font-weight:850;color:var(--mu);padding:3px 9px 10px}
+#app .class-rail .suite-tabs{display:flex;flex-direction:column;gap:3px;padding:0;margin:0;border:0}
+#app .class-rail .suite-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;border:0;border-radius:8px;background:transparent;padding:9px 10px;min-height:0;color:var(--tx)}
+#app .class-rail .suite-tabs button strong{font-size:13px;font-weight:750}
+#app .class-rail .suite-tabs button small{font-size:10px;color:var(--mu);font-weight:450}
+#app .class-rail .suite-tabs button:hover{background:var(--sf2)}
+#app .class-rail .suite-tabs button.active{background:#E8F0EC;box-shadow:inset 3px 0 #315D50}
+#app .class-rail .suite-tabs button.active strong{color:#173F3A}
+#app .class-content{min-width:0;animation:docentiaIn .18s ease-out}
+@keyframes docentiaIn{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+#app .gh{border-radius:12px;margin:0 0 16px;padding:14px 18px}
+#app .gh>div{max-width:none}
+#app .gh h1{font-size:26px}
+#app .gh button{border-radius:8px}
+#app .class-content .suite-toolbar{margin:2px 0 16px}
+#app .suite-panel,#app .card,#app .wrap,#app .gc{border-radius:12px;box-shadow:none}
+#app .suite-panel{padding:18px}
+#app .suite-title{font-size:24px;letter-spacing:-.035em}
+#app .suite-sub{line-height:1.55}
+#app .class-content input,#app .class-content select,#app .class-content textarea{border-radius:8px}
+#app .program-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 23px;background:#F0F4F1;border:1px solid #DDE7E0;border-radius:14px;margin-bottom:17px}
+#app .program-kicker{display:block;color:#56766A;font-size:9px;letter-spacing:.15em;font-weight:850}
+#app .program-intro h2{font-size:clamp(20px,2.4vw,27px);letter-spacing:-.04em;margin:7px 0 5px;color:#1B3932}
+#app .program-intro p{font-size:13px;color:#62716B;margin:0;max-width:650px}
+#app .program-count{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;width:74px;height:74px;border-radius:50%;background:#fff;border:1px solid #D9E3DD;color:#315D50}
+#app .program-count strong{font-size:25px;line-height:1}
+#app .program-count span{font-size:10px;margin-top:4px}
+#app .program-context,#app .program-create-sa{background:var(--sf);border:1px solid var(--bd);border-radius:13px;padding:18px;margin-bottom:17px}
+#app .program-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+#app .program-section-heading h3{font-size:19px;letter-spacing:-.025em;margin:4px 0}
+#app .program-section-heading p{font-size:12px;color:var(--mu);margin:3px 0}
+#app .program-source{font-size:11px;font-weight:750;color:#315D50;background:#EAF1ED;padding:7px 10px;border-radius:7px}
+#app .program-source-note,#app .program-form-note{font-size:11px;color:var(--mu);line-height:1.55;margin:11px 0 0}
+#app .program-source-note a{color:#315D50;font-weight:700}
+#app .program-situations{margin-top:22px}
+#app .program-create-sa{background:var(--sf2);border-style:dashed}
+#app .program-create-sa h4{font-size:14px;margin:0 0 8px}
+#app .program-sa-list{display:grid;gap:13px}
+#app .program-sa{background:var(--sf);border:1px solid var(--bd);border-radius:13px;padding:17px}
+#app .program-sa-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#app .program-sa-top h3{font-size:19px;margin:4px 0 0;letter-spacing:-.025em}
+#app .program-status{font-size:10px;color:#315D50;background:#EAF1ED;padding:6px 9px;border-radius:6px;white-space:nowrap}
+#app .program-sa-description{font-size:12px;color:var(--mu);margin:10px 0}
+#app .program-sa-facts{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:10px;color:var(--mu);padding:9px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+#app .program-product{background:var(--sf2);padding:10px 12px;border-radius:8px;margin-top:10px}
+#app .program-product small{font-size:9px;color:var(--mu);letter-spacing:.1em;font-weight:800}
+#app .program-product div{font-size:12px;margin-top:3px}
+#app .program-task-list{display:grid;gap:0;margin-top:8px}
+#app .program-task{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}
+#app .program-task-index{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:var(--sf2);font-size:10px;font-weight:800;color:var(--mu)}
+#app .program-task-title{font-size:13px;font-weight:750}
+#app .program-task-meta{font-size:10px;color:var(--mu);margin-top:3px}
+#app .program-task-main p{font-size:11px;color:var(--mu);margin:4px 0 0}
+#app .program-remove,.program-sa-footer button{font-size:10px!important;color:var(--mu)!important;background:transparent!important;border:0!important;padding:6px!important}
+#app .program-add-task{margin-top:11px;border:1px solid var(--bd);border-radius:9px;padding:10px 12px}
+#app .program-add-task summary{font-size:12px;font-weight:750;color:#315D50;cursor:pointer}
+#app .program-task-form{padding-top:10px}
+#app .program-sa-footer{display:flex;justify-content:flex-end;margin-top:8px}
+#app .program-empty,#app .program-empty-state{font-size:12px;color:var(--mu);padding:16px;text-align:center;background:var(--sf2);border-radius:9px}
+#app .program-empty-state strong{font-size:14px;color:var(--tx)}
+#app .program-empty-state p{margin:5px auto 0;max-width:480px}
+@media(max-width:850px){#app .class-workspace{grid-template-columns:1fr;gap:13px}#app .class-rail{position:static;padding:10px 9px}#app .class-rail .suite-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#app .class-rail .suite-tabs button{padding:8px 7px}#app .class-rail .suite-tabs button small{font-size:9px}}
+@media(max-width:560px){#app{padding-left:10px;padding-right:10px}#app .class-banner{padding:14px 15px 17px;border-radius:13px}#app .class-banner-main{margin-top:13px}#app .class-avatar{width:42px;height:42px}#app .class-rail .suite-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#app .program-intro{padding:16px}#app .program-count{width:58px;height:58px}#app .program-task{grid-template-columns:27px minmax(0,1fr);gap:8px}#app .program-remove{grid-column:2;justify-self:start}#app .program-sa{padding:13px}}
+@media(prefers-reduced-motion:reduce){#app .class-content{animation:none}}
+
 `;document.head.appendChild(st);
 function field(label,id,value='',type='text',wide=false,placeholder=''){return '<div class="suite-field '+(wide?'wide':'')+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" value="'+safe(value)+'" placeholder="'+safe(placeholder)+'"></div>'}
 function area(label,id,value='',wide=false,placeholder=''){return '<div class="suite-field '+(wide?'wide':'')+'"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" placeholder="'+safe(placeholder)+'">'+safe(value)+'</textarea></div>'}
 function select(label,id,opts,value){return '<div class="suite-field"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(o=>'<option value="'+o[0]+'" '+(String(o[0])===String(value)?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'}
 function btn(label,action,attrs='',primary=false){return '<button type="button" '+(primary?'class="p" ':'')+'data-suite-action="'+action+'" '+attrs+'>'+label+'</button>'}
 const nav=[['res','Resumen'],['notas','Notas'],['programacion','Programación'],['rub','Rúbricas'],['asist','Asistencia'],['plano','Plano'],['alumnos','Alumnado'],['diario','Diario'],['aj','Ajustes']];
-function tabs(){return '<div class="suite-tabs">'+nav.map(t=>'<button data-suite-tab="'+t[0]+'" class="'+((view||S.tab)===t[0]?'active':'')+'">'+t[1]+'</button>').join('')+'</div>'}
+function tabs(){const descriptions={res:'Vista general',notas:'Calificaciones',programacion:'Situaciones y tareas',rub:'Instrumentos',asist:'Registro diario',plano:'Distribución del aula',alumnos:'Fichas y seguimiento',diario:'Sesiones y observaciones',aj:'Datos de la clase'};return '<nav class="suite-tabs" aria-label="Secciones de la clase">'+nav.map(t=>'<button type="button" data-suite-tab="'+t[0]+'" class="'+((view||S.tab)===t[0]?'active':'')+'"><strong>'+t[1]+'</strong><small>'+descriptions[t[0]]+'</small></button>').join('')+'</nav>'}
 const globalItems=[['home','Inicio'],['classes','Clases'],['plan','Planner'],['horario','Horario']];
 function globalNav(active){
  const moreActive=['recursos','informes','settings'].includes(active);
@@ -192,7 +277,7 @@ function navigateGlobal(key){
  if(key==='classes'){view='classes';S.v=null;renderApp();return}
 }
 function head(title,sub,extra=''){return '<div class="suite-toolbar"><div><h2 class="suite-title">'+title+'</h2><p class="suite-sub">'+sub+'</p></div>'+extra+'</div>'}
-function shell(g,body){const active=({plan:'plan',horario:'horario',recursos:'recursos',informes:'informes'})[view]||'classes';return globalNav(active)+'<section class="class-workspace-head"><div class="class-head-top"><button class="class-back" data-a="home">Volver a mis clases</button><span class="class-head-label">CUADERNO DE CLASE</span></div><div class="class-head-title"><div class="class-monogram">'+safe((g.name||'C').trim().slice(0,1).toUpperCase())+'</div><div><h1>'+safe(g.name)+'</h1><p>'+g.students.length+' alumnos · Curso académico</p></div></div></section><div class="class-section-nav"><div class="class-nav-caption">TU ESPACIO DE TRABAJO</div>'+tabs()+'</div><main class="class-section-content">'+body+'</main>'}
+function shell(g,body){const active=({plan:'plan',horario:'horario',recursos:'recursos',informes:'informes'})[view]||'classes';return globalNav(active)+'<section class="class-banner"><div class="class-banner-meta"><button class="class-back" data-a="home">Mis clases</button><span>CUADERNO DOCENTE</span></div><div class="class-banner-main"><div class="class-avatar">'+safe((g.name||'C').trim().slice(0,1).toUpperCase())+'</div><div><h1>'+safe(g.name)+'</h1><p>'+g.students.length+' alumnos · '+g.cols.length+' actividades evaluables</p></div></div></section><div class="class-workspace"><aside class="class-rail"><div class="class-rail-title">ESPACIO DE CLASE</div>'+tabs()+'</aside><main class="class-content">'+body+'</main></div>'}
 function profile(g,s){
  const p=g.profiles[s.id]||{},m=avg(g,s,'all'),abs=Object.values(g.att).filter(d=>d[s.id]==='F').length,late=Object.values(g.att).filter(d=>d[s.id]==='R').length;
  const rows=g.cols.map(c=>'<tr><td>'+safe(c.name)+'</td><td>'+c.ev+'ª</td><td>'+safe(fmt(val(g,s,c)))+'</td><td>'+c.w+'%</td></tr>').join('');
@@ -201,18 +286,18 @@ function profile(g,s){
 }
 function programming(g){
  g.programming=g.programming||{context:{region:'Andalucía',stage:'ESO',course:'2',subject:'Matemáticas',year:(S.preferences||{}).academicYear||'2026/2027'},situations:[]};
- const p=g.programming;p.context=p.context||{};p.situations=p.situations||[];
- const c=p.context;
+ const p=g.programming;p.context=p.context||{};p.situations=p.situations||[];const c=p.context;
  const stages=[['Primaria','Educación Primaria'],['ESO','Educación Secundaria Obligatoria'],['Bachillerato','Bachillerato']];
- const courses=c.stage==='Primaria'?[['1','1.º'],['2','2.º'],['3','3.º'],['4','4.º'],['5','5.º'],['6','6.º']]:c.stage==='Bachillerato'?[['1','1.º'],['2','2.º']]:[['1','1.º'],['2','2.º'],['3','3.º'],['4','4.º']];
- const situations=p.situations.map(x=>'<article class="suite-item"><div class="suite-item-main"><strong>'+safe(x.title)+'</strong><div class="suite-item-meta">'+safe(x.start||'Sin fecha')+' · '+safe(x.status||'En preparación')+'</div><p class="suite-sub">'+safe(x.description||'')+'</p><div class="suite-actions"><span class="suite-note">'+(x.activities||[]).length+' actividades</span><span class="suite-note">'+(x.criteria||[]).length+' criterios vinculados</span></div>'+((x.activities||[]).length?'<div class="suite-list">'+x.activities.map(a=>'<div class="suite-item"><div class="suite-item-main"><b>'+safe(a.title)+'</b><div class="suite-item-meta">'+safe(a.date||'Sin fecha')+' · '+safe(a.type||'Actividad')+'</div><p class="suite-sub">'+safe(a.description||'')+'</p></div><button data-suite-action="delete-program-activity" data-id="'+safe(a.id)+'" data-situation-id="'+safe(x.id)+'">Eliminar</button></div>').join('')+'</div>':'')+'</div><div class="suite-actions"><button data-suite-action="add-program-activity" data-id="'+safe(x.id)+'">Añadir actividad</button><button data-suite-action="delete-program-situation" data-id="'+safe(x.id)+'">Eliminar situación</button></div></article>').join('');
+ const courses=c.stage==='Primaria'?['1','2','3','4','5','6'].map(x=>[x,x+'º']):[['1','1.º'],['2','2.º'],['3','3.º'],['4','4.º']];
  const subjects=c.stage==='ESO'?['Matemáticas','Lengua Castellana y Literatura','Geografía e Historia','Biología y Geología','Física y Química','Inglés','Educación Física','Tecnología y Digitalización','Música','Educación Plástica, Visual y Audiovisual']:c.stage==='Primaria'?['Conocimiento del Medio Natural, Social y Cultural','Lengua Castellana y Literatura','Matemáticas','Lengua Extranjera','Educación Física','Educación Artística']:['Matemáticas','Lengua Castellana y Literatura','Inglés','Historia de España','Física','Química','Biología'];
- return head('Programación didáctica','Organiza situaciones de aprendizaje y actividades vinculadas al currículo')+
- '<section class="suite-panel"><div class="suite-toolbar"><div><h3>Contexto curricular</h3><p class="suite-sub">Configura el currículo que corresponde a esta clase. Puedes cambiarlo sin afectar a tus notas.</p></div><span class="suite-note">Andalucía · LOMLOE</span></div><div class="suite-form">'+select('Comunidad autónoma','pr-region',[['Andalucía','Andalucía']],'Andalucía')+select('Etapa','pr-stage',stages,c.stage||'ESO')+select('Curso','pr-course',courses,c.course||'2')+select('Materia','pr-subject',subjects.map(x=>[x,x]),c.subject||'Matemáticas')+field('Curso académico','pr-year',c.year||'2026/2027')+'</div><div class="suite-actions">'+btn('Guardar contexto curricular','save-program-context','',true)+'</div><div class="suite-note">Fuente oficial de referencia: Orden de 30 de mayo de 2023 de Andalucía. El catálogo completo de competencias, criterios y saberes se incorporará tras validar la extracción de los anexos oficiales. No mostramos contenido curricular inventado como si fuera oficial. <a class="suite-link" href="https://www.juntadeandalucia.es/boja/2023/104/36" target="_blank" rel="noopener">Consultar BOJA</a></div></section>'+
- '<div class="suite-toolbar" style="margin-top:22px"><div><h3 class="suite-title" style="font-size:22px">Situaciones de aprendizaje</h3><p class="suite-sub">Crea tus situaciones y organiza las actividades que vas a evaluar.</p></div></div>'+
- '<section class="suite-panel"><h3>Nueva situación de aprendizaje</h3><div class="suite-form">'+field('Título','pr-situation-title','','text',false,'Ej. Matemáticas en nuestro entorno')+field('Fecha de inicio','pr-situation-start',new Date().toISOString().slice(0,10),'date')+field('Fecha de fin','pr-situation-end','','date')+select('Estado','pr-situation-status',[['En preparación','En preparación'],['En curso','En curso'],['Finalizada','Finalizada']],'En preparación')+area('Reto o descripción','pr-situation-description','',true,'¿Qué aprenderá el alumnado y qué reto resolverá?')+area('Producto final','pr-situation-product','',true,'Ej. Presentación, informe, proyecto...')+'</div>'+btn('Crear situación de aprendizaje','add-program-situation','',true)+'</section>'+
- '<section class="suite-panel" style="margin-top:14px"><h3>Mis situaciones</h3>'+(situations||'<div class="suite-empty">Todavía no has creado situaciones de aprendizaje. Empieza con una y añade después sus actividades.</div>')+'</section>';
+ const rubrics=g.rub||[];
+ const situations=p.situations.map((x,i)=>{x.activities=x.activities||[];const tasks=x.activities.map((a,j)=>{const col=(g.cols||[]).find(z=>z.id===a.columnId);const rub=rubrics.find(z=>z.id===a.rubricId);return '<article class="program-task"><div class="program-task-index">'+String(j+1).padStart(2,'0')+'</div><div class="program-task-main"><div class="program-task-title">'+safe(a.title)+'</div><div class="program-task-meta">'+safe(a.date||'Sin fecha')+' · '+(a.evaluable?'Evaluable':'Formativa')+(rub?' · Rúbrica: '+safe(rub.name):'')+(col?' · Columna vinculada':'')+'</div>'+(a.description?'<p>'+safe(a.description)+'</p>':'')+'</div><button class="program-remove" data-suite-action="delete-program-activity" data-id="'+safe(a.id)+'" data-situation-id="'+safe(x.id)+'">Eliminar</button></article>'}).join('');
+ return '<article class="program-sa"><div class="program-sa-top"><div><span class="program-kicker">SITUACIÓN '+String(i+1).padStart(2,'0')+'</span><h3>'+safe(x.title)+'</h3></div><span class="program-status">'+safe(x.status||'En preparación')+'</span></div><p class="program-sa-description">'+safe(x.description||'Sin descripción todavía')+'</p><div class="program-sa-facts"><span>'+safe(x.start||'Sin fecha')+' — '+safe(x.end||'Sin fecha')+'</span><span>'+x.activities.length+' tareas</span><span>'+x.activities.filter(a=>a.evaluable).length+' evaluables</span></div>'+(x.product?'<div class="program-product"><small>PRODUCTO FINAL</small><div>'+safe(x.product)+'</div></div>':'')+'<div class="program-task-list">'+(tasks||'<p class="program-empty">Todavía no hay tareas. Añade la primera para empezar a construir esta situación.</p>')+'</div><details class="program-add-task"><summary>Añadir tarea o actividad</summary><div class="program-task-form"><div class="suite-form">'+field('Nombre de la tarea','pt-title','','text',false,'Ej. Diana de evaluación CF')+field('Fecha','pt-date',new Date().toISOString().slice(0,10),'date')+select('Tipo','pt-kind',[['formativa','Actividad formativa'],['evaluable','Tarea evaluable']],'evaluable')+select('Instrumento','pt-rubric',[['','Sin rúbrica'],...rubrics.map(r=>[r.id,r.name])],'')+select('Vincular al cuaderno','pt-column',[['none','Decidir más adelante'],['new','Crear columna de notas']],'none')+area('Descripción','pt-description','',true,'Qué hará el alumnado y qué evidencia recogerás')+'</div><p class="program-form-note">Al crear una columna, la tarea aparecerá en Notas. Si eliges una rúbrica, se reutilizará el instrumento existente; no se creará otra copia.</p><button class="p" data-suite-action="add-program-task" data-id="'+safe(x.id)+'">Guardar tarea</button></div></details><div class="program-sa-footer"><button data-suite-action="delete-program-situation" data-id="'+safe(x.id)+'">Eliminar situación</button></div></article>'}).join('');
+ return '<section class="program-intro"><div><span class="program-kicker">PROGRAMACIÓN DIDÁCTICA</span><h2>De la situación de aprendizaje a la evaluación</h2><p>Organiza el curso en situaciones, diseña tareas y conecta las evaluables con tu cuaderno y tus rúbricas.</p></div><div class="program-count"><strong>'+p.situations.length+'</strong><span>situaciones</span></div></section>'+
+ '<section class="program-context"><div class="program-section-heading"><div><span class="program-kicker">01 · CONTEXTO</span><h3>Tu currículo</h3></div><span class="program-source">Andalucía · LOMLOE</span></div><div class="suite-form">'+select('Comunidad autónoma','pr-region',[['Andalucía','Andalucía']],'Andalucía')+select('Etapa','pr-stage',stages,c.stage||'ESO')+select('Curso','pr-course',courses,c.course||'2')+select('Materia','pr-subject',subjects.map(x=>[x,x]),c.subject||'Matemáticas')+field('Curso académico','pr-year',c.year||'2026/2027')+'</div><button class="p" data-suite-action="save-program-context">Guardar contexto</button><p class="program-source-note">La Orden andaluza de 30 de mayo de 2023 establece en sus anexos los elementos curriculares por materia. La importación del catálogo oficial de criterios y saberes se incorporará tras validar cada paquete; no se mostrarán criterios inventados. <a href="https://www.juntadeandalucia.es/boja/2023/104/36" target="_blank" rel="noopener">Consultar BOJA</a></p></section>'+
+ '<section class="program-situations"><div class="program-section-heading"><div><span class="program-kicker">02 · SECUENCIACIÓN</span><h3>Situaciones de aprendizaje</h3><p>El curso se construye aquí, una situación cada vez.</p></div></div><div class="program-create-sa"><h4>Nueva situación</h4><div class="suite-form">'+field('Título','pr-situation-title','','text',false,'Ej. SA1 · Arrancando motores')+field('Fecha de inicio','pr-situation-start',new Date().toISOString().slice(0,10),'date')+field('Fecha de fin','pr-situation-end','','date')+select('Estado','pr-situation-status',[['En preparación','En preparación'],['En curso','En curso'],['Finalizada','Finalizada']],'En preparación')+area('Reto o descripción','pr-situation-description','',true,'Qué reto resolverá el alumnado')+area('Producto final','pr-situation-product','',true,'Qué elaborará o presentará')+'</div><button class="p" data-suite-action="add-program-situation">Crear situación</button></div>'+(situations?'<div class="program-sa-list">'+situations+'</div>':'<div class="program-empty-state"><strong>Tu programación empieza aquí</strong><p>Crea una situación de aprendizaje y añade las tareas que la componen. Podrás decidir cuáles se califican y cuáles son actividades de práctica.</p></div>')+'</section>';
 }
+
 function students(g){
  if(studentId){const s=g.students.find(x=>x.id===studentId);if(s)return profile(g,s);studentId=null}
  const rows=g.students.map(s=>{const m=avg(g,s,'all'),p=g.profiles[s.id]||{};return '<div class="suite-student"><button data-suite-action="open-student" data-id="'+s.id+'">'+safe(s.name)+'<small>'+(p.support?'Seguimiento registrado':p.notes?'Con observaciones':'Sin observaciones')+'</small></button><div style="text-align:right"><b>'+fmt(m)+'</b><small>'+(m==null?'Sin notas':m<5?'Revisar progreso':'Media actual')+'</small></div></div>'}).join('');
@@ -319,7 +404,7 @@ function action(a,el){
  if(a==='open-account'){if(typeof openAccount==='function')openAccount();return}
  if(a==='save-program-context'){g.programming=g.programming||{situations:[]};g.programming.context={region:valIn('pr-region'),stage:valIn('pr-stage'),course:valIn('pr-course'),subject:valIn('pr-subject'),year:valIn('pr-year')};saveG(g);renderView(g);accountStatus('Contexto curricular guardado.');return}
  if(a==='add-program-situation'){const title=valIn('pr-situation-title');if(!title){accountStatus('Escribe un título para la situación de aprendizaje.');return}g.programming=g.programming||{context:{},situations:[]};g.programming.situations=g.programming.situations||[];g.programming.situations.push({id:uid(),title,start:valIn('pr-situation-start'),end:valIn('pr-situation-end'),status:valIn('pr-situation-status'),description:valIn('pr-situation-description'),product:valIn('pr-situation-product'),activities:[],criteria:[],createdAt:new Date().toISOString()});saveG(g);renderView(g);accountStatus('Situación de aprendizaje creada.');return}
- if(a==='add-program-activity'){const situation=(g.programming?.situations||[]).find(x=>x.id===id);if(!situation)return;const title=prompt('Nombre de la actividad');if(title===null||!title.trim())return;const date=prompt('Fecha (AAAA-MM-DD), opcional',new Date().toISOString().slice(0,10));if(date===null)return;const description=prompt('Descripción breve', '') ;if(description===null)return;situation.activities=situation.activities||[];situation.activities.push({id:uid(),title:title.trim(),date,description,type:'Actividad'});saveG(g);renderView(g);return}
+ if(a==='add-program-task'){const situation=(g.programming?.situations||[]).find(x=>x.id===id);if(!situation)return;const title=valIn('pt-title');if(!title){accountStatus('Escribe el nombre de la tarea.');return}const evaluable=valIn('pt-kind')==='evaluable',rubricId=valIn('pt-rubric')||null,linkMode=valIn('pt-column');let columnId=null;if(evaluable&&linkMode==='new'){const col={id:uid(),name:title,w:20,max:10,ev:curEv(),...(rubricId?{rub:rubricId}:{})};g.cols.push(col);columnId=col.id}if(evaluable&&rubricId&&!g.rub.some(r=>r.id===rubricId)){accountStatus('La rúbrica seleccionada ya no está disponible.');return}situation.activities=situation.activities||[];situation.activities.push({id:uid(),title,date:valIn('pt-date'),description:valIn('pt-description'),type:evaluable?'Tarea evaluable':'Actividad formativa',evaluable,rubricId,columnId,createdAt:new Date().toISOString()});saveG(g);renderView(g);accountStatus(evaluable&&columnId?'Tarea creada y columna añadida al cuaderno.':'Tarea creada.');return}
  if(a==='delete-program-situation'){if(!confirm('¿Eliminar esta situación y sus actividades?'))return;g.programming.situations=(g.programming.situations||[]).filter(x=>x.id!==id);saveG(g);renderView(g);return}
  if(a==='delete-program-activity'){const situation=(g.programming?.situations||[]).find(x=>x.id===el.dataset.situationId);if(!situation)return;situation.activities=(situation.activities||[]).filter(x=>x.id!==id);saveG(g);renderView(g);return}
  if(a==='open-student'){studentId=id;view='alumnos';renderView(g);return}
