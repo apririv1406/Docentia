@@ -1,4 +1,4 @@
-const V='docentia-v15',SHELL=['./','index.html','manifest.webmanifest','icons/icon.svg','suite.js?v=6'];
+const V='docentia-v16',SHELL=['./','index.html','manifest.webmanifest','icons/icon.svg','suite.js?v=7'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
