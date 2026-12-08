@@ -96,6 +96,42 @@ body>.top{display:none!important}
  #app .docentia-utilities .header-help{display:none}
  #app .docentia-dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Renovación visual del espacio de clase */
+#app .class-workspace-head{position:relative;overflow:hidden;margin:0 0 17px;padding:17px 22px 23px;border:1px solid var(--bd);border-radius:20px;background:linear-gradient(112deg,#173F3A 0%,#28594F 72%,#426C5F 100%);color:#fff;box-shadow:0 10px 26px rgba(23,63,58,.10)}
+#app .class-workspace-head:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-75px;top:-145px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02);pointer-events:none}
+#app .class-head-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+#app .class-back{border:1px solid rgba(255,255,255,.26)!important;background:rgba(255,255,255,.09)!important;color:#fff!important;border-radius:9px!important;padding:7px 11px!important;min-height:34px!important;font-size:12px!important}
+#app .class-head-label{font-size:9px;letter-spacing:.17em;font-weight:800;color:#D8B978}
+#app .class-head-title{display:flex;align-items:center;gap:15px;margin-top:18px;position:relative;z-index:1}
+#app .class-monogram{width:53px;height:53px;display:grid;place-items:center;flex-shrink:0;border-radius:15px;background:#D8B978;color:#173F3A;font-size:25px;font-weight:850;box-shadow:0 5px 13px rgba(0,0,0,.12)}
+#app .class-head-title h1{font-size:clamp(25px,3vw,32px);font-weight:800;letter-spacing:-.04em;margin:0}
+#app .class-head-title p{margin:4px 0 0;color:#dce8e1;font-size:12px}
+#app .class-section-nav{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px 13px 0;margin-bottom:17px;box-shadow:0 3px 12px rgba(23,63,58,.035)}
+#app .class-nav-caption{font-size:9px;letter-spacing:.15em;font-weight:800;color:var(--mu);padding:0 5px 8px}
+#app .class-section-nav .suite-tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:0 2px 10px;margin:0;border:0}
+#app .class-section-nav .suite-tabs button{flex:0 0 auto;white-space:nowrap;min-height:39px;border:1px solid transparent;border-radius:9px;padding:8px 13px;background:transparent;color:var(--mu);font-size:12px;font-weight:700;transition:background .16s ease,color .16s ease,border-color .16s ease}
+#app .class-section-nav .suite-tabs button:hover{background:var(--sf2);color:var(--tx)}
+#app .class-section-nav .suite-tabs button.active{background:#E7EFEB;color:#173F3A;border-color:#D7E4DC;box-shadow:inset 0 -2px 0 #54766A}
+#app .class-section-content{min-width:0;animation:classContentIn .2s ease-out}
+@keyframes classContentIn{from{opacity:.72;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+#app .class-section-content .suite-toolbar{margin-top:3px}
+#app .class-section-content .suite-panel{border-radius:15px}
+#app .class-section-content .suite-title{letter-spacing:-.04em}
+#app .class-section-content .suite-panel h3{letter-spacing:-.015em}
+#app .docentia-global-nav{border-radius:15px;padding:10px 14px}
+#app .docentia-nav-links{gap:5px}
+#app .docentia-global-nav button.active,#app .docentia-more summary.active{background:#E7EFEB;color:#173F3A;box-shadow:inset 0 -2px 0 #54766A}
+@media(max-width:760px){
+ #app .class-workspace-head{padding:14px 16px 19px;border-radius:16px}
+ #app .class-head-title{margin-top:14px;gap:12px}
+ #app .class-monogram{width:46px;height:46px;border-radius:12px;font-size:22px}
+ #app .class-head-title h1{font-size:25px}
+ #app .class-section-nav{padding:10px 9px 0;border-radius:13px}
+ #app .class-section-nav .suite-tabs button{padding:8px 11px;min-height:37px}
+}
+@media(prefers-reduced-motion:reduce){#app .class-section-content{animation:none}}
+
 `;document.head.appendChild(st);
 function field(label,id,value='',type='text',wide=false,placeholder=''){return '<div class="suite-field '+(wide?'wide':'')+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" value="'+safe(value)+'" placeholder="'+safe(placeholder)+'"></div>'}
 function area(label,id,value='',wide=false,placeholder=''){return '<div class="suite-field '+(wide?'wide':'')+'"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" placeholder="'+safe(placeholder)+'">'+safe(value)+'</textarea></div>'}
@@ -156,7 +192,7 @@ function navigateGlobal(key){
  if(key==='classes'){view='classes';S.v=null;renderApp();return}
 }
 function head(title,sub,extra=''){return '<div class="suite-toolbar"><div><h2 class="suite-title">'+title+'</h2><p class="suite-sub">'+sub+'</p></div>'+extra+'</div>'}
-function shell(g,body){const active=({plan:'plan',horario:'horario',recursos:'recursos',informes:'informes'})[view]||'classes';return globalNav(active)+'<div class="gh"><div><button data-a="home">← Clases</button><h1>'+safe(g.name)+'</h1></div></div>'+tabs()+body}
+function shell(g,body){const active=({plan:'plan',horario:'horario',recursos:'recursos',informes:'informes'})[view]||'classes';return globalNav(active)+'<section class="class-workspace-head"><div class="class-head-top"><button class="class-back" data-a="home">Volver a mis clases</button><span class="class-head-label">CUADERNO DE CLASE</span></div><div class="class-head-title"><div class="class-monogram">'+safe((g.name||'C').trim().slice(0,1).toUpperCase())+'</div><div><h1>'+safe(g.name)+'</h1><p>'+g.students.length+' alumnos · Curso académico</p></div></div></section><div class="class-section-nav"><div class="class-nav-caption">TU ESPACIO DE TRABAJO</div>'+tabs()+'</div><main class="class-section-content">'+body+'</main>'}
 function profile(g,s){
  const p=g.profiles[s.id]||{},m=avg(g,s,'all'),abs=Object.values(g.att).filter(d=>d[s.id]==='F').length,late=Object.values(g.att).filter(d=>d[s.id]==='R').length;
  const rows=g.cols.map(c=>'<tr><td>'+safe(c.name)+'</td><td>'+c.ev+'ª</td><td>'+safe(fmt(val(g,s,c)))+'</td><td>'+c.w+'%</td></tr>').join('');
