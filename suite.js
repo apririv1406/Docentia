@@ -66,7 +66,7 @@ function navigateGlobal(key){
  S.v=g.id;view=key;studentId=null;journalDate='';renderView(g);
 }
 function head(title,sub,extra=''){return '<div class="suite-toolbar"><div><h2 class="suite-title">'+title+'</h2><p class="suite-sub">'+sub+'</p></div>'+extra+'</div>'}
-function shell(g,body){return globalNav('classes')+'<div class="gh"><div><button data-a="home">← Clases</button><h1>'+safe(g.name)+'</h1></div></div>'+tabs()+body}
+function shell(g,body){const active=({plan:'plan',horario:'horario',recursos:'recursos',informes:'informes'})[view]||'classes';return globalNav(active)+'<div class="gh"><div><button data-a="home">← Clases</button><h1>'+safe(g.name)+'</h1></div></div>'+tabs()+body}
 function profile(g,s){
  const p=g.profiles[s.id]||{},m=avg(g,s,'all'),abs=Object.values(g.att).filter(d=>d[s.id]==='F').length,late=Object.values(g.att).filter(d=>d[s.id]==='R').length;
  const rows=g.cols.map(c=>'<tr><td>'+safe(c.name)+'</td><td>'+c.ev+'ª</td><td>'+safe(fmt(val(g,s,c)))+'</td><td>'+c.w+'%</td></tr>').join('');
