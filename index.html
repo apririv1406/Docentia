@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuaderno del docente</title>
+<meta name="claude:search" content="Cuaderno del docente gratuito para web, parecido a iDoceo, para maestras, maestros y profesorado de cualquier etapa y materia. Panel de inicio con los grupos, notas con media ponderada, rúbricas, asistencia, plano de clase y gráficas. Diseño minimalista, instalable en tablet y con modo oscuro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="application-name" content="Cuaderno">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuaderno">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>
+:root{--bg:#f6f7f6;--sf:#fff;--sf2:#f2f4f3;--tx:#18211f;--mu:#68736f;--bd:#e6eae8;--ok:#15803d;--ko:#b91c1c;--l1:#b91c1c;--l2:#b45309;--l3:#0f766e;--l4:#15803d;--sh:0 1px 2px rgba(20,30,28,.04);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181a;--sf:#1c2225;--sf2:#232b2e;--tx:#ebe8e0;--mu:#9aa5a8;--bd:#2f393c;--ok:#4ade80;--ko:#f87171;--l1:#f87171;--l2:#fbbf24;--l3:#2dd4bf;--l4:#4ade80;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181a;--sf:#1c2225;--sf2:#232b2e;--tx:#ebe8e0;--mu:#9aa5a8;--bd:#2f393c;--ok:#4ade80;--ko:#f87171;--l1:#f87171;--l2:#fbbf24;--l3:#2dd4bf;--l4:#4ade80;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,.brand{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+input,select,textarea{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:8px 11px;min-height:40px;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g,#0f766e);outline-offset:1px}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--sf);border-radius:10px;padding:8px 14px;min-height:40px;font-weight:500}
+button.p{background:var(--g,#0f766e);border-color:var(--g,#0f766e);color:#fff;font-weight:700}
+button.d{color:var(--ko)}button.t{border:0;background:none;color:var(--mu)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;padding:14px 18px}
+.brand{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px}.brand svg{border-radius:9px;box-shadow:0 3px 10px rgba(15,118,110,.35)}
+main{max-width:1100px;margin:auto;padding:0 18px 40px}
+.hero h1{font-size:clamp(30px,6vw,46px);margin:2px 0 18px;line-height:1.1}
+.mu{color:var(--mu);font-size:13px}.hero .mu{font-size:15px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gc{text-align:left;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:0;overflow:hidden;box-shadow:var(--sh);transition:transform .15s}
+.gc:hover{transform:translateY(-3px)}
+.gc .bar{height:70px;background:var(--g);display:flex;align-items:flex-end;padding:10px 16px;color:#fff;font:700 26px Fraunces,Georgia,serif}
+.gc .in{padding:14px 16px}.gc h2{font-size:18px;margin:0 0 4px}
+.gc .row2{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mu)}
+.new{background:var(--sf2);border:2px dashed var(--bd);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.gh{background:var(--g);color:#fff;border-radius:0 0 22px 22px;padding:14px 18px 18px;margin:0 -18px 14px}
+.gh>div{max-width:1100px;margin:auto}.gh h1{margin:6px 0 0;font-size:clamp(24px,5vw,34px)}
+.gh button{background:rgba(255,255,255,.18);border-color:transparent;color:#fff;min-height:34px;padding:4px 12px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+nav button{white-space:nowrap;border-radius:99px}nav button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chips button{border-radius:99px;min-height:34px;padding:4px 14px}.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{font-size:17px;margin:0 0 10px}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;background:var(--sf);box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;white-space:nowrap}
+th{font-size:12px;color:var(--mu);font-weight:700;background:var(--sf2)}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--sf);text-align:left;min-width:150px;z-index:1}
+th:first-child{background:var(--sf2)}
+input.n{width:60px;text-align:center;padding:5px 2px;min-height:36px}
+.avg{font-weight:700}.ro{color:var(--mu);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.row input{flex:1 1 130px}.row input.s{flex:0 0 76px}
+.lv{min-width:44px;font-weight:700;background:var(--sf2)}
+.lv[data-l]:not([data-l="0"]){background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border-color:var(--c)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}.leg b{font-weight:700}
+.A{color:var(--ok)}.F{color:var(--ko)}.R{color:var(--l2)}.J{color:var(--l3)}
+.board{background:var(--tx);color:var(--bg);text-align:center;border-radius:10px;padding:6px;font-size:13px;margin:0 auto 12px;max-width:340px;letter-spacing:.1em;text-transform:uppercase}
+.seats{display:grid;gap:8px}
+.seat{min-height:58px;padding:4px;font-size:12px;line-height:1.2;border-style:dashed;color:var(--mu);overflow:hidden}
+.seat.f{border-style:solid;background:var(--sf);color:var(--tx);font-weight:700;box-shadow:var(--sh)}
+.seat.sel,.chip.sel{outline:3px solid var(--g);background:color-mix(in srgb,var(--g) 15%,var(--sf))}
+.chip{border-radius:99px;min-height:34px;padding:3px 12px;font-size:13px}
+textarea{width:100%;min-height:110px}.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;min-height:0;padding:0;border-radius:50%}
+.empty{text-align:center;padding:36px 12px;color:var(--mu)}
+body{background:radial-gradient(1000px 500px at 90% -10%,color-mix(in srgb,#0f766e 22%,transparent),transparent),radial-gradient(700px 420px at -10% 35%,color-mix(in srgb,#b45309 13%,transparent),transparent),var(--bg);background-attachment:fixed}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes dash{from{stroke-dasharray:0 999}}@keyframes ln{from{stroke-dashoffset:1}}@keyframes wid{from{width:0}}
+.gc,.card,.kpi{animation:rise .55s both}.gc:nth-child(2){animation-delay:.07s}.gc:nth-child(3){animation-delay:.14s}.gc:nth-child(4){animation-delay:.21s}
+.gc{border-radius:24px}.gc:hover{box-shadow:0 16px 36px rgba(0,0,0,.2)}
+.gc .bar,.gh{background-image:radial-gradient(circle at 88% 20%,rgba(255,255,255,.3) 0 34px,transparent 35px),radial-gradient(circle at 60% 135%,rgba(255,255,255,.2) 0 80px,transparent 81px),linear-gradient(160deg,rgba(255,255,255,.2),rgba(0,0,0,.2))}
+.gc .bar{height:auto;min-height:108px;font-size:23px;line-height:1.1}
+.gh{padding:18px 18px 28px;border-radius:0 0 30px 30px}.gh h1{font-size:clamp(28px,6vw,42px)}
+.gm{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.mb{display:flex;gap:5px;align-items:flex-end;height:56px;flex:1}.mb i{flex:1;border-radius:6px 6px 2px 2px;min-height:4px;transform-origin:bottom;animation:grow .8s both}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:var(--sh)}
+.kpi b{font:700 40px/1.1 Fraunces,Georgia,serif}.kpi span{font-size:13px;color:var(--mu)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.hist{display:flex;gap:6px;align-items:flex-end;height:170px}.hist>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.hist i{width:100%;border-radius:8px 8px 2px 2px;transform-origin:bottom;animation:grow .9s both}.hist em{font-style:normal;font-weight:700;font-size:12px;height:16px}.hist small{font-size:10px;color:var(--mu)}
+.hb{display:grid;grid-template-columns:minmax(80px,1.1fr) 3fr 40px;gap:10px;align-items:center;margin:10px 0;font-size:14px}.hb>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb>div{height:12px;background:var(--sf2);border-radius:9px;overflow:hidden}.hb i{display:block;height:100%;border-radius:9px;animation:wid .9s both}.hb b{text-align:right}
+.rg{animation:dash 1.1s ease-out both}.ln{stroke-dasharray:1;animation:ln 1.2s ease-out both}.cap{text-transform:capitalize}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+body{background:var(--bg)}
+h1,h2,.brand,.kpi b,.gc .bar{font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.025em}
+svg text{font-family:Figtree,system-ui,sans-serif}
+.hero h1{font-size:clamp(30px,5vw,42px);font-weight:800}
+.gc .bar,.gh{background-image:none}
+.gc .bar{background:none;color:var(--tx);min-height:0;padding:18px 18px 0;font-size:19px;font-weight:700;display:flex;align-items:center}
+.gc .bar::before,.gh h1::before{content:"";display:inline-block;flex:none;width:11px;height:11px;border-radius:50%;background:var(--g);margin-right:10px}
+.gh{background:none;color:var(--tx);padding:2px 0 0;margin:0 0 8px;border-radius:0}
+.gh button{background:var(--sf);border-color:var(--bd);color:var(--mu)}
+.gh h1{font-size:clamp(26px,5vw,34px);font-weight:800;display:flex;align-items:center}
+.gc,.card,.kpi,.wrap,.new{border-radius:18px}.new{background:transparent}
+.gc:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+nav button.on{background:var(--g);border-color:var(--g);color:#fff}
+.brand svg{box-shadow:none}
+</style>
+</head>
+<body>
+<div class="top"><span class="brand"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0f766e"/><g transform="translate(0 -20)"><path d="M144 252v68c0 34 50 60 112 60s112-26 112-60v-68l-112 52z" fill="#fff" fill-opacity=".78"/><polygon points="256,120 440,206 256,292 72,206" fill="#fff"/><path d="M256 206L400 224v84" fill="none" stroke="#fbbf24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="400" cy="324" r="15" fill="#fbbf24"/><rect x="120" y="428" width="272" height="14" rx="7" fill="#fff" fill-opacity=".4"/></g></svg>Cuaderno</span><button class="t" data-a="theme">Cambiar tema</button></div>
+<main id="app"></main>
+<script>
+const K='cuaderno-profesor.v1',COL=['#0f766e','#b45309','#1d4ed8','#be123c','#4d7c0f','#0e7490','#a16207','#9d174d'];
+const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n==null?'–':(Math.round(n*100)/100).toString().replace('.',',');
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+function init(o){S=o&&o.groups?o:{groups:[]};S.groups.forEach((g,i)=>{g.students=g.students||[];g.cols=g.cols||[];g.grades=g.grades||{};g.att=g.att||{};g.rub=g.rub||[];g.rv=g.rv||{};g.plan=g.plan||{c:6,r:5,s:{}};g.color=g.color||COL[i%COL.length]});Object.assign(S,{v:'home',tab:'notas',ev:'all',date:today(),sel:null,pend:null,rs:null,out:''})}
+init(S);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+function evDef(){const n=new Date(),y=n.getMonth()>=7?n.getFullYear():n.getFullYear()-1;return[[y+'-09-10',y+'-12-22'],[(y+1)+'-01-08',(y+1)+'-03-27'],[(y+1)+'-04-06',(y+1)+'-06-22']]}
+function curEv(){const t=today(),e=S.evd||evDef();for(let i=0;i<3;i++)if(t>=e[i][0]&&t<=e[i][1])return i+1;let n=1;for(let i=0;i<3;i++)if(e[i][1]<t)n=i+1;return n}
+const G=()=>S.groups.find(x=>x.id===S.v);
+const DLV=[{n:'Insuficiente',v:2.5},{n:'Suficiente',v:5},{n:'Notable',v:7.5},{n:'Excelente',v:10}];
+const lvs=r=>r.lv||DLV,cw=c=>{const p=c.split('|');return{n:p[0].trim(),w:parseFloat((p[1]||'1').replace(',','.'))||1}};
+const plv=t=>t.split('\n').map(x=>x.split('|')).map(p=>({n:p[0].trim(),v:Math.min(10,Math.max(0,parseFloat((p[1]||'').replace(',','.'))))})).filter(x=>x.n&&!isNaN(x.v));
+const lc=(r,l)=>l&&lvs(r)[l-1]?col(lvs(r)[l-1].v):'var(--mu)';
+function rg(g,rid,sid){const r=g.rub.find(x=>x.id===rid),a=(g.rv[rid]||{})[sid]||[];let t=0,w=0;r.crit.forEach((c,i)=>{const l=lvs(r)[a[i]-1];if(l){const k=cw(c).w;t+=l.v*k;w+=k}});return w?t/w:null}
+function val(g,s,c){return c.rub?rg(g,c.rub,s.id):g.grades[s.id+'_'+c.id]}
+const nv=(g,s,c)=>{const v=val(g,s,c);return v==null?null:c.rub?v:v/(c.max||10)*10};
+const lab=m=>m<5?'IN':m<6?'SU':m<7?'BI':m<9?'NT':'SB',av=m=>m==null?'–':fmt(m)+' <small class="mu">'+lab(m)+'</small>';
+function avg(g,s,ev){let t=0,w=0;g.cols.forEach(c=>{if(ev!=='all'&&c.ev!=ev)return;const v=nv(g,s,c);if(v!=null){t+=v*c.w;w+=c.w}});return w?t/w:null}
+function gavg(g){const m=g.students.map(s=>avg(g,s,'all')).filter(x=>x!=null);return m.length?m.reduce((a,b)=>a+b,0)/m.length:null}
+const BC=['var(--l1)','var(--l2)','var(--l3)','var(--l4)'];
+const col=v=>v==null?'var(--mu)':v<5?'var(--l1)':v<7?'var(--l2)':v<9?'var(--l3)':'var(--l4)';
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const gp=(g,ev)=>mean(g.students.map(s=>avg(g,s,ev)).filter(x=>x!=null));
+const pass=g=>{const m=g.students.map(s=>avg(g,s,'all')).filter(x=>x!=null);return m.length?m.filter(x=>x>=5).length/m.length*100:null};
+const asis=g=>{let p=0,t=0;Object.values(g.att).forEach(d=>Object.values(d).forEach(v=>{if(v){t++;if(v==='A'||v==='R')p++}}));return t?p/t*100:null};
+const bins=g=>{const b=[0,0,0,0];g.students.forEach(s=>{const m=avg(g,s,'all');if(m!=null)b[m<5?0:m<7?1:m<9?2:3]++});return b};
+const ring=(v,max,c,txt,sz=96)=>{const r=sz/2-8,k=2*Math.PI*r,f=v==null?0:Math.min(1,v/max);return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--bd)" stroke-width="9"/><circle class="rg" cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${f*k} ${k}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="var(--tx)" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="${Math.round(sz/4)}">${txt}</text></svg>`};
+function home(){
+ const h=new Date().getHours(),hi=h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches',d=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ const ms=S.groups.flatMap(g=>g.students.map(s=>avg(g,s,'all'))).filter(x=>x!=null),mg=mean(ms),ps=ms.length?ms.filter(x=>x>=5).length/ms.length*100:null,ns=S.groups.reduce((a,g)=>a+g.students.length,0);
+ const kp=S.groups.length?`<div class="kpis"><div class="kpi"><b>${S.groups.length}</b><span>Grupos</span></div><div class="kpi"><b>${ns}</b><span>Alumnado</span></div><div class="kpi">${ring(mg,10,col(mg),fmt(mg),84)}<span>Media global</span></div><div class="kpi">${ring(ps,100,'var(--l3)',ps==null?'–':Math.round(ps)+'%',84)}<span>Aprobados</span></div></div>`:'';
+ return `<div class="hero"><p class="mu cap">${d} · ${hi} · ${curEv()}ª evaluación</p><h1>Tus grupos</h1></div>${kp}<div class="grid">${S.groups.map(g=>{const m=gp(g,'all'),b=bins(g),mx=Math.max(1,...b);return `<button class="gc" style="--g:${g.color}" data-a="open" data-id="${g.id}"><div class="bar">${esc(g.name)}</div><div class="in"><div class="gm">${ring(m,10,col(m),fmt(m),72)}<div class="mb">${b.map((n,i)=>`<i style="height:${Math.max(7,n/mx*100)}%;background:${BC[i]};opacity:${n?1:.25}"></i>`).join('')}</div></div><div class="mu">${g.students.length} alumnos · ${g.cols.length} columnas</div></div></button>`}).join('')}<div class="new"><b>Nuevo grupo</b><input id="gn" placeholder="Ej.: 4º A · Lengua"><button class="p" data-a="gadd">Crear grupo</button></div></div>${S.groups.length?'':'<p class="empty">Crea tu primer grupo para empezar.</p>'}`;
+}
+function vRes(g){
+ const ms=g.students.map(s=>({n:s.name,m:avg(g,s,'all')})).filter(x=>x.m!=null);
+ if(!ms.length)return '<div class="card empty"><b>Aún no hay notas</b><br>Añade alumnado y columnas en Ajustes y pon las primeras notas: aquí aparecerán las gráficas del grupo.</div>';
+ const mg=gp(g,'all'),ps=pass(g),at=asis(g);
+ const kp=`<div class="kpis"><div class="kpi">${ring(mg,10,col(mg),fmt(mg))}<span>Media del grupo</span></div><div class="kpi">${ring(ps,100,'var(--l3)',Math.round(ps)+'%')}<span>Aprobados</span></div><div class="kpi">${ring(at,100,'var(--l4)',at==null?'–':Math.round(at)+'%')}<span>Asistencia</span></div><div class="kpi"><b>${g.students.length}</b><span>Alumnos · ${g.cols.length} columnas</span></div></div>`;
+ const h=Array(10).fill(0);ms.forEach(x=>h[Math.min(9,Math.floor(x.m))]++);const mx=Math.max(...h);
+ const hist=`<div class="card"><h2>Distribución de notas</h2><div class="hist">${h.map((n,i)=>`<div><em>${n||''}</em><i style="height:${n?Math.max(4,Math.round(n/mx*120)):0}px;background:${col(i+.5)}"></i><small>${i}–${i+1}</small></div>`).join('')}</div></div>`;
+ const ev=[1,2,3].map(e=>gp(g,e)),P=ev.map((v,i)=>v==null?null:[50+i*100,140-v*12]),pl=P.filter(Boolean).map(p=>p.join(',')).join(' ');
+ const evc=`<div class="card"><h2>Evolución por evaluación</h2><svg viewBox="0 0 300 165" style="width:100%;max-height:230px"><line x1="22" x2="290" y1="80" y2="80" stroke="var(--bd)" stroke-dasharray="4 4"/><line x1="22" x2="290" y1="20" y2="20" stroke="var(--bd)"/><text x="4" y="83" font-size="9" fill="var(--mu)">5</text><text x="2" y="23" font-size="9" fill="var(--mu)">10</text>${P.filter(Boolean).length>1?`<polyline class="ln" pathLength="1" points="${pl}" fill="none" stroke="var(--g)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`:''}${P.map((p,i)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--sf)" stroke="var(--g)" stroke-width="3"/><text x="${p[0]}" y="${p[1]-12}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tx)">${fmt(ev[i])}</text>`:'').join('')}${[1,2,3].map(i=>`<text x="${i*100-50}" y="160" text-anchor="middle" font-size="11" fill="var(--mu)">${i}ª eval.</text>`).join('')}</svg></div>`;
+ const bar=l=>l.map(x=>`<div class="hb"><span>${esc(x.n)}</span><div><i style="width:${x.m*10}%;background:${col(x.m)}"></i></div><b>${fmt(x.m)}</b></div>`).join('')||'<p class="mu">Nadie por ahora.</p>';
+ const cm=g.cols.map(c=>({n:c.name,m:mean(g.students.map(s=>nv(g,s,c)).filter(x=>x!=null))})).filter(x=>x.m!=null);
+ const so=[...ms].sort((a,b)=>b.m-a.m),low=so.filter(x=>x.m<5).slice(-5).reverse();
+ return kp+`<div class="g2">${hist}${evc}<div class="card"><h2>Media por actividad</h2>${bar(cm)}</div><div class="card"><h2>Mejores notas</h2>${bar(so.slice(0,3))}<h2 style="margin-top:18px">Necesitan apoyo</h2>${bar(low)}</div></div>`;
+}
+function render(){const g=G();$('app').style.setProperty('--g',g?g.color:'#0f766e');$('app').innerHTML=g?group(g):home()}
+function group(g){
+ const T=[['res','Resumen'],['notas','Notas'],['rub','Rúbricas'],['asist','Asistencia'],['plano','Plano de clase'],['aj','Ajustes']];
+ const body={res:vRes,notas:vNotas,rub:vRub,asist:vAsist,plano:vPlano,aj:vAj}[S.tab](g);
+ return `<div class="gh"><div><button data-a="home">← Inicio</button><h1>${esc(g.name)}</h1></div></div><nav>${T.map(t=>`<button data-a="tab" data-t="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</nav>${body}`;
+}
+function vNotas(g){
+ const ch=`<div class="chips">${[['all','Todo el curso'],[1,'1ª eval.'],[2,'2ª eval.'],[3,'3ª eval.']].map(e=>`<button data-a="ev" data-e="${e[0]}" class="${S.ev==e[0]?'on':''}">${e[1]}${e[0]==curEv()?' · actual':''}</button>`).join('')}</div>`;
+ const cols=g.cols.filter(c=>S.ev==='all'||c.ev==S.ev);
+ if(!g.students.length||!g.cols.length)return ch+'<div class="card empty">Añade alumnado y columnas en <b>Ajustes</b>, o crea una rúbrica.</div>';
+ return ch+`<div class="wrap"><table><thead><tr><th>Alumno/a</th>${cols.map(c=>`<th>${esc(c.name)}<br>${c.w}% · ${c.ev}ª${c.rub?' · rúbrica':c.max&&c.max!=10?' · sobre '+c.max:''}</th>`).join('')}<th>Media</th></tr></thead><tbody>${g.students.map(s=>{const m=avg(g,s,S.ev);return `<tr><td>${esc(s.name)}</td>${cols.map(c=>c.rub?`<td class="ro">${fmt(val(g,s,c))}</td>`:`<td><input class="n" inputmode="decimal" data-s="${s.id}" data-c="${c.id}" value="${g.grades[s.id+'_'+c.id]==null?'':fmt(g.grades[s.id+'_'+c.id])}"></td>`).join('')}<td class="avg ${m==null?'':m<5?'F':'A'}" id="m_${s.id}">${av(m)}</td></tr>`}).join('')}</tbody></table></div><p class="mu">Escribe notas de 0 a 10. La media es ponderada por el peso de cada columna.</p>`;
+}
+const LV=['','Insuficiente','Suficiente','Notable','Excelente'],LC=['','var(--l1)','var(--l2)','var(--l3)','var(--l4)'];
+function vRub(g){
+ const r=g.rub.find(x=>x.id===S.rs)||g.rub[0];if(r)S.rs=r.id;
+ let h=`<div class="chips">${g.rub.map(x=>`<button data-a="rsel" data-id="${x.id}" class="${r&&r.id===x.id?'on':''}">${esc(x.name)}</button>`).join('')}</div>`;
+ if(r){
+  h+=`<div class="leg">${lvs(r).map((l,i)=>`<span style="color:${col(l.v)}"><b>${i+1}</b> ${esc(l.n)} (${fmt(l.v)})</span>`).join('')}</div>`;
+  h+=g.students.length?`<div class="wrap"><table><thead><tr><th>Alumno/a</th>${r.crit.map(c=>`<th>${esc(cw(c).n)}</th>`).join('')}<th>Nota</th></tr></thead><tbody>${g.students.map(s=>{const a=(g.rv[r.id]||{})[s.id]||[];return `<tr><td>${esc(s.name)}</td>${r.crit.map((_,i)=>`<td><button class="lv" data-a="rl" data-r="${r.id}" data-s="${s.id}" data-i="${i}" data-l="${a[i]||0}" style="--c:${lc(r,a[i])}">${a[i]||'·'}</button></td>`).join('')}<td class="avg" id="r_${s.id}">${fmt(rg(g,r.id,s.id))}</td></tr>`}).join('')}</tbody></table></div><p class="mu">Toca cada casilla para subir de nivel. La nota pasa sola a la columna de Notas.</p>`:'<div class="card empty">Añade alumnado en Ajustes.</div>';
+  h+=`<div class="card" style="margin-top:14px"><h2>Criterios de «${esc(r.name)}»</h2><p class="mu">Uno por línea. Si alguno pesa más, añade «| peso» (Ej.: Contenido | 2).</p><textarea data-rcrit="${r.id}">${esc(r.crit.join('\n'))}</textarea><h2 style="margin-top:14px">Niveles</h2><p class="mu">Uno por línea: nombre | nota de 0 a 10. Puedes poner de 2 a 6 niveles.</p><textarea data-rlv="${r.id}">${esc(lvs(r).map(l=>l.n+' | '+fmt(l.v)).join('\n'))}</textarea><div class="row" style="margin-top:8px"><button class="d" data-a="rdel">${S.pend==='r'?'¿Seguro? Se borra también su columna':'Borrar rúbrica'}</button></div></div>`;
+ }
+ h+=`<div class="card"><h2>Nueva rúbrica</h2><div class="row"><input id="rn" placeholder="Nombre (Ej.: Exposición oral)"></div><textarea id="rc" placeholder="Un criterio por línea:&#10;Contenido&#10;Expresión&#10;Trabajo en equipo"></textarea><p class="mu" style="margin-top:8px">Niveles (nombre | nota de 0 a 10):</p><textarea id="rl">Insuficiente | 2,5\nSuficiente | 5\nNotable | 7,5\nExcelente | 10</textarea><div class="row" style="margin-top:8px"><button class="p" data-a="radd">Crear rúbrica</button></div></div>`;
+ return h;
+}
+const ST={'':'·',A:'✓',F:'F',R:'R',J:'J'},NX={'':'A',A:'F',F:'R',R:'J',J:''};
+function vAsist(g){
+ if(!g.students.length)return '<div class="card empty">Añade alumnado en Ajustes.</div>';
+ const d=g.att[S.date]||{},tot=s=>Object.values(g.att).filter(x=>x[s.id]==='F').length;
+ return `<div class="chips"><button data-a="dd" data-n="-1">←</button><input type="date" id="dt" value="${S.date}"><button data-a="dd" data-n="1">→</button><button data-a="allp" class="p">Todos presentes</button></div><div class="wrap"><table><thead><tr><th>Alumno/a</th><th>Hoy</th><th>Faltas</th></tr></thead><tbody>${g.students.map(s=>`<tr><td>${esc(s.name)}</td><td><button class="lv ${d[s.id]||''}" data-a="att" data-s="${s.id}">${ST[d[s.id]||'']}</button></td><td id="f_${s.id}">${tot(s)}</td></tr>`).join('')}</tbody></table></div><p class="mu">Toca para cambiar: ✓ presente · F falta · R retraso · J justificada.</p>`;
+}
+function vPlano(g){
+ const p=g.plan,placed=new Set(Object.entries(p.s).filter(([k])=>{const[r,c]=k.split('-');return r<p.r&&c<p.c}).map(e=>e[1]));
+ const free=g.students.filter(s=>!placed.has(s.id)),nm=id=>(g.students.find(s=>s.id===id)||{}).name;
+ let seats='';for(let r=0;r<p.r;r++)for(let c=0;c<p.c;c++){const k=r+'-'+c,id=p.s[k],ok=id&&nm(id);seats+=`<button class="seat ${ok?'f':''} ${ok&&S.sel===id?'sel':''}" data-a="seat" data-k="${k}">${ok?esc(nm(id)):'libre'}</button>`}
+ return `<div class="row"><label class="mu">Columnas</label><input class="s" type="number" min="1" max="12" data-pc="c" value="${p.c}"><label class="mu">Filas</label><input class="s" type="number" min="1" max="12" data-pc="r" value="${p.r}"><button data-a="pclr">Vaciar plano</button>${S.sel&&placed.has(S.sel)?'<button data-a="unseat">Quitar del plano</button>':''}</div><div class="card"><div class="board">Pizarra</div><div class="seats" style="grid-template-columns:repeat(${p.c},minmax(0,1fr))">${seats}</div></div><div class="card"><h2>Sin colocar (${free.length})</h2><div class="chips">${free.map(s=>`<button class="chip ${S.sel===s.id?'sel':''}" data-a="chip" data-id="${s.id}">${esc(s.name)}</button>`).join('')||'<span class="mu">Todo el alumnado está colocado.</span>'}</div><p class="mu">Elige un alumno y toca un sitio. Para cambiar a alguien de sitio, toca su pupitre y luego el nuevo.</p></div>`;
+}
+function vAj(g){
+ return `<div class="card"><h2>Evaluaciones del curso</h2><p class="mu">Fechas orientativas: la app marca como «actual» la que corresponde a hoy. Ajústalas al calendario de tu centro.</p>${(S.evd||evDef()).map((e,i)=>`<div class="row"><b style="min-width:34px">${i+1}ª</b><input type="date" data-evs="${i}" value="${e[0]}"><input type="date" data-eve="${i}" value="${e[1]}"></div>`).join('')}</div><div class="card"><h2>Grupo</h2><div class="row"><input data-gn="1" value="${esc(g.name)}"></div><div class="sw">${COL.map(c=>`<button data-a="color" data-c="${c}" style="background:${c};${g.color===c?'outline:3px solid var(--tx);outline-offset:2px':''}" aria-label="Color"></button>`).join('')}</div></div>
+ <div class="card"><h2>Alumnado (${g.students.length})</h2><textarea id="sl" placeholder="Pega una lista de nombres, uno por línea (vale copiar desde Séneca o Excel)"></textarea><div class="row" style="margin-top:8px"><button class="p" data-a="sadd">Añadir alumnado</button></div>${g.students.map(s=>`<div class="row"><input data-sn="${s.id}" value="${esc(s.name)}"><button class="d" data-a="sd" data-id="${s.id}">${S.pend==='s'+s.id?'¿Seguro?':'Quitar'}</button></div>`).join('')}</div>
+ <div class="card"><h2>Columnas de notas</h2><div class="row"><input id="cn" placeholder="Nombre (Ej.: Examen tema 1)"><input class="s" id="cw" inputmode="numeric" value="10" aria-label="Peso %" title="Peso %"><input class="s" id="cm" inputmode="decimal" value="10" aria-label="Nota máxima" title="Nota máxima"><select id="ce">${[1,2,3].map(n=>`<option value="${n}" ${n===curEv()?'selected':''}>${n}ª</option>`).join('')}</select><button class="p" data-a="cadd">Añadir</button></div>${g.cols.map(c=>`<div class="row"><input data-cn="${c.id}" value="${esc(c.name)}"><input class="s" data-cw="${c.id}" inputmode="numeric" value="${c.w}" aria-label="Peso %" title="Peso %"><input class="s" data-cm="${c.id}" inputmode="decimal" value="${c.max||10}" aria-label="Nota máxima" title="Nota máxima"><select data-ce="${c.id}">${[1,2,3].map(n=>`<option value="${n}" ${c.ev==n?'selected':''}>${n}ª</option>`).join('')}</select><button class="d" data-a="cd" data-id="${c.id}">${S.pend==='c'+c.id?'¿Seguro?':'Quitar'}</button></div>`).join('')}<p class="mu">De izquierda a derecha: nombre, peso en %, nota máxima (por si un examen es sobre 20, por ejemplo) y evaluación.</p></div>
+ <div class="card"><h2>Exportar y copia de seguridad</h2><div class="row"><button data-a="xn">Notas (CSV)</button><button data-a="xa">Asistencia (CSV)</button><button data-a="xb">Copia de seguridad</button><button data-a="xi">Restaurar copia</button></div><textarea id="xt" placeholder="Aquí aparece el texto para copiar. Para restaurar, pega una copia y pulsa Restaurar.">${esc(S.out)}</textarea><div class="row" style="margin-top:8px"><button data-a="xc">Seleccionar todo</button><span class="mu" id="xm"></span></div></div>
+ <div class="card"><button class="d" data-a="gdel">${S.pend==='g'?'Confirmar: borrar el grupo entero':'Borrar este grupo'}</button></div>`;
+}
+const csvN=g=>[['Alumno',...g.cols.map(c=>c.name+' ('+c.w+'%, '+c.ev+'ª)'),'Media','Media 1ª','Media 2ª','Media 3ª'],...g.students.map(s=>[s.name,...g.cols.map(c=>fmt(val(g,s,c)).replace('–','')),fmt(avg(g,s,'all')).replace('–',''),...[1,2,3].map(e=>fmt(avg(g,s,e)).replace('–',''))])].map(r=>r.join(';')).join('\n');
+const csvA=g=>{const ds=Object.keys(g.att).sort();return [['Alumno',...ds],...g.students.map(s=>[s.name,...ds.map(d=>g.att[d][s.id]||'')])].map(r=>r.join(';')).join('\n')};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;
+ const a=t.dataset.a,d=t.dataset,g=G();
+ if(a==='theme'){const r=document.documentElement,dk=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=dk?'light':'dark';return}
+ if(a==='att'){const c=g.att[S.date]=g.att[S.date]||{};c[d.s]=NX[c[d.s]||''];t.className='lv '+c[d.s];t.textContent=ST[c[d.s]];$('f_'+d.s).textContent=Object.values(g.att).filter(x=>x[d.s]==='F').length;save();return}
+ if(a==='rl'){const r=g.rub.find(x=>x.id===d.r),o=g.rv[d.r]=g.rv[d.r]||{},ar=o[d.s]=o[d.s]||[],i=+d.i;ar[i]=((ar[i]||0)+1)%(lvs(r).length+1);t.dataset.l=ar[i];t.style.setProperty('--c',lc(r,ar[i]));t.textContent=ar[i]||'·';$('r_'+d.s).textContent=fmt(rg(g,d.r,d.s));save();return}
+ if(a==='xn'||a==='xa'||a==='xb'){S.out=a==='xn'?csvN(g):a==='xa'?csvA(g):JSON.stringify({groups:S.groups,evd:S.evd});$('xt').value=S.out;return}
+ if(a==='xc'){$('xt').select();try{document.execCommand('copy');$('xm').textContent='Copiado'}catch(x){}return}
+ if(a==='xi'){try{const o=JSON.parse($('xt').value);if(!Array.isArray(o.groups))throw 0;init(o);save();render()}catch(x){$('xm').textContent='Copia no válida'}return}
+ if(a==='home'){S.v='home';S.pend=null;S.sel=null}
+ else if(a==='open'){S.v=d.id;S.tab='res';S.pend=null;S.ev=curEv()}
+ else if(a==='tab'){S.tab=d.t;S.pend=null;S.sel=null}
+ else if(a==='ev')S.ev=d.e;
+ else if(a==='gadd'){const n=$('gn').value.trim();if(!n)return;S.groups.push({id:uid(),name:n,students:[],cols:[],grades:{},att:{},rub:[],rv:{},plan:{c:6,r:5,s:{}},color:COL[S.groups.length%COL.length]})}
+ else if(a==='sadd')$('sl').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(n=>g.students.push({id:uid(),name:n}));
+ else if(a==='cadd'){const n=$('cn').value.trim();if(!n)return;g.cols.push({id:uid(),name:n,w:Math.max(0,+$('cw').value)||0,max:Math.max(1,parseFloat($('cm').value.replace(',','.')))||10,ev:+$('ce').value})}
+ else if(a==='sd'){if(S.pend==='s'+d.id){g.students=g.students.filter(s=>s.id!==d.id);S.pend=null}else S.pend='s'+d.id}
+ else if(a==='cd'){if(S.pend==='c'+d.id){const c=g.cols.find(x=>x.id===d.id);g.cols=g.cols.filter(x=>x.id!==d.id);if(c.rub)g.rub=g.rub.filter(r=>r.id!==c.rub);S.pend=null}else S.pend='c'+d.id}
+ else if(a==='gdel'){if(S.pend==='g'){S.groups=S.groups.filter(x=>x.id!==g.id);S.v='home';S.pend=null}else S.pend='g'}
+ else if(a==='color')g.color=d.c;
+ else if(a==='dd'){const x=new Date(S.date);x.setDate(x.getDate()+ +d.n);S.date=x.toISOString().slice(0,10)}
+ else if(a==='allp'){const c=g.att[S.date]=g.att[S.date]||{};g.students.forEach(s=>c[s.id]='A')}
+ else if(a==='rsel')S.rs=d.id;
+ else if(a==='radd'){const n=$('rn').value.trim(),cr=$('rc').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!n||!cr.length)return;const id=uid();const lv=plv($('rl').value);g.rub.push({id,name:n,crit:cr,lv:lv.length>1&&lv.length<7?lv:DLV.map(x=>({...x}))});g.cols.push({id:uid(),name:n,w:20,ev:curEv(),rub:id,max:10});S.rs=id}
+ else if(a==='rdel'){if(S.pend==='r'){g.rub=g.rub.filter(r=>r.id!==S.rs);g.cols=g.cols.filter(c=>c.rub!==S.rs);S.rs=null;S.pend=null}else S.pend='r'}
+ else if(a==='chip')S.sel=S.sel===d.id?null:d.id;
+ else if(a==='unseat'){for(const k in g.plan.s)if(g.plan.s[k]===S.sel)delete g.plan.s[k];S.sel=null}
+ else if(a==='pclr'){g.plan.s={};S.sel=null}
+ else if(a==='seat'){const s=g.plan.s,k=d.k,occ=s[k];if(S.sel){let pk=null;for(const x in s)if(s[x]===S.sel){pk=x;delete s[x]}if(pk===k){S.sel=null}else{if(occ&&pk)s[pk]=occ;s[k]=S.sel;S.sel=null}}else if(occ)S.sel=occ}
+ else return;
+ save();render();
+});
+document.addEventListener('change',e=>{
+ const t=e.target,g=G(),d=t.dataset;if(!g)return;
+ if(t.id==='dt'){S.date=t.value||today();render();return}
+ if(d.s&&d.c){const raw=t.value.trim().replace(',','.'),k=d.s+'_'+d.c;
+  if(raw==='')delete g.grades[k];else{const n=parseFloat(raw);if(isNaN(n)||n<0||n>(g.cols.find(x=>x.id===d.c).max||10)){t.value=fmt(g.grades[k]).replace('–','');return}g.grades[k]=n;t.value=fmt(n)}
+  const m=avg(g,g.students.find(x=>x.id===d.s),S.ev),c=$('m_'+d.s);c.innerHTML=av(m);c.className='avg '+(m==null?'':m<5?'F':'A')}
+ else if(d.evs!==undefined||d.eve!==undefined){S.evd=S.evd||evDef();if(d.evs!==undefined)S.evd[+d.evs][0]=t.value;else S.evd[+d.eve][1]=t.value;save();render();return}
+ else if(d.gn)g.name=t.value.trim()||g.name;
+ else if(d.sn)g.students.find(s=>s.id===d.sn).name=t.value.trim()||'Sin nombre';
+ else if(d.cn)g.cols.find(c=>c.id===d.cn).name=t.value.trim()||'Columna';
+ else if(d.cw)g.cols.find(c=>c.id===d.cw).w=Math.max(0,+t.value)||0;
+ else if(d.cm)g.cols.find(c=>c.id===d.cm).max=Math.max(1,parseFloat(t.value.replace(',','.')))||10;
+ else if(d.ce)g.cols.find(c=>c.id===d.ce).ev=+t.value;
+ else if(d.rlv){const lv=plv(t.value);if(lv.length>1&&lv.length<7)g.rub.find(r=>r.id===d.rlv).lv=lv;save();render();return}
+ else if(d.rcrit){const cr=t.value.split('\n').map(x=>x.trim()).filter(Boolean);if(cr.length)g.rub.find(r=>r.id===d.rcrit).crit=cr;save();render();return}
+ else if(d.pc){g.plan[d.pc]=Math.min(12,Math.max(1,+t.value||1));save();render();return}
+ save();
+});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>
