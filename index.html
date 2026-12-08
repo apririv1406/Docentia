@@ -146,10 +146,28 @@ input.n{min-height:42px;width:68px}
 @media(max-width:699px){main{padding:0 14px 32px}.top{padding:12px 14px}.brand{font-size:19px}.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.hero h1{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
+
+/* DOCENTIA · tutorial de bienvenida */
+.tour-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(13,28,24,.62);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+.tour-dialog{width:min(560px,100%);max-height:min(90dvh,720px);overflow:auto;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:clamp(20px,4vw,30px);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.tour-kicker{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--g)}
+.tour-count{font-size:13px;color:var(--mu);white-space:nowrap}
+.tour-progress{height:5px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:0 0 24px}
+.tour-progress i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .2s}
+.tour-dialog h2{font-size:clamp(23px,4vw,29px);line-height:1.15;margin:0 0 12px;letter-spacing:-.03em}
+.tour-dialog p{color:var(--mu);margin:0 0 12px;line-height:1.6}
+.tour-tip{padding:13px 15px;border-radius:12px;background:var(--sf2);font-size:14px;line-height:1.55;margin-top:18px}
+.tour-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.tour-actions>div{display:flex;gap:8px;margin-left:auto}
+.tour-actions button{min-height:44px}
+.tour-skip{border:0;background:transparent;color:var(--mu);padding-left:0}
+@media(max-width:480px){.tour-backdrop{padding:10px}.tour-dialog{border-radius:16px}.tour-actions{align-items:stretch}.tour-actions>div{width:100%}.tour-actions>div button{flex:1}.tour-skip{width:100%;text-align:left}}
+
 </style>
 </head>
 <body>
-<div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><button class="t" data-a="theme">Cambiar tema</button></div>
+<div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><div style="display:flex;gap:6px;align-items:center"><button class="t" data-a="tutorial">Guía de uso</button><button class="t" data-a="theme">Cambiar tema</button></div></div>
 <main id="app"></main>
 <script>
 const K='cuaderno-profesor.v1',COL=['#173F3A','#54766A','#8A9B8B','#B59A62','#365B53','#6F8276','#A78B58','#49645D'];
@@ -248,9 +266,36 @@ function vAj(g){
 }
 const csvN=g=>[['Alumno',...g.cols.map(c=>c.name+' ('+c.w+'%, '+c.ev+'ª)'),'Media','Media 1ª','Media 2ª','Media 3ª'],...g.students.map(s=>[s.name,...g.cols.map(c=>fmt(val(g,s,c)).replace('–','')),fmt(avg(g,s,'all')).replace('–',''),...[1,2,3].map(e=>fmt(avg(g,s,e)).replace('–',''))])].map(r=>r.join(';')).join('\n');
 const csvA=g=>{const ds=Object.keys(g.att).sort();return [['Alumno',...ds],...g.students.map(s=>[s.name,...ds.map(d=>g.att[d][s.id]||'')])].map(r=>r.join(';')).join('\n')};
+
+let tourIndex=0;
+const TOUR_KEY='docentia-onboarding-v1';
+const TOUR_STEPS=[
+ {title:'Te damos la bienvenida a DOCENTIA',body:'Tu cuaderno digital para organizar grupos, registrar calificaciones, evaluar con rúbricas y controlar la asistencia. Vamos a recorrer sus funciones principales en unos minutos.',tip:'Puedes saltarte esta guía ahora y volver a abrirla cuando quieras desde el botón «Guía de uso».'},
+ {title:'1. Crea tus grupos',body:'La pantalla de inicio reúne todos tus grupos. Para empezar, escribe un nombre —por ejemplo, «4.º A · Matemáticas»— en el campo «Nuevo grupo» y pulsa «Crear grupo». Después entra en la tarjeta del grupo.',tip:'Puedes crear tantos grupos como necesites y cada uno tendrá sus propios alumnos, notas, rúbricas y asistencia.'},
+ {title:'2. Prepara el grupo en Ajustes',body:'Dentro del grupo, abre «Ajustes». Desde ahí puedes adaptar las fechas de las tres evaluaciones, cambiar el nombre y el color del grupo, y añadir al alumnado pegando una lista de nombres (uno por línea).',tip:'En «Columnas de notas» crea actividades, exámenes o trabajos. Indica su peso, la nota máxima y a qué evaluación pertenecen.'},
+ {title:'3. Registra las calificaciones',body:'En «Notas» encontrarás una tabla con el alumnado y las actividades que hayas creado. Escribe la calificación de cada alumno: la media se calcula automáticamente teniendo en cuenta los pesos de las columnas.',tip:'Puedes consultar todo el curso o filtrar por la 1.ª, 2.ª o 3.ª evaluación. Si una prueba es sobre 20, configura su nota máxima como 20 en Ajustes.'},
+ {title:'4. Evalúa con rúbricas',body:'En «Rúbricas» crea una rúbrica, añade un criterio por línea y define los niveles con su puntuación. Después toca las casillas de cada alumno para asignar el nivel alcanzado en cada criterio.',tip:'La nota de la rúbrica se calcula automáticamente y se incorpora a la tabla de Notas como una columna.'},
+ {title:'5. Pasa lista y organiza el aula',body:'En «Asistencia» selecciona la fecha y toca el estado de cada alumno para alternar entre presente, falta, retraso y falta justificada. También puedes marcar a todo el grupo como presente.',tip:'En «Plano de clase» configura filas y columnas, selecciona un alumno y toca un pupitre para colocarlo. Puedes moverlo o quitarlo cuando lo necesites.'},
+ {title:'6. Consulta resultados y guarda tus datos',body:'El apartado «Resumen» muestra la media del grupo, el porcentaje de aprobados, la asistencia, la distribución de notas y la evolución por evaluaciones. En Ajustes puedes exportar notas y asistencia a CSV.',tip:'Importante: los datos se guardan en este navegador y dispositivo; no se sincronizan automáticamente. Descarga periódicamente una «Copia de seguridad» JSON y guárdala en un lugar seguro. Podrás restaurarla desde Ajustes.'},
+ {title:'¡Ya puedes empezar!',body:'Eso es todo. Crea tu primer grupo y adapta DOCENTIA a tu forma de trabajar. Puedes volver a consultar esta guía en cualquier momento desde «Guía de uso».',tip:'DOCENTIA también puede instalarse como aplicación y dispone de funciones sin conexión una vez cargada.'}
+];
+function paintTutorial(){
+ const step=TOUR_STEPS[tourIndex],last=tourIndex===TOUR_STEPS.length-1;
+ let old=document.getElementById('docentia-tour');
+ if(!old){document.body.insertAdjacentHTML('beforeend','<div class="tour-backdrop" id="docentia-tour"><section class="tour-dialog" role="dialog" aria-modal="true" aria-labelledby="tour-title"></section></div>');old=document.getElementById('docentia-tour')}
+ old.querySelector('.tour-dialog').innerHTML='<div class="tour-top"><span class="tour-kicker">DOCENTIA · Guía de uso</span><span class="tour-count">'+(tourIndex+1)+' de '+TOUR_STEPS.length+'</span></div><div class="tour-progress"><i style="width:'+((tourIndex+1)/TOUR_STEPS.length*100)+'%"></i></div><h2 id="tour-title">'+step.title+'</h2><p>'+step.body+'</p><div class="tour-tip">'+step.tip+'</div><div class="tour-actions"><button class="tour-skip" data-tour="skip">Saltar tutorial</button><div>'+(tourIndex?'<button data-tour="back">Anterior</button>':'')+'<button class="p" data-tour="'+(last?'finish':'next')+'">'+(last?'Terminar':'Siguiente')+'</button></div></div>';
+}
+function showTutorial(){tourIndex=0;paintTutorial()}
+function closeTutorial(){const el=document.getElementById('docentia-tour');if(el)el.remove();try{localStorage.setItem(TOUR_KEY,'done')}catch(e){}}
+
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;
+ const tour=t.dataset.tour;
+ if(tour==='next'){tourIndex=Math.min(TOUR_STEPS.length-1,tourIndex+1);paintTutorial();return}
+ if(tour==='back'){tourIndex=Math.max(0,tourIndex-1);paintTutorial();return}
+ if(tour==='skip'||tour==='finish'){closeTutorial();return}
  const a=t.dataset.a,d=t.dataset,g=G();
+ if(a==='tutorial'){showTutorial();return}
  if(a==='theme'){const r=document.documentElement,dk=r.dataset.theme==='dark';r.dataset.theme=dk?'light':'dark';try{localStorage.setItem('docentia-theme',r.dataset.theme)}catch(e){}return}
  if(a==='att'){const c=g.att[S.date]=g.att[S.date]||{};c[d.s]=NX[c[d.s]||''];t.className='lv '+c[d.s];t.textContent=ST[c[d.s]];$('f_'+d.s).textContent=Object.values(g.att).filter(x=>x[d.s]==='F').length;save();return}
  if(a==='rl'){const r=g.rub.find(x=>x.id===d.r),o=g.rv[d.r]=g.rv[d.r]||{},ar=o[d.s]=o[d.s]||[],i=+d.i;ar[i]=((ar[i]||0)+1)%(lvs(r).length+1);t.dataset.l=ar[i];t.style.setProperty('--c',lc(r,ar[i]));t.textContent=ar[i]||'·';$('r_'+d.s).textContent=fmt(rg(g,d.r,d.s));save();return}
@@ -300,6 +345,7 @@ document.addEventListener('change',e=>{
 });
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
+try{if(localStorage.getItem(TOUR_KEY)!=='done')showTutorial()}catch(e){showTutorial()}
 </script>
 </body>
 </html>
