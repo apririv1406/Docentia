@@ -1,47 +1,52 @@
 # Configuración de cuentas y sincronización (en desarrollo)
 
-Esta rama añade los primeros endpoints de cuenta y persistencia remota. No se debe integrar en `main` ni considerar lista para producción hasta completar la interfaz, las pruebas y la configuración de Cloudflare.
+Esta rama adapta DOCENTIA al Worker existente `docentia`. No integrar en `main` ni desplegar a producción hasta completar las pruebas y revisar la configuración Git de Cloudflare.
 
-## Recursos Cloudflare
+## Infraestructura existente
 
-- Proyecto: DOCENTIA en Cloudflare Pages.
-- Base de datos D1 existente: `docentia`.
-- Binding que debe configurarse en Pages: `DOCENTIA_DB` (tipo D1, base de datos `docentia`).
+- Worker: `docentia` (`docentia.aprstudio.workers.dev`).
+- Repositorio: `apririv1406/Docentia`.
+- D1 existente: `docentia`.
+- Database ID: `73387e3f-9d37-4f0a-badc-7ff899975a4d`.
+- Binding D1: `DOCENTIA_DB`.
+- Binding de activos estáticos: `ASSETS`.
 
-En el proyecto Pages: **Settings → Functions → D1 database bindings → Add binding**. Introducir `DOCENTIA_DB` como variable y seleccionar la base `docentia`. Guardar y desplegar una vez terminada la configuración.
+No crear otro Worker ni otra base de datos. La configuración de `wrangler.jsonc` define el Worker, los activos y el binding D1. El punto de entrada `src/worker.js` deriva `/api/auth` y `/api/data` a los handlers y sirve el resto desde los activos estáticos.
 
-## Aplicar el esquema
+## Activos públicos
 
-En Cloudflare Dashboard, abrir **Storage & databases → D1 → docentia → Console** y ejecutar el contenido completo de:
+El directorio de activos es la raíz del repositorio. `.assetsignore` permite publicar únicamente `index.html`, `manifest.webmanifest`, `sw.js`, `_headers` e `icons/`; excluye el código del servidor, migraciones y documentación del conjunto público.
 
-`migrations/0001_multiusuario.sql`
+## Base de datos
 
-El script utiliza `CREATE TABLE IF NOT EXISTS`, por lo que puede volver a ejecutarse sin recrear las tablas existentes.
+La migración inicial `migrations/0001_multiusuario.sql` ya se ha ejecutado manualmente en D1 desde el panel. Las tablas son:
 
-Tablas creadas:
 - `users`: cuentas y hash de contraseña.
 - `sessions`: sesiones con hash del token.
 - `user_data`: documento JSON independiente por docente y número de revisión.
-- `email_verification_tokens` y `password_reset_tokens`: estructura reservada para flujos futuros de verificación y recuperación.
+- `email_verification_tokens` y `password_reset_tokens`: tablas preparadas para flujos futuros.
 
-## Endpoints disponibles en esta rama
+El SQL utiliza `CREATE TABLE IF NOT EXISTS`, pero no volver a ejecutar ni aplicar migraciones desde Wrangler hasta comprobar el estado de la tabla de control de migraciones de D1.
+
+## Endpoints
 
 - `GET /api/auth`: consulta la sesión actual.
 - `POST /api/auth` con `{"action":"register","email":"...","password":"..."}`: crea cuenta e inicia sesión.
 - `POST /api/auth` con `{"action":"login","email":"...","password":"..."}`: inicia sesión.
 - `POST /api/auth` con `{"action":"logout"}`: cierra sesión.
 - `GET /api/data`: devuelve los datos del docente autenticado y su revisión.
-- `PUT /api/data`: guarda `{"revision":1,"data":{"groups":[]}}`. La revisión debe coincidir con la actual; si otro dispositivo ha guardado antes, responde `409 REVISION_CONFLICT` y devuelve la versión actual para evitar sobrescrituras silenciosas.
+- `PUT /api/data`: guarda el documento persistente del docente con control de revisión optimista. Si otro dispositivo ha guardado antes, responde `409 REVISION_CONFLICT` para evitar sobrescrituras silenciosas.
 
-Las contraseñas se derivan con PBKDF2-SHA-256 y salt aleatorio. El navegador recibe una cookie de sesión `HttpOnly; Secure; SameSite=Lax`; el token sin procesar no se guarda en D1.
+El documento persistente actual incluye grupos y fechas de evaluación (`groups` y `evd`). Las propiedades de navegación de la interfaz no se sincronizan porque son estado temporal, no datos del cuaderno. La clave local `cuaderno-profesor.v1` se mantiene intacta.
 
-## Limitaciones pendientes antes de producción
+Las contraseñas se derivan con PBKDF2-SHA-256 y salt aleatorio. El navegador recibe una cookie `HttpOnly; Secure; SameSite=Lax`; el token sin procesar no se guarda en D1.
 
-- La interfaz inicial de cuenta y sincronización ya está conectada a estos endpoints, pero necesita pruebas reales en Pages con D1.
-- No se ha configurado ni probado el binding D1 en Pages.
-- No hay verificación de correo ni recuperación de contraseña: requieren configurar un proveedor de envío de correo.
-- Debe añadirse protección contra intentos automatizados (por ejemplo, Cloudflare Rate Limiting) y probar límites, expiración y revocación de sesiones.
-- Falta probar la sincronización entre dispositivos y el comportamiento offline en navegadores y tablets reales.
-- La migración de los datos locales existentes debe pedir confirmación y conservar intacta la clave `cuaderno-profesor.v1`.
+## Antes de producción
 
-**No desplegar esta rama a producción todavía.**
+- Confirmar que el Worker desplegado tiene los bindings `DOCENTIA_DB` y `ASSETS` definidos por `wrangler.jsonc`.
+- Comprobar la configuración de despliegue Git y que la rama de producción sigue siendo `main`. Los cambios de esta rama no deben reemplazar la versión pública.
+- Probar registro, login, logout, sesiones, aislamiento entre cuentas y control de revisiones.
+- Añadir limitación de intentos automatizados y revisar protección CSRF.
+- No hay verificación de correo ni recuperación de contraseña: requieren configurar un proveedor de envío.
+- Probar sincronización entre dispositivos, modo offline y restauración de copias JSON.
+- No publicar esta rama en producción hasta completar las comprobaciones anteriores.
