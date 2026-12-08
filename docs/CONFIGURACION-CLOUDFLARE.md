@@ -37,11 +37,11 @@ Las contraseñas se derivan con PBKDF2-SHA-256 y salt aleatorio. El navegador re
 
 ## Limitaciones pendientes antes de producción
 
-- La interfaz web todavía no está conectada a estos endpoints.
+- La interfaz inicial de cuenta y sincronización ya está conectada a estos endpoints, pero necesita pruebas reales en Pages con D1.
 - No se ha configurado ni probado el binding D1 en Pages.
 - No hay verificación de correo ni recuperación de contraseña: requieren configurar un proveedor de envío de correo.
 - Debe añadirse protección contra intentos automatizados (por ejemplo, Cloudflare Rate Limiting) y probar límites, expiración y revocación de sesiones.
-- Falta implementar y probar la sincronización entre dispositivos y el comportamiento offline.
+- Falta probar la sincronización entre dispositivos y el comportamiento offline en navegadores y tablets reales.
 - La migración de los datos locales existentes debe pedir confirmación y conservar intacta la clave `cuaderno-profesor.v1`.
 
 **No desplegar esta rama a producción todavía.**
