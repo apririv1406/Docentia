@@ -6,8 +6,8 @@ const routes = new Map([
   ["/api/data", data]
 ]);
 
-function errorResponse() {
-  return new Response(JSON.stringify({ error: "INTERNAL_ERROR" }), {
+function errorResponse(requestId) {
+  return new Response(JSON.stringify({ error: "INTERNAL_ERROR", requestId }), {
     status: 500,
     headers: {
       "content-type": "application/json; charset=utf-8",
@@ -32,6 +32,7 @@ export default {
         });
       }
 
+      const requestId = crypto.randomUUID();
       try {
         return await handler({
           request,
@@ -42,8 +43,15 @@ export default {
           next: () => env.ASSETS.fetch(request)
         });
       } catch (error) {
-        console.error("DOCENTIA API error:", error);
-        return errorResponse();
+        console.error("DOCENTIA API error", {
+          requestId,
+          path: url.pathname,
+          method: request.method,
+          name: error?.name || "Error",
+          message: error?.message || String(error),
+          stack: error?.stack || null
+        });
+        return errorResponse(requestId);
       }
     }
 
