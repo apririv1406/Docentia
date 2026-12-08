@@ -1,5 +1,6 @@
 *
 !index.html
+!suite.js
 !manifest.webmanifest
 !sw.js
 !_headers
