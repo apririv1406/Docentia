@@ -37,7 +37,7 @@ const headerScript = `
   }
   function paintAccountButton(){
     const button=actions.querySelector('.header-account');
-    if(button)button.textContent=window.CLOUD&&CLOUD.user?'Mi cuenta':'Iniciar sesión';
+    if(button)button.textContent=typeof CLOUD!=='undefined'&&CLOUD.user?'Mi cuenta':'Iniciar sesión';
   }
   paintThemeButton();
   document.addEventListener('click',function(event){
@@ -46,7 +46,7 @@ const headerScript = `
   (async function(){
     try{if(typeof restoreCloudSession==='function')await restoreCloudSession()}catch(error){console.warn('DOCENTIA: sesión no disponible',error)}
     paintAccountButton();
-    if(!(window.CLOUD&&CLOUD.user)&&typeof openAccount==='function')openAccount();
+    if(!(typeof CLOUD!=='undefined'&&CLOUD.user)&&typeof openAccount==='function')openAccount();
   })();
   document.addEventListener('click',function(event){
     if(event.target.closest('[data-account="login"],[data-account="register"],[data-account="logout"]')){
