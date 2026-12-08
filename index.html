@@ -232,7 +232,7 @@ async function accountAction(action){
  if(action==='close'){closeAccount();return}
  if(action==='logout'){
   try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}
-  CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};accountStatus('Sesión cerrada. Tus datos locales no se han borrado.');openAccount();return
+  CLOUD={user:null,revision:null,ready:false,timer:null,busy:false};openAccount();accountStatus('Sesión cerrada. Tus datos locales no se han borrado.');return
  }
  const email=$('account-email').value.trim(),password=$('account-password').value;
  if(!email||!password){accountStatus('Introduce tu correo y contraseña.');return}
