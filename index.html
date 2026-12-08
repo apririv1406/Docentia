@@ -179,6 +179,21 @@ input.n{min-height:42px;width:68px}
 <body>
 <div class="top"><span class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#173F3A"/><path d="M13 11h13.5c8.1 0 13.5 5.2 13.5 13s-5.4 13-13.5 13H13V11zm8 7v12h5.3c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6H21z" fill="#F4F0E7"/><path d="M10 15v18" stroke="#D8B978" stroke-width="3" stroke-linecap="round"/></svg><span>DOCENTIA</span></span><div style="display:flex;gap:6px;align-items:center"><button class="t" data-account="open">Cuenta</button><button class="t" data-a="tutorial">Guía de uso</button><button class="t" data-a="theme">Cambiar tema</button></div></div>
 <main id="app"></main>
+<div class="account-backdrop" id="account-backdrop">
+ <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+  <h2 id="account-title">Tu cuenta DOCENTIA</h2>
+  <p id="account-description">Crea una cuenta o inicia sesión para guardar tus datos y acceder a ellos desde otros dispositivos.</p>
+  <label for="account-email">Correo electrónico</label><input id="account-email" type="email" autocomplete="username" placeholder="tu@correo.com">
+  <label for="account-password">Contraseña</label><input id="account-password" type="password" autocomplete="current-password" placeholder="Al menos 10 caracteres">
+  <div class="account-actions">
+   <button class="p" data-account="login">Iniciar sesión</button>
+   <button data-account="register">Crear cuenta</button>
+   <button data-account="close">Cerrar</button>
+   <button class="d" data-account="logout" style="display:none">Cerrar sesión</button>
+  </div>
+  <div class="account-status" id="account-status" aria-live="polite"></div>
+ </section>
+</div>
 <script>
 const K='cuaderno-profesor.v1',COL=['#173F3A','#54766A','#8A9B8B','#B59A62','#365B53','#6F8276','#A78B58','#49645D'];
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,9);
@@ -197,7 +212,8 @@ function closeAccount(){$('account-backdrop').classList.remove('open')}
 function scheduleCloudSave(){if(!CLOUD.ready||!CLOUD.user)return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(syncLocalToCloud,900)}
 async function api(path,options={}){const response=await fetch(path,{credentials:'same-origin',...options,headers:{'content-type':'application/json',...(options.headers||{})}});let body={};try{body=await response.json()}catch(e){}if(!response.ok){const error=new Error(body.error||'REQUEST_FAILED');error.status=response.status;error.body=body;throw error}return body}
 async function syncLocalToCloud(){
- if(!CLOUD.ready||CLOUD.busy||!navigator.onLine)return;
+ if(!CLOUD.ready||!navigator.onLine)return;
+ if(CLOUD.busy){scheduleCloudSave();return}
  CLOUD.busy=true;
  try{
   const result=await api('/api/data',{method:'PUT',body:JSON.stringify({revision:CLOUD.revision,data:{groups:S.groups,evd:S.evd}})});
@@ -355,7 +371,8 @@ function showTutorial(){tourIndex=0;paintTutorial()}
 function closeTutorial(){const el=document.getElementById('docentia-tour');if(el)el.remove();try{localStorage.setItem(TOUR_KEY,'done')}catch(e){}}
 
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-a], [data-tour]');if(!t)return;
+ const t=e.target.closest('[data-a], [data-tour], [data-account]');if(!t)return;
+ if(t.dataset.account){accountAction(t.dataset.account);return}
  const tour=t.dataset.tour;
  if(tour==='next'){tourIndex=Math.min(TOUR_STEPS.length-1,tourIndex+1);paintTutorial();return}
  if(tour==='back'){tourIndex=Math.max(0,tourIndex-1);paintTutorial();return}
