@@ -12,6 +12,7 @@ DOCENTIA es un cuaderno digital gratuito para docentes de cualquier etapa y mate
 - Calificaciones con pesos, notas máximas y medias ponderadas.
 - Rúbricas configurables con criterios, niveles y ponderaciones.
 - Registro de asistencia: presente, falta, retraso y justificada.
+- Seguimiento del aula: positivos y negativos personalizables, con historial por alumno, independiente de las calificaciones.
 - Plano de clase con distribución de pupitres.
 - Estadísticas de grupo, evolución por evaluación y distribución de resultados.
 - Tres evaluaciones configurables.
